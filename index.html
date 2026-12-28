@@ -36,18 +36,21 @@ img.foto{width:100%;border-radius:18px;margin:8px 0}
 .video .info{position:absolute;left:16px;right:16px;bottom:14px}
 .episodio{display:flex;gap:12px;align-items:center;margin:12px 0}
 .episodio img{width:120px;height:70px;object-fit:cover;border-radius:10px}
-#intro{position:fixed;inset:0;background:#000;z-index:50;overflow:hidden}
+#intro{position:fixed;inset:0;background:#000;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #intro.oculto{display:none}
-#lienzo{position:absolute;inset:0;width:100%;height:100%}
-#intro p{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#ddd}
+#intro .n{font-size:170px;font-weight:900;color:#e50914;line-height:1;text-shadow:0 0 45px rgba(229,9,20,.8);font-family:Arial Black,Arial}
+#intro p{color:#ddd}
+#yt{position:absolute;inset:0;display:none}
+#yt iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);pointer-events:none;border:0}
 #preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
 #preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </head>
 <body>
 <div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-<div id="intro" class="oculto" onclick="abrirSorpresa()"><canvas id="lienzo"></canvas><p id="toca">Toca para abrir tu sorpresa</p></div>
+<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n" id="letraN">N</div><p id="toca">Toca para abrir tu sorpresa</p><div id="yt"></div></div>
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p>
 <p id="pasoTxt">Paso 1 de 8</p>
@@ -88,7 +91,7 @@ const SB='https://zhhaxzshsemdjfvucgqg.supabase.co';
 const KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
 const BASE='';
 emailjs.init("YUfdhuzD0uguZdkeo");
-let paso=1,plantilla='Netflix',fotos=[],archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,animando=false;
+let paso=1,plantilla='Netflix',fotos=[],archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,animando=false,mostrado=false;
 function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
 document.getElementById('fotos').addEventListener('change',e=>{
   fotos=[];archivos=[...e.target.files].slice(0,7);
@@ -223,44 +226,6 @@ function reproducir(){
     imgs[indice].classList.add('activa');
   },3500);
 }
-function dibujarN(ctx,cx,cy,s,alpha,brillo){
-  ctx.save();ctx.globalAlpha=alpha;ctx.translate(cx,cy);ctx.scale(s,s);
-  ctx.shadowColor='rgba(229,9,20,.9)';ctx.shadowBlur=brillo;
-  let g=ctx.createLinearGradient(-70,0,70,0);
-  g.addColorStop(0,'#5c0005');g.addColorStop(.45,'#e50914');g.addColorStop(1,'#7a0007');
-  ctx.fillStyle=g;
-  ctx.beginPath();ctx.moveTo(-68,-105);ctx.lineTo(-30,-105);ctx.lineTo(-30,105);ctx.quadraticCurveTo(-49,112,-68,105);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(30,-105);ctx.lineTo(68,-105);ctx.lineTo(68,105);ctx.quadraticCurveTo(49,112,30,105);ctx.closePath();ctx.fill();
-  let g2=ctx.createLinearGradient(-30,-105,45,105);
-  g2.addColorStop(0,'#ff1a25');g2.addColorStop(.5,'#e50914');g2.addColorStop(1,'#8f040a');
-  ctx.fillStyle=g2;
-  ctx.beginPath();ctx.moveTo(-30,-105);ctx.lineTo(8,-105);ctx.lineTo(68,105);ctx.lineTo(30,105);ctx.closePath();ctx.fill();
-  ctx.restore();
-}
-const COLORES=['#e50914','#ff2a1a','#ff7a00','#ffb300','#ff2e88','#7b2ff7','#245bff','#00c2ff','#00e0a4','#e50914','#ff5e00','#b400ff'];
-let rayas=[];
-for(let i=0;i<90;i++)rayas.push({x:Math.random(),w:1+Math.random()*14,c:COLORES[i%COLORES.length],v:.5+Math.random()});
-function dibujarRayas(ctx,w,h,p){
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  rayas.forEach(r=>{
-    let centro=w/2+(r.x-.5)*w*(0.25+p*2.6);
-    let ancho=r.w*(0.4+p*4)*r.v;
-    let alto=h*(0.35+p*0.9);
-    let g=ctx.createLinearGradient(0,h/2-alto/2,0,h/2+alto/2);
-    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,r.c);g.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.globalAlpha=Math.sin(Math.min(1,p)*Math.PI)*0.85;
-    ctx.fillStyle=g;ctx.shadowColor=r.c;ctx.shadowBlur=25;
-    ctx.fillRect(centro-ancho/2,h/2-alto/2,ancho,alto);
-  });
-  ctx.restore();
-}
-function prepararIntro(){
-  let cv=document.getElementById('lienzo');
-  cv.width=innerWidth;cv.height=innerHeight;
-  let ctx=cv.getContext('2d');
-  ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-  dibujarN(ctx,cv.width/2,cv.height/2,Math.min(cv.width,cv.height)/330,1,35);
-}
 async function cargarVisor(id){
   document.getElementById('creador').classList.add('oculto');
   let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+id+'&select=*',{
@@ -270,38 +235,34 @@ async function cargarVisor(id){
   if(!filas.length){document.body.innerHTML='<h2 style="text-align:center">Sorpresa no encontrada</h2>';return;}
   datosVisor=filas[0];
   document.getElementById('intro').classList.remove('oculto');
-  prepararIntro();
+}
+function mostrarSorpresa(){
+  if(mostrado)return;mostrado=true;
+  document.getElementById('intro').classList.add('oculto');
+  document.getElementById('visor').classList.remove('oculto');
+  document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
+  iniciarContador(datosVisor.fecha);
+  reproducir();
 }
 function abrirSorpresa(){
   if(animando)return;animando=true;
+  document.getElementById('letraN').style.display='none';
   document.getElementById('toca').style.display='none';
-  let cv=document.getElementById('lienzo'),ctx=cv.getContext('2d');
-  let inicio=performance.now(),duracion=4200;
-  function cuadro(ahora){
-    let t=Math.min(1,(ahora-inicio)/duracion);
-    ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-    let base=Math.min(cv.width,cv.height)/330;
-    if(t<0.55){
-      let p=t/0.55;
-      dibujarN(ctx,cv.width/2,cv.height/2,base*(0.75+p*0.45),Math.min(1,p*2),20+p*70);
-    }else if(t<0.72){
-      let p=(t-0.55)/0.17;
-      dibujarRayas(ctx,cv.width,cv.height,p*0.55);
-      dibujarN(ctx,cv.width/2,cv.height/2,base*(1.2+p*p*9),1-p,90);
-    }else{
-      let p=(t-0.72)/0.28;
-      dibujarRayas(ctx,cv.width,cv.height,0.55+p*0.45);
-    }
-    if(t<1)requestAnimationFrame(cuadro);
-    else{
-      document.getElementById('intro').classList.add('oculto');
-      document.getElementById('visor').classList.remove('oculto');
-      document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
-      iniciarContador(datosVisor.fecha);
-      reproducir();
-    }
+  let yt=document.getElementById('yt');yt.style.display='block';
+  setTimeout(mostrarSorpresa,12000);
+  if(window.YT&&YT.Player){
+    new YT.Player('yt',{
+      videoId:'GV3HUDMQ-F8',
+      playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,fs:0,disablekb:1},
+      events:{
+        onReady:e=>e.target.playVideo(),
+        onStateChange:e=>{if(e.data==0)mostrarSorpresa();}
+      }
+    });
+  }else{
+    yt.innerHTML='<iframe src="https://www.youtube.com/embed/GV3HUDMQ-F8?autoplay=1&controls=0&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media"></iframe>';
+    setTimeout(mostrarSorpresa,6000);
   }
-  requestAnimationFrame(cuadro);
 }
 let idUrl=new URLSearchParams(location.search).get('id');
 if(idUrl)cargarVisor(idUrl);

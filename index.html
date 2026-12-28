@@ -36,10 +36,19 @@ img.foto{width:100%;border-radius:18px;margin:8px 0}
 .video .info{position:absolute;left:16px;right:16px;bottom:14px}
 .episodio{display:flex;gap:12px;align-items:center;margin:12px 0}
 .episodio img{width:120px;height:70px;object-fit:cover;border-radius:10px}
-#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
-#intro .n{font-size:170px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914}
-#intro p{color:#ccc}
+#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden}
 #intro.oculto{display:none}
+#intro p{color:#ccc;z-index:3}
+.nwrap{position:relative;width:130px;height:210px;z-index:2}
+.nwrap .izq{position:absolute;left:0;top:0;width:34px;height:100%;background:#8f040a;transform:skewY(4deg)}
+.nwrap .der{position:absolute;right:0;top:0;width:34px;height:100%;background:#a3060d;transform:skewY(-4deg)}
+.nwrap .diag{position:absolute;left:28px;top:-4px;width:42px;height:104%;background:#e50914;transform:skewX(17deg);box-shadow:0 0 35px rgba(229,9,20,.8)}
+.rayas{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(90deg,#000 0 18px,#e50914 18px 24px,#ff7a00 24px 28px,#7b2ff7 28px 33px,#00c2ff 33px 37px,#000 37px 60px)}
+#intro.animando p{display:none}
+#intro.animando .nwrap{animation:zoomN 2.2s ease-in forwards}
+#intro.animando .rayas{animation:rayas 1.4s 1.9s ease-out forwards}
+@keyframes zoomN{0%{transform:scale(.7);opacity:.4}35%{transform:scale(1);opacity:1}75%{transform:scale(2.2)}100%{transform:scale(9);opacity:0}}
+@keyframes rayas{0%{opacity:0;transform:scaleX(.25)}35%{opacity:1}100%{opacity:0;transform:scaleX(2.4)}}
 #preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
 #preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
 </style>
@@ -47,7 +56,7 @@ img.foto{width:100%;border-radius:18px;margin:8px 0}
 </head>
 <body>
 <div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n">N</div><p>Toca para abrir tu sorpresa</p></div>
+<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="rayas"></div><div class="nwrap"><div class="izq"></div><div class="der"></div><div class="diag"></div></div><p>Toca para abrir tu sorpresa</p></div>
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p>
 <p id="pasoTxt">Paso 1 de 8</p>
@@ -234,11 +243,16 @@ async function cargarVisor(id){
   document.getElementById('intro').classList.remove('oculto');
 }
 function abrirSorpresa(){
-  document.getElementById('intro').classList.add('oculto');
-  document.getElementById('visor').classList.remove('oculto');
-  document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
-  iniciarContador(datosVisor.fecha);
-  reproducir();
+  let intro=document.getElementById('intro');
+  if(intro.classList.contains('animando'))return;
+  intro.classList.add('animando');
+  setTimeout(()=>{
+    intro.classList.add('oculto');
+    document.getElementById('visor').classList.remove('oculto');
+    document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
+    iniciarContador(datosVisor.fecha);
+    reproducir();
+  },3300);
 }
 let idUrl=new URLSearchParams(location.search).get('id');
 if(idUrl)cargarVisor(idUrl);

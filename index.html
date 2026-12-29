@@ -2,6 +2,7 @@
 <html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amor en Códigos</title>
+  <div id="splashVideo" onclick="this.remove()"><video src="intro.mp4" autoplay muted playsinline onended="document.getElementById('splashVideo').remove()"></video></div><style>#splashVideo{position:fixed;inset:0;background:#000;z-index:99999}#splashVideo video{width:100%;height:100%;object-fit:contain}</style><script>setTimeout(()=>{let s=document.getElementById('splashVideo');if(s)s.remove()},11000);</script>
   <script>window.onerror=function(m,u,l){alert('Error: '+m+' en la linea '+l)}</script>
 <style>
 body{font-family:Arial;background:#07051a;color:#fff;margin:0;padding:18px}

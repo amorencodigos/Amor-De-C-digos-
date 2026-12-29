@@ -59,7 +59,16 @@ input,textarea{background:#1d1738;color:#fff}button{background:#a855f7;color:#ff
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head><body>
-<div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
+<style>#splash{display:none!important}
+#splashLogo{position:fixed;inset:0;background:#0a0614;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:salir .8s ease 3.4s forwards}
+#splashLogo img{width:300px;height:205px;object-fit:cover;object-position:top;animation:zoom 1.6s ease both;filter:drop-shadow(0 0 35px #a855f7)}
+#splashLogo h1{color:#fff;font-size:34px;margin:6px 0 4px;letter-spacing:1px}
+#splashLogo p{color:#c084fc;letter-spacing:4px;font-size:13px;opacity:0;animation:letra .8s ease 2s forwards}
+.letra{opacity:0;display:inline-block;animation:letra .45s ease forwards;animation-delay:calc(var(--d)*.09s + .7s)}
+@keyframes zoom{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes letra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes salir{to{opacity:0;visibility:hidden}}</style>
+<div id="splashLogo"><img src="IMG-20261229-WA4097.jpg"><h1><span class="letra" style="--d:0">A</span><span class="letra" style="--d:1">m</span><span class="letra" style="--d:2">o</span><span class="letra" style="--d:3">r</span><span class="letra" style="--d:4">&nbsp;</span><span class="letra" style="--d:5">e</span><span class="letra" style="--d:6">n</span><span class="letra" style="--d:7">&nbsp;</span><span class="letra" style="--d:8">C</span><span class="letra" style="--d:9">ó</span><span class="letra" style="--d:10">d</span><span class="letra" style="--d:11">i</span><span class="letra" style="--d:12">g</span><span class="letra" style="--d:13">o</span><span class="letra" style="--d:14">s</span></h1><p>CONECTA • ESCANEA • SORPRENDE</p></div><div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
 <div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n" id="letraN">N</div><p id="tocaTxt">Toca para abrir tu sorpresa</p><video id="introVideo" class="oculto" playsinline preload="auto"></video></div>
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p><p id="pasoTxt">Paso 1 de 8</p>

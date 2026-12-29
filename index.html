@@ -37,9 +37,10 @@ button{background:#a855f7;color:#fff;font-weight:bold}
 .video .info{position:absolute;left:16px;right:16px;bottom:14px}
 .episodio{display:flex;gap:12px;align-items:center;margin:12px 0}
 .episodio img{width:120px;height:70px;object-fit:cover;border-radius:10px}
-#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
-#intro .n{font-size:170px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914}
+#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden}
+#intro .n{font-size:170px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1}
 #intro p{color:#ccc}
+#introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
 #preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
 </style>
@@ -47,7 +48,11 @@ button{background:#a855f7;color:#fff;font-weight:bold}
 </head>
 <body>
 <div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n">N</div><p>Toca para abrir tu sorpresa</p></div>
+
+<div id="intro" class="oculto" onclick="abrirSorpresa()">
+<div class="n" id="letraN">N</div><p id="tocaTxt">Toca para abrir tu sorpresa</p>
+<video id="introVideo" class="oculto" playsinline preload="auto" src="Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4"></video>
+</div>
 
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p>
@@ -98,7 +103,7 @@ button{background:#a855f7;color:#fff;font-weight:bold}
 const SB='https://zhhaxzshsemdjfvucgqg.supabase.co';
 const KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
 emailjs.init("YUfdhuzD0uguZdkeo");
-let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null;
+let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,abriendo=false;
 
 function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
 
@@ -268,12 +273,27 @@ async function cargarVisor(id){
  datosVisor=filas[0];
  document.getElementById('intro').classList.remove('oculto');
 }
-function abrirSorpresa(){
+
+function mostrarSorpresa(){
  document.getElementById('intro').classList.add('oculto');
  document.getElementById('visor').classList.remove('oculto');
  document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
  iniciarContador(datosVisor.fecha);
  reproducir();
+}
+
+function abrirSorpresa(){
+ if(abriendo)return;abriendo=true;
+ let v=document.getElementById('introVideo');
+ document.getElementById('letraN').classList.add('oculto');
+ document.getElementById('tocaTxt').classList.add('oculto');
+ v.classList.remove('oculto');
+ v.currentTime=0;v.muted=false;v.volume=1;
+ v.onended=mostrarSorpresa;
+ v.onerror=mostrarSorpresa;
+ let p=v.play();
+ if(p)p.catch(mostrarSorpresa);
+ setTimeout(()=>{if(abriendo&&!document.getElementById('intro').classList.contains('oculto'))mostrarSorpresa();},8000);
 }
 let idUrl=new URLSearchParams(location.search).get('id');
 if(idUrl)cargarVisor(idUrl);

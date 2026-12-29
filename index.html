@@ -82,7 +82,7 @@ input,textarea{background:#1d1738;color:#fff}button{background:#a855f7;color:#ff
 const SB='https://zhhaxzshsemdjfvucgqg.supabase.co',KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
 if(window.emailjs)emailjs.init("YUfdhuzD0uguZdkeo");
 let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,abriendo=false,indice=0,intervalo=null;
-</script>function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
 let et=document.getElementById('prevEtiqueta'),sub=document.getElementById('prevSub'),prev=document.getElementById('preview');
 if(n=='Spotify'){et.innerHTML='<b>🟢 Spotify</b>';et.className='verde';sub.textContent='▶ Reproduciendo ahora';prev.style.borderColor='#1ed760';}
 else if(n=='YouTube'){et.innerHTML='<b>▶️ YouTube</b>';et.className='rojo';sub.textContent='1 M de vistas · hace 1 día';prev.style.borderColor='#ff0000';}

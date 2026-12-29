@@ -1,302 +1,193 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amor en Códigos</title>
 <style>
 body{font-family:Arial;background:#07051a;color:#fff;margin:0;padding:18px}
 #splash{position:fixed;inset:0;background:#07051a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;animation:salir .6s 2.6s forwards}
-#splash .corazon{font-size:90px;animation:latir .7s infinite alternate}
-#splash h1{color:#c084fc}
-@keyframes latir{from{transform:scale(1)}to{transform:scale(1.25)}}
-@keyframes salir{to{opacity:0;visibility:hidden}}
-.card{max-width:540px;margin:auto}
-.barra{height:8px;background:#2a2145;border-radius:20px;overflow:hidden}
-.barra div{height:100%;background:#a855f7}
+#splash .corazon{font-size:90px;animation:latir .7s infinite alternate}#splash h1{color:#c084fc}
+@keyframes latir{from{transform:scale(1)}to{transform:scale(1.25)}}@keyframes salir{to{opacity:0;visibility:hidden}}
+.card{max-width:540px;margin:auto}.barra{height:8px;background:#2a2145;border-radius:20px;overflow:hidden}.barra div{height:100%;background:#a855f7}
 input,textarea,button{width:100%;padding:15px;margin:9px 0;border-radius:14px;border:0;box-sizing:border-box;font-size:16px}
-input,textarea{background:#1d1738;color:#fff}
-button{background:#a855f7;color:#fff;font-weight:bold}
-.atras{background:#2a2145}
-.plantillas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.plantilla{background:#1d1738;border:2px solid #a855f7;border-radius:18px;padding:22px;text-align:center;font-weight:bold}
-.plantilla.sel{background:#a855f7}
-#vista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#vista img{width:100%;height:110px;object-fit:cover;border-radius:12px}
-.oculto{display:none!important}
-.cancion{display:flex;gap:12px;align-items:center;background:#1d1738;border:1px solid #a855f7;border-radius:16px;padding:12px;margin:10px 0}
-.cancion img{width:64px;height:64px;border-radius:12px}
+input,textarea{background:#1d1738;color:#fff}button{background:#a855f7;color:#fff;font-weight:bold}.atras{background:#2a2145}
+.plantillas{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plantilla{background:#1d1738;border:2px solid #a855f7;border-radius:18px;padding:22px;text-align:center;font-weight:bold}.plantilla.sel{background:#a855f7}
+#vista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#vista img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.oculto{display:none!important}.cancion{display:flex;gap:12px;align-items:center;background:#1d1738;border:1px solid #a855f7;border-radius:16px;padding:12px;margin:10px 0}.cancion img{width:64px;height:64px;border-radius:12px}
 #qr{display:block;margin:16px auto;width:230px;background:#fff;padding:10px;border-radius:16px}
-.titulo{font-size:34px;font-weight:bold;text-transform:uppercase}
-.rojo{color:#e50914}.verde{color:#1ed760}
-.video{position:relative;overflow:hidden;background:#000}
-.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
-.video img.activa{opacity:1;animation:zoom 4s linear forwards}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+.titulo{font-size:34px;font-weight:bold;text-transform:uppercase}.rojo{color:#e50914}.verde{color:#1ed760}
+.video{position:relative;overflow:hidden;background:#000}.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.video img.activa{opacity:1;animation:zoom 4s linear forwards}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
 .sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.95));z-index:2}
 #intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden}
-#intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}
-#intro p{color:#ccc}
+#intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}#intro p{color:#ccc}
 #introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .logoYt{background:#ff0000;color:#fff;font-size:70px;width:170px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #ff0000}
 .logoSp{background:#1ed760;color:#000;font-size:95px;width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #1ed760}
 .logoTt{color:#fff;font-size:160px;font-weight:900;text-shadow:6px 6px 0 #fe2c55,-6px -6px 0 #25f4ee;line-height:1}
-#preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
-#preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
-/* NETFLIX */
-.netflix{background:#000;border-radius:24px;margin:-18px;padding:0 0 22px;overflow:hidden}
-.nfTop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
-.nfLogo{color:#e50914;font-size:30px;font-weight:900;letter-spacing:2px}
-.nfGrande{position:relative;height:560px;max-height:72vh}
-.nfGrande .video{height:100%}
-.nfInfo{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;text-align:center}
-.nfTitulo{font-size:44px;font-weight:900;text-transform:uppercase;line-height:1.05;text-shadow:0 3px 14px #000}
-.nfBotones{display:flex;gap:12px;margin-top:16px}
-.nfBotones button{margin:0;border-radius:6px}
-.nfPlay{background:#fff!important;color:#000!important}
-.nfLista{background:rgba(90,90,90,.75)!important}
-.nfTexto{padding:18px;line-height:1.6}
-.nfFila{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 10px}
-.nfFila img{width:112px;height:168px;object-fit:cover;border-radius:8px;flex:0 0 auto}
-/* SPOTIFY */
-.spotify{background:linear-gradient(#3a3a3a,#121212 45%);border-radius:24px;margin:-18px;padding:18px}
-.spTop{display:flex;justify-content:space-between;color:#fff;font-size:22px}
-.spDesde{text-align:center;color:#ddd;font-size:14px;line-height:1.35;margin-top:-8px}
-.spDesde b{color:#fff}
-.spPortada{height:auto;aspect-ratio:1;border-radius:8px;margin:26px 0 24px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.spFila{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.spCancion{font-size:22px;font-weight:bold;line-height:1.25}
-.spArtista{color:#b3b3b3;margin-top:3px}
-.spCorazon{color:#1ed760;font-size:34px}
-.repBarra{display:flex;align-items:center;gap:10px;color:#b3b3b3;font-size:13px;margin-top:22px}
-.repFondo{flex:1;height:6px;background:#5a5a5a;border-radius:10px;overflow:hidden}
-#progreso{height:100%;width:0%;background:#fff}
-.repBotones{display:flex;align-items:center;justify-content:space-between;margin:18px 2px}
-.repBotones button{width:auto;background:none;margin:0;padding:4px;font-size:28px;color:#b3b3b3}
-.repBotones .play{width:72px;height:72px;border-radius:50%;background:#fff;color:#000;font-size:34px}
-.spLetra{background:#7a2d1d;border-radius:18px;padding:18px;line-height:1.65;margin-top:16px}
-/* YOUTUBE */
-.youtube{background:#0f0f0f;border-radius:24px;margin:-18px;padding:14px 14px 22px}
-.ytTop{display:flex;justify-content:space-between;align-items:center;font-size:20px;padding:4px 2px 12px}
-.ytPlayer{position:relative}
-.ytPlayer .video{height:auto;aspect-ratio:16/9;border-radius:12px}
-.ytCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+#preview{border:3px solid #e50914;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}#preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
+.netflix{background:#000;border-radius:24px;margin:-18px;padding:0 0 22px;overflow:hidden}.nfTop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.nfLogo{color:#e50914;font-size:30px;font-weight:900;letter-spacing:2px}.nfGrande{position:relative;height:560px;max-height:72vh}.nfGrande .video{height:100%}
+.nfInfo{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;text-align:center}.nfTitulo{font-size:44px;font-weight:900;text-transform:uppercase;line-height:1.05;text-shadow:0 3px 14px #000}
+.nfBotones{display:flex;gap:12px;margin-top:16px}.nfBotones button{margin:0;border-radius:6px}.nfPlay{background:#fff!important;color:#000!important}.nfLista{background:rgba(90,90,90,.75)!important}
+.nfTexto{padding:18px;line-height:1.6}.nfFila{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 10px}.nfFila img{width:112px;height:168px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.spotify{background:linear-gradient(#3a3a3a,#121212 45%);border-radius:24px;margin:-18px;padding:18px}.spTop{display:flex;justify-content:space-between;font-size:22px}
+.spDesde{text-align:center;color:#ddd;font-size:14px;line-height:1.35;margin-top:-8px}.spPortada{aspect-ratio:1;border-radius:8px;margin:26px 0 24px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.spFila{display:flex;justify-content:space-between;align-items:center;gap:14px}.spCancion{font-size:22px;font-weight:bold}.spArtista{color:#b3b3b3}.spCorazon{color:#1ed760;font-size:34px}
+.repBarra{display:flex;align-items:center;gap:10px;color:#b3b3b3;font-size:13px;margin-top:22px}.repFondo{flex:1;height:6px;background:#5a5a5a;border-radius:10px;overflow:hidden}#progreso{height:100%;width:0%;background:#fff}
+.repBotones{display:flex;align-items:center;justify-content:space-between;margin:18px 2px}.repBotones button{width:auto;background:none;margin:0;padding:4px;font-size:28px;color:#b3b3b3}
+.repBotones .play{width:72px;height:72px;border-radius:50%;background:#fff;color:#000;font-size:34px}.spLetra{background:#7a2d1d;border-radius:18px;padding:18px;line-height:1.65;margin-top:16px}
+.youtube{background:#0f0f0f;border-radius:24px;margin:-18px;padding:14px 14px 22px}.ytTop{display:flex;justify-content:space-between;font-size:20px;padding:4px 2px 12px}
+.ytPlayer{position:relative}.ytPlayer .video{aspect-ratio:16/9;border-radius:12px}.ytCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
 .ytCentro span{background:rgba(0,0,0,.65);width:74px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
-.ytControles{position:absolute;left:12px;right:12px;bottom:10px;z-index:4}
-.ytBarra{height:5px;background:rgba(255,255,255,.35);border-radius:10px;overflow:hidden;margin-bottom:8px}
-#progresoYt{height:100%;width:0%;background:#ff0000}
-.ytIconos{display:flex;justify-content:space-between;font-size:19px;text-shadow:0 2px 6px #000}
-.youtube .titulo{text-transform:none;font-size:23px;line-height:1.3;margin:14px 0 6px}
-.ytCanal{display:flex;gap:12px;align-items:center;margin:14px 0}
-.ytCanal img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-.ytCanal button{width:auto;margin:0 0 0 auto;background:#fff;color:#000;border-radius:30px;padding:10px 18px}
-.ytBtns{display:flex;gap:8px;flex-wrap:wrap}
-.ytBtns span{background:#272727;padding:9px 14px;border-radius:30px;font-size:14px}
-.ytDesc{background:#272727;border-radius:14px;padding:14px;line-height:1.6;margin-top:14px}
-.ytVideo{display:flex;gap:12px;margin:14px 0;align-items:center}
-.ytVideo img{width:150px;height:86px;object-fit:cover;border-radius:12px}
-.ytVideo small{color:#aaa}
-/* TIKTOK */
-.tiktok{background:#000;border-radius:24px;margin:-18px;overflow:hidden}
-.ttPantalla{position:relative;height:700px;max-height:86vh}
-.ttPantalla .video{height:100%}
-.ttTop{position:absolute;top:14px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:18px;font-weight:bold;text-shadow:0 2px 8px #000}
-.ttTop .activo{border-bottom:3px solid #fff;padding-bottom:5px}
-.ttIconos{position:absolute;right:12px;bottom:92px;text-align:center;font-size:38px;line-height:1.1;z-index:4;text-shadow:0 2px 8px #000}
-.ttIconos small{display:block;font-size:13px;margin:2px 0 18px}
-.ttPerfil{position:relative;width:54px;height:54px;margin:0 auto 22px}
-.ttPerfil img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.ytControles{position:absolute;left:12px;right:12px;bottom:10px;z-index:4}.ytBarra{height:5px;background:rgba(255,255,255,.35);border-radius:10px;overflow:hidden;margin-bottom:8px}
+#progresoYt{height:100%;width:0%;background:#ff0000}.ytIconos{display:flex;justify-content:space-between;font-size:19px;text-shadow:0 2px 6px #000}
+.youtube .titulo{text-transform:none;font-size:23px;line-height:1.3;margin:14px 0 6px}.ytCanal{display:flex;gap:12px;align-items:center;margin:14px 0}
+.ytCanal img{width:46px;height:46px;border-radius:50%;object-fit:cover}.ytCanal button{width:auto;margin:0 0 0 auto;background:#fff;color:#000;border-radius:30px;padding:10px 18px}
+.ytBtns{display:flex;gap:8px;flex-wrap:wrap}.ytBtns span{background:#272727;padding:9px 14px;border-radius:30px;font-size:14px}
+.ytDesc{background:#272727;border-radius:14px;padding:14px;line-height:1.6;margin-top:14px}.ytVideo{display:flex;gap:12px;margin:14px 0;align-items:center}
+.ytVideo img{width:150px;height:86px;object-fit:cover;border-radius:12px}.ytVideo small{color:#aaa}
+.tiktok{background:#000;border-radius:24px;margin:-18px;overflow:hidden}.ttPantalla{position:relative;height:700px;max-height:86vh}.ttPantalla .video{height:100%}
+.ttTop{position:absolute;top:14px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:18px;font-weight:bold;text-shadow:0 2px 8px #000}.ttTop .activo{border-bottom:3px solid #fff;padding-bottom:5px}
+.ttIconos{position:absolute;right:12px;bottom:92px;text-align:center;font-size:38px;line-height:1.1;z-index:4;text-shadow:0 2px 8px #000}.ttIconos small{display:block;font-size:13px;margin:2px 0 18px}
+.ttPerfil{position:relative;width:54px;height:54px;margin:0 auto 22px}.ttPerfil img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff}
 .ttPerfil span{position:absolute;left:17px;bottom:-11px;background:#fe2c55;width:20px;height:20px;border-radius:50%;font-size:17px;line-height:20px}
-.ttDisco{width:46px;height:46px;border-radius:50%;object-fit:cover;border:11px solid #222;animation:girar 4s linear infinite}
-@keyframes girar{to{transform:rotate(360deg)}}
+.ttDisco{width:46px;height:46px;border-radius:50%;object-fit:cover;border:11px solid #222;animation:girar 4s linear infinite}@keyframes girar{to{transform:rotate(360deg)}}
 .ttInfo{position:absolute;left:14px;right:86px;bottom:76px;z-index:4;text-shadow:0 2px 8px #000;line-height:1.45}
 .ttNav{display:flex;justify-content:space-around;align-items:center;background:#000;padding:10px 4px 14px;font-size:12px;text-align:center;border-top:1px solid #222}
-.ttNav b{display:block;font-size:23px}
-.ttMas{background:linear-gradient(90deg,#25f4ee 0 33%,#fff 33% 66%,#fe2c55 66%);color:#000;font-size:28px;font-weight:bold;width:46px;border-radius:10px;line-height:34px}
+.ttNav b{display:block;font-size:23px}.ttMas{background:linear-gradient(90deg,#25f4ee 0 33%,#fff 33% 66%,#fe2c55 66%);color:#000;font-size:28px;font-weight:bold;width:46px;border-radius:10px;line-height:34px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-</head>
-<body>
+</head><body>
 <div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-
-<div id="intro" class="oculto" onclick="abrirSorpresa()">
-<div class="n" id="letraN">N</div><p id="tocaTxt">Toca para abrir tu sorpresa</p>
-<video id="introVideo" class="oculto" playsinline preload="auto"></video>
-</div>
-
+<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n" id="letraN">N</div><p id="tocaTxt">Toca para abrir tu sorpresa</p><video id="introVideo" class="oculto" playsinline preload="auto"></video></div>
 <div class="card" id="creador">
-<p><b>💜 Amor en Códigos</b> · Gratis</p>
-<p id="pasoTxt">Paso 1 de 8</p>
+<p><b>💜 Amor en Códigos</b> · Gratis</p><p id="pasoTxt">Paso 1 de 8</p>
 <div class="barra"><div id="barra" style="width:12.5%"></div></div>
 <div id="preview"><p id="prevEtiqueta" class="rojo"><b>NETFLIX</b></p><img id="prevFoto"><div class="titulo" id="prevTitulo">Su Historia</div><p id="prevSub">▶ Play · + Mi lista</p></div>
-
 <div class="paso" id="p1"><h2>Empecemos.</h2><div class="plantillas">
-<div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div>
-<div class="plantilla" onclick="elegir(this,'Spotify')">🟢 Spotify</div>
-<div class="plantilla" onclick="elegir(this,'YouTube')">▶️ YouTube</div>
-<div class="plantilla" onclick="elegir(this,'TikTok')">🎵 TikTok</div>
-</div></div>
-
-<div class="paso oculto" id="p2"><h2>Tus mejores recuerdos</h2><p>Subí todas las fotos que quieras, sin límite.</p>
-<input id="fotos" type="file" accept="image/*" multiple><p id="conteo"></p><div id="vista"></div></div>
-
-<div class="paso oculto" id="p3"><h2>Título de tu homenaje</h2>
-<input id="titulo" placeholder="Ej: Juan y María" oninput="document.getElementById('prevTitulo').textContent=this.value||'Su Historia'"></div>
-
+<div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div><div class="plantilla" onclick="elegir(this,'Spotify')">🟢 Spotify</div>
+<div class="plantilla" onclick="elegir(this,'YouTube')">▶️ YouTube</div><div class="plantilla" onclick="elegir(this,'TikTok')">🎵 TikTok</div></div></div>
+<div class="paso oculto" id="p2"><h2>Tus mejores recuerdos</h2><p>Subí todas las fotos que quieras, sin límite.</p><input id="fotos" type="file" accept="image/*" multiple><p id="conteo"></p><div id="vista"></div></div>
+<div class="paso oculto" id="p3"><h2>Título de tu homenaje</h2><input id="titulo" placeholder="Ej: Juan y María" oninput="document.getElementById('prevTitulo').textContent=this.value||'Su Historia'"></div>
 <div class="paso oculto" id="p4"><h2>Contador de Tiempo</h2><input id="fecha" type="datetime-local"></div>
-
-<div class="paso oculto" id="p5"><h2>Un mensaje especial</h2>
-<button onclick="generarIA()">✨ GENERAR CON IA</button>
-<textarea id="mensaje" rows="7" placeholder="Tu mensaje"></textarea></div>
-
-<div class="paso oculto" id="p6"><h2>Banda sonora</h2>
-<input id="buscar" placeholder="Busca tu canción">
-<button onclick="buscarCancion()">🔎 Buscar canción</button>
-<div id="resultados"></div><p id="elegida"></p></div>
-
-<div class="paso oculto" id="p7"><h2>¡Casi listo!</h2><p>Correo opcional. Gratis.</p>
-<input id="correo" type="email" placeholder="tu@correo.com"></div>
-
-<div class="paso oculto" id="p8"><h2>🎉 Tu sorpresa está lista</h2>
-<p id="estado" style="text-align:center">Guardando...</p>
-<div id="final"></div><h3 style="text-align:center">Tu código QR</h3><img id="qr">
-<p id="linkTxt" style="word-break:break-all;font-size:13px"></p>
-<button onclick="location.reload()">Crear otra gratis</button></div>
-
-<button class="atras" id="btnAtras" onclick="mover(-1)">Atrás</button>
-<button id="btnSeguir" onclick="mover(1)">Continuar</button>
+<div class="paso oculto" id="p5"><h2>Un mensaje especial</h2><button onclick="generarIA()">✨ GENERAR CON IA</button><textarea id="mensaje" rows="7" placeholder="Tu mensaje"></textarea></div>
+<div class="paso oculto" id="p6"><h2>Banda sonora</h2><input id="buscar" placeholder="Busca tu canción"><button onclick="buscarCancion()">🔎 Buscar canción</button><div id="resultados"></div><p id="elegida"></p></div>
+<div class="paso oculto" id="p7"><h2>¡Casi listo!</h2><p>Correo opcional. Gratis.</p><input id="correo" type="email" placeholder="tu@correo.com"></div>
+<div class="paso oculto" id="p8"><h2>🎉 Tu sorpresa está lista</h2><p id="estado" style="text-align:center">Guardando...</p><div id="final"></div><h3 style="text-align:center">Tu código QR</h3><img id="qr"><p id="linkTxt" style="word-break:break-all;font-size:13px"></p><button onclick="location.reload()">Crear otra gratis</button></div>
+<button class="atras" id="btnAtras" onclick="mover(-1)">Atrás</button><button id="btnSeguir" onclick="mover(1)">Continuar</button>
 </div>
-
 <div class="card oculto" id="visor"><div id="finalVisor"></div></div>
-
 <script>
-const SB='https://zhhaxzshsemdjfvucgqg.supabase.co';
-const KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
-emailjs.init("YUfdhuzD0uguZdkeo");
-let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,abriendo=false;
-
-function elegir(el,n){
- plantilla=n;
- document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
- let et=document.getElementById('prevEtiqueta'),sub=document.getElementById('prevSub'),prev=document.getElementById('preview');
- if(n=='Spotify'){et.innerHTML='<b>🟢 Spotify</b>';et.className='verde';sub.textContent='▶ Reproduciendo ahora';prev.style.borderColor='#1ed760';}
- else if(n=='YouTube'){et.innerHTML='<b>▶️ YouTube</b>';et.className='rojo';sub.textContent='1 M de vistas · hace 1 día';prev.style.borderColor='#ff0000';}
- else if(n=='TikTok'){et.innerHTML='<b>🎵 TikTok</b>';et.className='';sub.textContent='❤️ 1 M · 💬 9999';prev.style.borderColor='#fe2c55';}
- else{et.innerHTML='<b>NETFLIX</b>';et.className='rojo';sub.textContent='▶ Play · + Mi lista';prev.style.borderColor='#e50914';}
-}
-
-function comprimir(file){
- return new Promise((ok,no)=>{
-  let img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{
-   let escala=Math.min(1,1000/Math.max(img.width,img.height));
-   let c=document.createElement('canvas');
-   c.width=Math.round(img.width*escala);c.height=Math.round(img.height*escala);
-   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-   URL.revokeObjectURL(url);
-   c.toBlob(b=>b?ok(b):no(new Error('No se pudo comprimir')),'image/jpeg',0.72);
-  };
-  img.onerror=no;img.src=url;
- });
-}
-
-document.getElementById('fotos').addEventListener('change',async e=>{
- archivos=[];document.getElementById('vista').innerHTML='';
- let lista=[...e.target.files];
- for(let i=0;i<lista.length;i++){
-  document.getElementById('conteo').textContent='Preparando foto '+(i+1)+' de '+lista.length+'...';
-  try{
-   let blob=await comprimir(lista[i]);archivos.push(blob);
-   let src=URL.createObjectURL(blob);
-   if(archivos.length==1)document.getElementById('prevFoto').src=src;
-   document.getElementById('vista').innerHTML+='<img src="'+src+'">';
-  }catch(err){}
- }
- document.getElementById('conteo').textContent='✅ '+archivos.length+' fotos listas';
-});
-
-function generarIA(){
- let t=document.getElementById('titulo').value||'mi amor';
- let a=['Desde que llegaste','Contigo aprendí que','Tu amor es','Si me preguntan por mi lugar favorito','Cada día a tu lado','Eres la casualidad más bonita'];
- let b=['mi vida tiene más color, más calma y más sentido','hasta lo simple se vuelve inolvidable','tu sonrisa puede arreglar hasta mi peor día','tu abrazo es mi puerto seguro','quiero seguir escribiendo esta historia sin final','mi corazón te elige una y otra vez'];
- let c=['Gracias por ser mi historia, '+t+'.','Te amo hoy, mañana y siempre, '+t+'.','Prometo cuidarte en cada capítulo, '+t+'.','Eres el mejor regalo que me dio la vida, '+t+'.','Contigo quiero todo, '+t+'.'];
- let n;do{n=Math.floor(Math.random()*a.length);}while(n==ultimoMensaje);
- ultimoMensaje=n;
- document.getElementById('mensaje').value=a[n]+', '+b[Math.floor(Math.random()*b.length)]+'. '+c[Math.floor(Math.random()*c.length)];
-}
-
-function buscarCancion(){
- let q=document.getElementById('buscar').value;
- document.getElementById('resultados').innerHTML='Buscando...';
- let s=document.createElement('script');
- s.src='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&callback=mostrarCanciones';
- document.body.appendChild(s);
-}
-function mostrarCanciones(d){
- window.lista=d.results;
- document.getElementById('resultados').innerHTML=d.results.map((c,i)=>'<div class="cancion" onclick="elegirCancion('+i+')"><img src="'+c.artworkUrl100+'"><div><b>'+c.trackName+'</b><br>'+c.artistName+'</div></div>').join('');
-}
-function elegirCancion(i){
- let c=window.lista[i];
- cancion={trackName:c.trackName,artistName:c.artistName,previewUrl:c.previewUrl,artworkUrl100:c.artworkUrl100};
- document.getElementById('elegida').innerHTML='✅ '+c.trackName+' - '+c.artistName;
-}
-
-function mover(d){
- paso=Math.min(8,Math.max(1,paso+d));
- document.querySelectorAll('.paso').forEach(x=>x.classList.add('oculto'));
- document.getElementById('p'+paso).classList.remove('oculto');
- document.getElementById('pasoTxt').textContent='Paso '+paso+' de 8';
- document.getElementById('barra').style.width=(paso*12.5)+'%';
- document.getElementById('preview').style.display=paso==8?'none':'block';
- document.getElementById('btnSeguir').style.display=paso==8?'none':'block';
- document.getElementById('btnAtras').style.display=paso==8?'none':'block';
- if(paso==8)terminar();
-}
-
-function slideshow(d,clase){
- let html='<div class="video '+(clase||'')+'" id="video">';
- d.fotos.forEach((f,i)=>{html+='<img class="'+(i==0?'activa':'')+'" src="'+f+'">';});
- return html+'</div>';
-}
-function audioHTML(d){
- return d.cancion?'<audio id="audio" src="'+d.cancion.previewUrl+'" ontimeupdate="actualizarBarra(this)" onended="togglePlay()"></audio>':'';
-}
-
+const SB='https://zhhaxzshsemdjfvucgqg.supabase.co',KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
+if(window.emailjs)emailjs.init("YUfdhuzD0uguZdkeo");
+let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,abriendo=false,indice=0,intervalo=null;
+</script>function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+let et=document.getElementById('prevEtiqueta'),sub=document.getElementById('prevSub'),prev=document.getElementById('preview');
+if(n=='Spotify'){et.innerHTML='<b>🟢 Spotify</b>';et.className='verde';sub.textContent='▶ Reproduciendo ahora';prev.style.borderColor='#1ed760';}
+else if(n=='YouTube'){et.innerHTML='<b>▶️ YouTube</b>';et.className='rojo';sub.textContent='1 M de vistas · hace 1 día';prev.style.borderColor='#ff0000';}
+else if(n=='TikTok'){et.innerHTML='<b>🎵 TikTok</b>';et.className='';sub.textContent='❤️ 1 M · 💬 9999';prev.style.borderColor='#fe2c55';}
+else{et.innerHTML='<b>NETFLIX</b>';et.className='rojo';sub.textContent='▶ Play · + Mi lista';prev.style.borderColor='#e50914';}}
+function comprimir(file){return new Promise((ok,no)=>{let img=new Image(),url=URL.createObjectURL(file);
+img.onload=()=>{let e=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');
+c.width=Math.round(img.width*e);c.height=Math.round(img.height*e);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+URL.revokeObjectURL(url);c.toBlob(b=>b?ok(b):no(new Error('foto')),'image/jpeg',0.72);};img.onerror=no;img.src=url;});}
+document.getElementById('fotos').addEventListener('change',async e=>{archivos=[];document.getElementById('vista').innerHTML='';let lista=[...e.target.files];
+for(let i=0;i<lista.length;i++){document.getElementById('conteo').textContent='Preparando foto '+(i+1)+' de '+lista.length+'...';
+try{let blob=await comprimir(lista[i]);archivos.push(blob);let src=URL.createObjectURL(blob);
+if(archivos.length==1)document.getElementById('prevFoto').src=src;document.getElementById('vista').innerHTML+='<img src="'+src+'">';}catch(err){}}
+document.getElementById('conteo').textContent='✅ '+archivos.length+' fotos listas';});
+function generarIA(){let t=document.getElementById('titulo').value||'mi amor';
+let a=['Desde que llegaste','Contigo aprendí que','Tu amor es','Si me preguntan por mi lugar favorito','Cada día a tu lado','Eres la casualidad más bonita'];
+let b=['mi vida tiene más color, más calma y más sentido','hasta lo simple se vuelve inolvidable','tu sonrisa puede arreglar hasta mi peor día','tu abrazo es mi puerto seguro','quiero seguir escribiendo esta historia sin final','mi corazón te elige una y otra vez'];
+let c=['Gracias por ser mi historia, '+t+'.','Te amo hoy, mañana y siempre, '+t+'.','Prometo cuidarte en cada capítulo, '+t+'.','Eres el mejor regalo que me dio la vida, '+t+'.','Contigo quiero todo, '+t+'.'];
+let n;do{n=Math.floor(Math.random()*a.length);}while(n==ultimoMensaje);ultimoMensaje=n;
+document.getElementById('mensaje').value=a[n]+', '+b[Math.floor(Math.random()*b.length)]+'. '+c[Math.floor(Math.random()*c.length)];}
+function buscarCancion(){document.getElementById('resultados').innerHTML='Buscando...';let s=document.createElement('script');
+s.src='https://itunes.apple.com/search?term='+encodeURIComponent(document.getElementById('buscar').value)+'&media=music&limit=8&callback=mostrarCanciones';document.body.appendChild(s);}
+function mostrarCanciones(d){window.lista=d.results;document.getElementById('resultados').innerHTML=d.results.map((c,i)=>'<div class="cancion" onclick="elegirCancion('+i+')"><img src="'+c.artworkUrl100+'"><div><b>'+c.trackName+'</b><br>'+c.artistName+'</div></div>').join('');}
+function elegirCancion(i){let c=window.lista[i];cancion={trackName:c.trackName,artistName:c.artistName,previewUrl:c.previewUrl,artworkUrl100:c.artworkUrl100};
+document.getElementById('elegida').innerHTML='✅ '+c.trackName+' - '+c.artistName;}
+function mover(d){paso=Math.min(8,Math.max(1,paso+d));document.querySelectorAll('.paso').forEach(x=>x.classList.add('oculto'));
+document.getElementById('p'+paso).classList.remove('oculto');document.getElementById('pasoTxt').textContent='Paso '+paso+' de 8';
+document.getElementById('barra').style.width=(paso*12.5)+'%';document.getElementById('preview').style.display=paso==8?'none':'block';
+document.getElementById('btnSeguir').style.display=paso==8?'none':'block';document.getElementById('btnAtras').style.display=paso==8?'none':'block';if(paso==8)terminar();}
+function slideshow(d,clase){let h='<div class="video '+(clase||'')+'" id="video">';d.fotos.forEach((f,i)=>{h+='<img class="'+(i==0?'activa':'')+'" src="'+f+'">';});return h+'</div>';}
+function audioHTML(d){return d.cancion?'<audio id="audio" src="'+d.cancion.previewUrl+'" ontimeupdate="actualizarBarra(this)" onended="togglePlay()"></audio>':'';}
 function armarHTML(d){
- if(d.plantilla=='Spotify'){
-  let nombre=d.cancion?d.cancion.trackName:d.titulo;
-  let artista=d.cancion?d.cancion.artistName:'Nuestra historia';
-  let html='<div class="spotify"><div class="spTop"><span>⌄</span><span>⋯</span></div>';
-  html+='<div class="spDesde">Reproduciendo desde tu biblioteca<br><b>'+d.titulo+'</b></div>';
-  html+=slideshow(d,'spPortada');
-  html+='<div class="spFila"><div><div class="spCancion">'+nombre+'</div><div class="spArtista">'+artista+'</div></div><div class="spCorazon">♥</div></div>';
-  html+='<div class="repBarra"><span id="tActual">0:00</span><div class="repFondo"><div id="progreso"></div></div><span id="tRestante">-0:30</span></div>';
-  html+='<div class="repBotones"><button>🔀</button><button onclick="cambiarFoto(-1)">⏮</button><button class="play" id="btnPausa" onclick="togglePlay()">⏸</button><button onclick="cambiarFoto(1)">⏭</button><button>🔁</button></div>';
-  html+='<div style="display:flex;justify-content:space-between;color:#b3b3b3;font-size:22px"><span>📺</span><span>↗</span><span>☰</span></div>';
-  html+=audioHTML(d);
-  html+='<div class="spLetra"><b>Letra</b><br><br>'+d.mensaje+'<br><br>❤️ <span id="contador"></span> juntos</div>';
-  return html+'</div>';
- }
- if(d.plantilla=='YouTube'){
-  let html='<div class="youtube"><div class="ytTop"><span><span style="background:#ff0000;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></span><span>🔍 &nbsp;⋮</span></div>';
-  html+='<div class="ytPlayer" onclick="togglePlay()">'+slideshow(d);
-  html+='<div class="ytCentro"><span id="ytCentro">⏸</span></div>';
-  html+='<div class="ytControles"><div class="ytBarra"><div id="progresoYt"></div></div><div class="ytIconos"><span>⏸ &nbsp;⏭ &nbsp;🔊</span><span id="tActual">0:00</span><span>⚙ &nbsp;⛶</span></div></div></div>';
-  html+='<div class="titulo">'+d.titulo+' ❤️ '+d.mensaje+'</div><p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>';
-  html+='<div class="ytCanal"><img src="'+(d.fotos[0]||'')+'"><div><b>'+d.titulo+'</b><br><small style="color:#aaa">1 M suscriptores</small></div><button>Suscribirse</button></div>';
-  html+='<div class="ytBtns"><span>👍 999 mil</span><span>👎</span><span>↗ Compartir</span><span>⬇ Descargar</span><span>✂ Recortar</span></div>';
-  html+=audioHTML(d);
-  if(d.cancion)html+='<p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
-  html+='<div class="ytDesc"><b>Descripción</b><br>'+d.mensaje+'<br><br>⏱️ <span id="contador"></span> juntos</div><h3>Videos relacionados</h3>';
-  d.fotos.forEach((f,i)=>{html+='<div class="ytVideo" onclick="ponerFoto('+i+')"><img src="'+f+'"><div><b>Nuestro momento '+(i+1)+'</b><br><small>'+d.titulo+' · 1 M vistas</small></div></div>';});
-  return html+'</div>';
- }
- if(d.plantilla=='TikTok'){
-  let html='<div class="tiktok"><div class="ttPantalla" onclick="togglePlay()">'+slideshow(d)+'<div class="sombra"></div>';
-  html+='<div class="ttTop"><span>📺 LIVE</span><span>Siguiendo</span><span class="activo">Para ti</span><span>🔍</span></div>';
-  html+='<div class="ttIconos"><div class="ttPerfil"><img src="'+(d.fotos[0]||'')+'"><span>+</span></div>';
-  html+='❤️<small>1.2 M</small>💬<small>9999</small>🔖<small>8888</small>↗️<small>7777</small>';
-  if(d.fotos[0])html+='<img class="ttDisco" src="'+d.fotos[0]+'">';
-  html+='</div>';
-  html+='<div class="ttInfo"><b>@'+d.titulo.replace(/\s+/g,'')+'</b><br>'+d.mensaje+'<br>🎵 
+if(d.plantilla=='Spotify'){let nombre=d.cancion?d.cancion.trackName:d.titulo,artista=d.cancion?d.cancion.artistName:'Nuestra historia';
+let h='<div class="spotify"><div class="spTop"><span>⌄</span><span>⋯</span></div><div class="spDesde">Reproduciendo desde tu biblioteca<br><b>'+d.titulo+'</b></div>';
+h+=slideshow(d,'spPortada');h+='<div class="spFila"><div><div class="spCancion">'+nombre+'</div><div class="spArtista">'+artista+'</div></div><div class="spCorazon">♥</div></div>';
+h+='<div class="repBarra"><span id="tActual">0:00</span><div class="repFondo"><div id="progreso"></div></div><span id="tRestante">-0:30</span></div>';
+h+='<div class="repBotones"><button>🔀</button><button onclick="cambiarFoto(-1)">⏮</button><button class="play" id="btnPausa" onclick="togglePlay()">⏸</button><button onclick="cambiarFoto(1)">⏭</button><button>🔁</button></div>';
+h+='<div style="display:flex;justify-content:space-between;color:#b3b3b3;font-size:22px"><span>📺</span><span>↗</span><span>☰</span></div>'+audioHTML(d);
+h+='<div class="spLetra"><b>Letra</b><br><br>'+d.mensaje+'<br><br>❤️ <span id="contador"></span> juntos</div>';return h+'</div>';}
+if(d.plantilla=='YouTube'){let h='<div class="youtube"><div class="ytTop"><span><span style="background:#ff0000;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></span><span>🔍 ⋮</span></div>';
+h+='<div class="ytPlayer" onclick="togglePlay()">'+slideshow(d)+'<div class="ytCentro"><span id="ytCentro">⏸</span></div>';
+h+='<div class="ytControles"><div class="ytBarra"><div id="progresoYt"></div></div><div class="ytIconos"><span>⏸ ⏭ 🔊</span><span id="tActual">0:00</span><span>⚙ ⛶</span></div></div></div>';
+h+='<div class="titulo">'+d.titulo+' ❤️ '+d.mensaje+'</div><p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>';
+h+='<div class="ytCanal"><img src="'+(d.fotos[0]||'')+'"><div><b>'+d.titulo+'</b><br><small style="color:#aaa">1 M suscriptores</small></div><button>Suscribirse</button></div>';
+h+='<div class="ytBtns"><span>👍 999 mil</span><span>👎</span><span>↗ Compartir</span><span>⬇ Descargar</span><span>✂ Recortar</span></div>'+audioHTML(d);
+if(d.cancion)h+='<p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
+h+='<div class="ytDesc"><b>Descripción</b><br>'+d.mensaje+'<br><br>⏱️ <span id="contador"></span> juntos</div><h3>Videos relacionados</h3>';
+d.fotos.forEach((f,i)=>{h+='<div class="ytVideo" onclick="ponerFoto('+i+')"><img src="'+f+'"><div><b>Nuestro momento '+(i+1)+'</b><br><small>'+d.titulo+' · 1 M vistas</small></div></div>';});return h+'</div>';}
+if(d.plantilla=='TikTok'){let h='<div class="tiktok"><div class="ttPantalla" onclick="togglePlay()">'+slideshow(d)+'<div class="sombra"></div>';
+h+='<div class="ttTop"><span>📺 LIVE</span><span>Siguiendo</span><span class="activo">Para ti</span><span>🔍</span></div>';
+h+='<div class="ttIconos"><div class="ttPerfil"><img src="'+(d.fotos[0]||'')+'"><span>+</span></div>❤️<small>1.2 M</small>💬<small>9999</small>🔖<small>8888</small>↗️<small>7777</small>';
+if(d.fotos[0])h+='<img class="ttDisco" src="'+d.fotos[0]+'">';
+h+='</div><div class="ttInfo"><b>@'+d.titulo.replace(/\s+/g,'')+'</b><br>'+d.mensaje+'<br>🎵 '+(d.cancion?d.cancion.trackName+' - '+d.cancion.artistName:'sonido original · '+d.titulo)+'<br>❤️ <span id="contador"></span> juntos</div></div>';
+h+='<div class="ttNav"><span><b>⌂</b>Inicio</span><span><b>👥</b>Amigos</span><span class="ttMas">+</span><span><b>💬</b>Mensajes</span><span><b>👤</b>Perfil</span></div>'+audioHTML(d);return h+'</div>';}
+let h='<div class="netflix"><div class="nfTop"><span class="nfLogo">NETFLIX</span><span style="font-size:24px">🔍</span></div>';
+h+='<div class="nfGrande">'+slideshow(d)+'<div class="sombra"></div><div class="nfInfo"><div class="nfTitulo">'+d.titulo+'</div>';
+h+='<p style="color:#46d369"><b>99% de coincidencia</b> <span style="color:#fff">· HD · Romance</span></p>';
+h+='<div class="nfBotones"><button class="nfPlay" onclick="reproducir()">▶ Play</button><button class="nfLista">+ Mi lista</button></div></div></div>'+audioHTML(d);
+if(d.cancion)h+='<p style="padding:0 18px">🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
+h+='<div class="nfTexto">'+d.mensaje+'<br><br><span style="color:#aaa">Elenco:</span> '+d.titulo+'<br><span style="color:#aaa">Géneros:</span> Romance, Drama, Familia<br><br>❤️ <span id="contador"></span> juntos</div>';
+h+='<h3 style="padding:0 18px">Nuestra historia</h3><div class="nfFila">';d.fotos.forEach((f,i)=>{h+='<img src="'+f+'" onclick="ponerFoto('+i+')">';});
+h+='</div><h3 style="padding:0 18px">Más como esto</h3><div class="nfFila">';
+d.fotos.slice().reverse().forEach((f,i)=>{h+='<img src="'+f+'" onclick="ponerFoto('+(d.fotos.length-1-i)+')">';});return h+'</div></div>';}
+function iniciarContador(fecha){setInterval(()=>{let el=document.getElementById('contador');if(!el)return;let dif=Date.now()-new Date(fecha);
+el.textContent=Math.floor(dif/86400000)+' días, '+(Math.floor(dif/3600000)%24)+'h '+(Math.floor(dif/60000)%60)+'m '+(Math.floor(dif/1000)%60)+'s';},1000);}
+async function terminar(){let estado=document.getElementById('estado');
+let d={plantilla:plantilla,titulo:document.getElementById('titulo').value||'Su Historia de Amor',mensaje:document.getElementById('mensaje').value,fecha:new Date(document.getElementById('fecha').value||Date.now()).toISOString(),correo:document.getElementById('correo').value,cancion:cancion,fotos:[]};
+try{let carpeta=Date.now()+'-'+Math.random().toString(36).slice(2,8),urls=[];
+for(let i=0;i<archivos.length;i++){estado.textContent='Subiendo foto '+(i+1)+' de '+archivos.length+'...';let ruta=carpeta+'/'+i+'.jpg';
+let r=await fetch(SB+'/storage/v1/object/fotos/'+ruta,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},body:archivos[i]});
+if(!r.ok)throw new Error(await r.text());urls.push(SB+'/storage/v1/object/public/fotos/'+ruta);}
+d.fotos=urls;document.getElementById('final').innerHTML=armarHTML(d);iniciarContador(d.fecha);estado.textContent='Guardando sorpresa...';
+let r2=await fetch(SB+'/rest/v1/sorpresas',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(d)});
+if(!r2.ok)throw new Error(await r2.text());let guardada=(await r2.json())[0];
+let link=location.origin+location.pathname+'?id='+guardada.id,qrLink='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(link);
+document.getElementById('qr').src=qrLink;document.getElementById('linkTxt').textContent=link;estado.textContent='✅ Guardado. Tu QR ya funciona';
+if(d.correo&&window.emailjs)emailjs.send("service_ctvskfz","template_76yeygm",{to_email:d.correo,correo:d.correo,email:d.correo,nombre:d.titulo,nombres:d.titulo,titulo:d.titulo,mensaje:d.mensaje,qr_link:qrLink,link:link})
+.then(()=>{estado.textContent='✅ Guardado y QR enviado a tu correo';}).catch(()=>{estado.textContent='✅ Guardado. El correo falló, pero tu QR sí funciona';});
+}catch(e){estado.textContent='❌ Error: '+(e.message||JSON.stringify(e));}}
+function reproducir(){let a=document.getElementById('audio');if(a)a.play();let b=document.getElementById('btnPausa');if(b)b.textContent='⏸';
+let c=document.getElementById('ytCentro');if(c)c.textContent='⏸';if(!document.querySelectorAll('#video img').length)return;
+if(intervalo)clearInterval(intervalo);intervalo=setInterval(()=>cambiarFoto(1),3500);}
+function cambiarFoto(dir){let imgs=document.querySelectorAll('#video img');if(!imgs.length)return;imgs[indice].classList.remove('activa');
+indice=(indice+dir+imgs.length)%imgs.length;imgs[indice].classList.add('activa');}
+function ponerFoto(i){let imgs=document.querySelectorAll('#video img');if(!imgs[i])return;imgs[indice].classList.remove('activa');indice=i;imgs[indice].classList.add('activa');window.scrollTo({top:0,behavior:'smooth'});}
+function togglePlay(){let a=document.getElementById('audio'),b=document.getElementById('btnPausa'),c=document.getElementById('ytCentro');
+if(a&&!a.paused){a.pause();clearInterval(intervalo);if(b)b.textContent='▶';if(c)c.textContent='▶';}
+else if(!a&&intervalo){clearInterval(intervalo);intervalo=null;if(c)c.textContent='▶';}else reproducir();}
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function actualizarBarra(a){if(!a.duration)return;let pct=(a.currentTime/a.duration*100)+'%';
+let p=document.getElementById('progreso');if(p)p.style.width=pct;let py=document.getElementById('progresoYt');if(py)py.style.width=pct;
+let t=document.getElementById('tActual');if(t)t.textContent=fmt(a.currentTime);let r=document.getElementById('tRestante');if(r)r.textContent='-'+fmt(a.duration-a.currentTime);}
+async function cargarVisor(id){document.getElementById('creador').classList.add('oculto');
+let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+id+'&select=*',{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}}),filas=await r.json();
+if(!filas.length){document.body.innerHTML='<h2 style="text-align:center">Sorpresa no encontrada</h2>';return;}datosVisor=filas[0];
+let n=document.getElementById('letraN'),toca=document.getElementById('tocaTxt'),v=document.getElementById('introVideo');
+if(datosVisor.plantilla=='Spotify'){n.textContent='♫';n.className='logoSp';toca.textContent='Spotify · Toca para reproducir';v.src='Spotify.mp4';}
+else if(datosVisor.plantilla=='YouTube'){n.textContent='▶';n.className='logoYt';toca.textContent='YouTube · Toca para ver tu video';v.src='YouTube.mp4';}
+else if(datosVisor.plantilla=='TikTok'){n.textContent='♪';n.className='logoTt';toca.textContent='TikTok · Toca para ver tu video';v.src='TIKTOK.mp4';}
+else{n.textContent='N';n.className='n';toca.textContent='Netflix · Toca para abrir tu sorpresa';v.src='Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4';}
+v.load();document.getElementById('intro').classList.remove('oculto');}
+function mostrarSorpresa(){document.getElementById('intro').classList.add('oculto');document.getElementById('visor').classList.remove('oculto');
+document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);iniciarContador(datosVisor.fecha);reproducir();}
+function abrirSorpresa(){if(abriendo)return;abriendo=true;let v=document.getElementById('introVideo');
+document.getElementById('letraN').classList.add('oculto');document.getElementById('tocaTxt').classList.add('oculto');v.classList.remove('oculto');
+v.currentTime=0;v.muted=false;v.volume=1;v.onended=mostrarSorpresa;v.onerror=mostrarSorpresa;let p=v.play();if(p)p.catch(mostrarSorpresa);
+setTimeout(()=>{if(abriendo&&!document.getElementById('intro').classList.contains('oculto'))mostrarSorpresa();},10000);}
+let idUrl=new URLSearchParams(location.search).get('id');if(idUrl)cargarVisor(idUrl);
+</script></body></html>

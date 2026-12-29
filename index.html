@@ -28,21 +28,91 @@ button{background:#a855f7;color:#fff;font-weight:bold}
 .cancion img{width:64px;height:64px;border-radius:12px}
 #qr{display:block;margin:16px auto;width:230px;background:#fff;padding:10px;border-radius:16px}
 .titulo{font-size:34px;font-weight:bold;text-transform:uppercase}
-.rojo{color:#e50914}
-.video{position:relative;overflow:hidden;border-radius:20px;height:430px;background:#000}
+.rojo{color:#e50914}.verde{color:#1ed760}
+.video{position:relative;overflow:hidden;background:#000}
 .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
 .video img.activa{opacity:1;animation:zoom 4s linear forwards}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
-.video .sombra{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.9))}
-.video .info{position:absolute;left:16px;right:16px;bottom:14px}
-.episodio{display:flex;gap:12px;align-items:center;margin:12px 0}
-.episodio img{width:120px;height:70px;object-fit:cover;border-radius:10px}
+.sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.95));z-index:2}
 #intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden}
-#intro .n{font-size:170px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1}
+#intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}
 #intro p{color:#ccc}
 #introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.logoYt{background:#ff0000;color:#fff;font-size:70px;width:170px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #ff0000}
+.logoSp{background:#1ed760;color:#000;font-size:95px;width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #1ed760}
+.logoTt{color:#fff;font-size:160px;font-weight:900;text-shadow:6px 6px 0 #fe2c55,-6px -6px 0 #25f4ee;line-height:1}
 #preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
 #preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
+/* NETFLIX */
+.netflix{background:#000;border-radius:24px;margin:-18px;padding:0 0 22px;overflow:hidden}
+.nfTop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.nfLogo{color:#e50914;font-size:30px;font-weight:900;letter-spacing:2px}
+.nfGrande{position:relative;height:560px;max-height:72vh}
+.nfGrande .video{height:100%}
+.nfInfo{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;text-align:center}
+.nfTitulo{font-size:44px;font-weight:900;text-transform:uppercase;line-height:1.05;text-shadow:0 3px 14px #000}
+.nfBotones{display:flex;gap:12px;margin-top:16px}
+.nfBotones button{margin:0;border-radius:6px}
+.nfPlay{background:#fff!important;color:#000!important}
+.nfLista{background:rgba(90,90,90,.75)!important}
+.nfTexto{padding:18px;line-height:1.6}
+.nfFila{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 10px}
+.nfFila img{width:112px;height:168px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+/* SPOTIFY */
+.spotify{background:linear-gradient(#3a3a3a,#121212 45%);border-radius:24px;margin:-18px;padding:18px}
+.spTop{display:flex;justify-content:space-between;color:#fff;font-size:22px}
+.spDesde{text-align:center;color:#ddd;font-size:14px;line-height:1.35;margin-top:-8px}
+.spDesde b{color:#fff}
+.spPortada{height:auto;aspect-ratio:1;border-radius:8px;margin:26px 0 24px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.spFila{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.spCancion{font-size:22px;font-weight:bold;line-height:1.25}
+.spArtista{color:#b3b3b3;margin-top:3px}
+.spCorazon{color:#1ed760;font-size:34px}
+.repBarra{display:flex;align-items:center;gap:10px;color:#b3b3b3;font-size:13px;margin-top:22px}
+.repFondo{flex:1;height:6px;background:#5a5a5a;border-radius:10px;overflow:hidden}
+#progreso{height:100%;width:0%;background:#fff}
+.repBotones{display:flex;align-items:center;justify-content:space-between;margin:18px 2px}
+.repBotones button{width:auto;background:none;margin:0;padding:4px;font-size:28px;color:#b3b3b3}
+.repBotones .play{width:72px;height:72px;border-radius:50%;background:#fff;color:#000;font-size:34px}
+.spLetra{background:#7a2d1d;border-radius:18px;padding:18px;line-height:1.65;margin-top:16px}
+/* YOUTUBE */
+.youtube{background:#0f0f0f;border-radius:24px;margin:-18px;padding:14px 14px 22px}
+.ytTop{display:flex;justify-content:space-between;align-items:center;font-size:20px;padding:4px 2px 12px}
+.ytPlayer{position:relative}
+.ytPlayer .video{height:auto;aspect-ratio:16/9;border-radius:12px}
+.ytCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+.ytCentro span{background:rgba(0,0,0,.65);width:74px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.ytControles{position:absolute;left:12px;right:12px;bottom:10px;z-index:4}
+.ytBarra{height:5px;background:rgba(255,255,255,.35);border-radius:10px;overflow:hidden;margin-bottom:8px}
+#progresoYt{height:100%;width:0%;background:#ff0000}
+.ytIconos{display:flex;justify-content:space-between;font-size:19px;text-shadow:0 2px 6px #000}
+.youtube .titulo{text-transform:none;font-size:23px;line-height:1.3;margin:14px 0 6px}
+.ytCanal{display:flex;gap:12px;align-items:center;margin:14px 0}
+.ytCanal img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.ytCanal button{width:auto;margin:0 0 0 auto;background:#fff;color:#000;border-radius:30px;padding:10px 18px}
+.ytBtns{display:flex;gap:8px;flex-wrap:wrap}
+.ytBtns span{background:#272727;padding:9px 14px;border-radius:30px;font-size:14px}
+.ytDesc{background:#272727;border-radius:14px;padding:14px;line-height:1.6;margin-top:14px}
+.ytVideo{display:flex;gap:12px;margin:14px 0;align-items:center}
+.ytVideo img{width:150px;height:86px;object-fit:cover;border-radius:12px}
+.ytVideo small{color:#aaa}
+/* TIKTOK */
+.tiktok{background:#000;border-radius:24px;margin:-18px;overflow:hidden}
+.ttPantalla{position:relative;height:700px;max-height:86vh}
+.ttPantalla .video{height:100%}
+.ttTop{position:absolute;top:14px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:18px;font-weight:bold;text-shadow:0 2px 8px #000}
+.ttTop .activo{border-bottom:3px solid #fff;padding-bottom:5px}
+.ttIconos{position:absolute;right:12px;bottom:92px;text-align:center;font-size:38px;line-height:1.1;z-index:4;text-shadow:0 2px 8px #000}
+.ttIconos small{display:block;font-size:13px;margin:2px 0 18px}
+.ttPerfil{position:relative;width:54px;height:54px;margin:0 auto 22px}
+.ttPerfil img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.ttPerfil span{position:absolute;left:17px;bottom:-11px;background:#fe2c55;width:20px;height:20px;border-radius:50%;font-size:17px;line-height:20px}
+.ttDisco{width:46px;height:46px;border-radius:50%;object-fit:cover;border:11px solid #222;animation:girar 4s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.ttInfo{position:absolute;left:14px;right:86px;bottom:76px;z-index:4;text-shadow:0 2px 8px #000;line-height:1.45}
+.ttNav{display:flex;justify-content:space-around;align-items:center;background:#000;padding:10px 4px 14px;font-size:12px;text-align:center;border-top:1px solid #222}
+.ttNav b{display:block;font-size:23px}
+.ttMas{background:linear-gradient(90deg,#25f4ee 0 33%,#fff 33% 66%,#fe2c55 66%);color:#000;font-size:28px;font-weight:bold;width:46px;border-radius:10px;line-height:34px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
@@ -51,20 +121,20 @@ button{background:#a855f7;color:#fff;font-weight:bold}
 
 <div id="intro" class="oculto" onclick="abrirSorpresa()">
 <div class="n" id="letraN">N</div><p id="tocaTxt">Toca para abrir tu sorpresa</p>
-<video id="introVideo" class="oculto" playsinline preload="auto" src="Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4"></video>
+<video id="introVideo" class="oculto" playsinline preload="auto"></video>
 </div>
 
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p>
 <p id="pasoTxt">Paso 1 de 8</p>
 <div class="barra"><div id="barra" style="width:12.5%"></div></div>
-<div id="preview"><p class="rojo"><b>SERIE ORIGINAL</b></p><img id="prevFoto"><div class="titulo" id="prevTitulo">Su Historia</div><p>99% de coincidencia · HD</p></div>
+<div id="preview"><p id="prevEtiqueta" class="rojo"><b>NETFLIX</b></p><img id="prevFoto"><div class="titulo" id="prevTitulo">Su Historia</div><p id="prevSub">▶ Play · + Mi lista</p></div>
 
 <div class="paso" id="p1"><h2>Empecemos.</h2><div class="plantillas">
 <div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div>
 <div class="plantilla" onclick="elegir(this,'Spotify')">🟢 Spotify</div>
-<div class="plantilla" onclick="elegir(this,'GTA')">🌴 GTA VI</div>
-<div class="plantilla" onclick="elegir(this,'Biker')">🏍️ Biker</div>
+<div class="plantilla" onclick="elegir(this,'YouTube')">▶️ YouTube</div>
+<div class="plantilla" onclick="elegir(this,'TikTok')">🎵 TikTok</div>
 </div></div>
 
 <div class="paso oculto" id="p2"><h2>Tus mejores recuerdos</h2><p>Subí todas las fotos que quieras, sin límite.</p>
@@ -105,7 +175,15 @@ const KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
 emailjs.init("YUfdhuzD0uguZdkeo");
 let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,abriendo=false;
 
-function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
+function elegir(el,n){
+ plantilla=n;
+ document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+ let et=document.getElementById('prevEtiqueta'),sub=document.getElementById('prevSub'),prev=document.getElementById('preview');
+ if(n=='Spotify'){et.innerHTML='<b>🟢 Spotify</b>';et.className='verde';sub.textContent='▶ Reproduciendo ahora';prev.style.borderColor='#1ed760';}
+ else if(n=='YouTube'){et.innerHTML='<b>▶️ YouTube</b>';et.className='rojo';sub.textContent='1 M de vistas · hace 1 día';prev.style.borderColor='#ff0000';}
+ else if(n=='TikTok'){et.innerHTML='<b>🎵 TikTok</b>';et.className='';sub.textContent='❤️ 1 M · 💬 9999';prev.style.borderColor='#fe2c55';}
+ else{et.innerHTML='<b>NETFLIX</b>';et.className='rojo';sub.textContent='▶ Play · + Mi lista';prev.style.borderColor='#e50914';}
+}
 
 function comprimir(file){
  return new Promise((ok,no)=>{
@@ -176,127 +254,49 @@ function mover(d){
  if(paso==8)terminar();
 }
 
-function armarHTML(d){
- let html='<div class="video" id="video">';
+function slideshow(d,clase){
+ let html='<div class="video '+(clase||'')+'" id="video">';
  d.fotos.forEach((f,i)=>{html+='<img class="'+(i==0?'activa':'')+'" src="'+f+'">';});
- html+='<div class="sombra"></div><div class="info"><p class="rojo"><b>SERIE ORIGINAL · '+d.plantilla+'</b></p>';
- html+='<div class="titulo">'+d.titulo+'</div><p>99% de coincidencia · HD · '+d.fotos.length+' Episodios</p></div></div>';
- html+='<button onclick="reproducir()">▶ Reproducir</button>';
- if(d.cancion)html+='<audio id="audio" src="'+d.cancion.previewUrl+'"></audio><p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
- html+='<p style="line-height:1.6">'+d.mensaje+'</p>';
- html+='<p>Elenco: '+d.titulo+'<br>Géneros: Romance, Drama, Familia, Comedia</p>';
- html+='<p class="rojo"><b>EN VIVO</b></p><p id="contador" style="font-size:20px"></p><h3>Episodios</h3>';
- d.fotos.forEach((f,i)=>{html+='<div class="episodio"><b>'+String(i+1).padStart(2,'0')+'</b><img src="'+f+'"><div><b>Capítulo '+(i+1)+'</b><br>Nuestro momento</div></div>';});
- return html;
+ return html+'</div>';
+}
+function audioHTML(d){
+ return d.cancion?'<audio id="audio" src="'+d.cancion.previewUrl+'" ontimeupdate="actualizarBarra(this)" onended="togglePlay()"></audio>':'';
 }
 
-function iniciarContador(fecha){
- setInterval(()=>{
-  let el=document.getElementById('contador');if(!el)return;
-  let dif=Date.now()-new Date(fecha);
-  let dias=Math.floor(dif/86400000),h=Math.floor(dif/3600000)%24,m=Math.floor(dif/60000)%60,s=Math.floor(dif/1000)%60;
-  el.textContent=dias+' días, '+h+'h '+m+'m '+s+'s juntos';
- },1000);
-}
-
-async function terminar(){
- let estado=document.getElementById('estado');
- let d={
-  plantilla:plantilla,
-  titulo:document.getElementById('titulo').value||'Su Historia de Amor',
-  mensaje:document.getElementById('mensaje').value,
-  fecha:new Date(document.getElementById('fecha').value||Date.now()).toISOString(),
-  correo:document.getElementById('correo').value,
-  cancion:cancion,fotos:[]
- };
- try{
-  let carpeta=Date.now()+'-'+Math.random().toString(36).slice(2,8),urls=[];
-  for(let i=0;i<archivos.length;i++){
-   estado.textContent='Subiendo foto '+(i+1)+' de '+archivos.length+'...';
-   let ruta=carpeta+'/'+i+'.jpg';
-   let r=await fetch(SB+'/storage/v1/object/fotos/'+ruta,{
-    method:'POST',
-    headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},
-    body:archivos[i]
-   });
-   if(!r.ok)throw new Error(await r.text());
-   urls.push(SB+'/storage/v1/object/public/fotos/'+ruta);
-  }
-  d.fotos=urls;
-  document.getElementById('final').innerHTML=armarHTML(d);
-  iniciarContador(d.fecha);
-  estado.textContent='Guardando sorpresa...';
-  let r2=await fetch(SB+'/rest/v1/sorpresas',{
-   method:'POST',
-   headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},
-   body:JSON.stringify(d)
-  });
-  if(!r2.ok)throw new Error(await r2.text());
-  let guardada=(await r2.json())[0];
-  let link=location.origin+location.pathname+'?id='+guardada.id;
-  let qrLink='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(link);
-  document.getElementById('qr').src=qrLink;
-  document.getElementById('linkTxt').textContent=link;
-  estado.textContent='✅ Guardado. Tu QR ya funciona';
-  if(d.correo){
-   emailjs.send("service_ctvskfz","template_76yeygm",{
-    to_email:d.correo,correo:d.correo,email:d.correo,
-    nombre:d.titulo,nombres:d.titulo,titulo:d.titulo,
-    mensaje:d.mensaje,qr_link:qrLink,link:link
-   }).then(()=>{estado.textContent='✅ Guardado y QR enviado a tu correo';})
-    .catch(()=>{estado.textContent='✅ Guardado. El correo falló, pero tu QR sí funciona';});
-  }
- }catch(e){
-  estado.textContent='❌ Error: '+(e.message||JSON.stringify(e));
+function armarHTML(d){
+ if(d.plantilla=='Spotify'){
+  let nombre=d.cancion?d.cancion.trackName:d.titulo;
+  let artista=d.cancion?d.cancion.artistName:'Nuestra historia';
+  let html='<div class="spotify"><div class="spTop"><span>⌄</span><span>⋯</span></div>';
+  html+='<div class="spDesde">Reproduciendo desde tu biblioteca<br><b>'+d.titulo+'</b></div>';
+  html+=slideshow(d,'spPortada');
+  html+='<div class="spFila"><div><div class="spCancion">'+nombre+'</div><div class="spArtista">'+artista+'</div></div><div class="spCorazon">♥</div></div>';
+  html+='<div class="repBarra"><span id="tActual">0:00</span><div class="repFondo"><div id="progreso"></div></div><span id="tRestante">-0:30</span></div>';
+  html+='<div class="repBotones"><button>🔀</button><button onclick="cambiarFoto(-1)">⏮</button><button class="play" id="btnPausa" onclick="togglePlay()">⏸</button><button onclick="cambiarFoto(1)">⏭</button><button>🔁</button></div>';
+  html+='<div style="display:flex;justify-content:space-between;color:#b3b3b3;font-size:22px"><span>📺</span><span>↗</span><span>☰</span></div>';
+  html+=audioHTML(d);
+  html+='<div class="spLetra"><b>Letra</b><br><br>'+d.mensaje+'<br><br>❤️ <span id="contador"></span> juntos</div>';
+  return html+'</div>';
  }
-}
-
-let indice=0,intervalo=null;
-function reproducir(){
- let audio=document.getElementById('audio');if(audio)audio.play();
- let imgs=document.querySelectorAll('#video img');if(!imgs.length)return;
- if(intervalo)clearInterval(intervalo);
- intervalo=setInterval(()=>{
-  imgs[indice].classList.remove('activa');
-  indice=(indice+1)%imgs.length;
-  imgs[indice].classList.add('activa');
- },3500);
-}
-
-async function cargarVisor(id){
- document.getElementById('creador').classList.add('oculto');
- let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+id+'&select=*',{
-  headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}
- });
- let filas=await r.json();
- if(!filas.length){document.body.innerHTML='<h2 style="text-align:center">Sorpresa no encontrada</h2>';return;}
- datosVisor=filas[0];
- document.getElementById('intro').classList.remove('oculto');
-}
-
-function mostrarSorpresa(){
- document.getElementById('intro').classList.add('oculto');
- document.getElementById('visor').classList.remove('oculto');
- document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
- iniciarContador(datosVisor.fecha);
- reproducir();
-}
-
-function abrirSorpresa(){
- if(abriendo)return;abriendo=true;
- let v=document.getElementById('introVideo');
- document.getElementById('letraN').classList.add('oculto');
- document.getElementById('tocaTxt').classList.add('oculto');
- v.classList.remove('oculto');
- v.currentTime=0;v.muted=false;v.volume=1;
- v.onended=mostrarSorpresa;
- v.onerror=mostrarSorpresa;
- let p=v.play();
- if(p)p.catch(mostrarSorpresa);
- setTimeout(()=>{if(abriendo&&!document.getElementById('intro').classList.contains('oculto'))mostrarSorpresa();},8000);
-}
-let idUrl=new URLSearchParams(location.search).get('id');
-if(idUrl)cargarVisor(idUrl);
-</script>
-</body>
-</html>
+ if(d.plantilla=='YouTube'){
+  let html='<div class="youtube"><div class="ytTop"><span><span style="background:#ff0000;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></span><span>🔍 &nbsp;⋮</span></div>';
+  html+='<div class="ytPlayer" onclick="togglePlay()">'+slideshow(d);
+  html+='<div class="ytCentro"><span id="ytCentro">⏸</span></div>';
+  html+='<div class="ytControles"><div class="ytBarra"><div id="progresoYt"></div></div><div class="ytIconos"><span>⏸ &nbsp;⏭ &nbsp;🔊</span><span id="tActual">0:00</span><span>⚙ &nbsp;⛶</span></div></div></div>';
+  html+='<div class="titulo">'+d.titulo+' ❤️ '+d.mensaje+'</div><p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>';
+  html+='<div class="ytCanal"><img src="'+(d.fotos[0]||'')+'"><div><b>'+d.titulo+'</b><br><small style="color:#aaa">1 M suscriptores</small></div><button>Suscribirse</button></div>';
+  html+='<div class="ytBtns"><span>👍 999 mil</span><span>👎</span><span>↗ Compartir</span><span>⬇ Descargar</span><span>✂ Recortar</span></div>';
+  html+=audioHTML(d);
+  if(d.cancion)html+='<p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
+  html+='<div class="ytDesc"><b>Descripción</b><br>'+d.mensaje+'<br><br>⏱️ <span id="contador"></span> juntos</div><h3>Videos relacionados</h3>';
+  d.fotos.forEach((f,i)=>{html+='<div class="ytVideo" onclick="ponerFoto('+i+')"><img src="'+f+'"><div><b>Nuestro momento '+(i+1)+'</b><br><small>'+d.titulo+' · 1 M vistas</small></div></div>';});
+  return html+'</div>';
+ }
+ if(d.plantilla=='TikTok'){
+  let html='<div class="tiktok"><div class="ttPantalla" onclick="togglePlay()">'+slideshow(d)+'<div class="sombra"></div>';
+  html+='<div class="ttTop"><span>📺 LIVE</span><span>Siguiendo</span><span class="activo">Para ti</span><span>🔍</span></div>';
+  html+='<div class="ttIconos"><div class="ttPerfil"><img src="'+(d.fotos[0]||'')+'"><span>+</span></div>';
+  html+='❤️<small>1.2 M</small>💬<small>9999</small>🔖<small>8888</small>↗️<small>7777</small>';
+  if(d.fotos[0])html+='<img class="ttDisco" src="'+d.fotos[0]+'">';
+  html+='</div>';
+  html+='<div class="ttInfo"><b>@'+d.titulo.replace(/\s+/g,'')+'</b><br>'+d.mensaje+'<br>🎵 

@@ -21,7 +21,8 @@ button{background:#a855f7;color:#fff;font-weight:bold}
 .plantillas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .plantilla{background:#1d1738;border:2px solid #a855f7;border-radius:18px;padding:22px;text-align:center;font-weight:bold}
 .plantilla.sel{background:#a855f7}
-img.foto{width:100%;border-radius:18px;margin:8px 0}
+#vista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#vista img{width:100%;height:110px;object-fit:cover;border-radius:12px}
 .oculto{display:none}
 .cancion{display:flex;gap:12px;align-items:center;background:#1d1738;border:1px solid #a855f7;border-radius:16px;padding:12px;margin:10px 0}
 .cancion img{width:64px;height:64px;border-radius:12px}
@@ -36,11 +37,9 @@ img.foto{width:100%;border-radius:18px;margin:8px 0}
 .video .info{position:absolute;left:16px;right:16px;bottom:14px}
 .episodio{display:flex;gap:12px;align-items:center;margin:12px 0}
 .episodio img{width:120px;height:70px;object-fit:cover;border-radius:10px}
-#intro{position:fixed;inset:0;background:#000;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#intro.oculto{display:none}
-#intro .n{font-size:170px;font-weight:900;color:#e50914;line-height:1;text-shadow:0 0 45px rgba(229,9,20,.8);font-family:Arial Black,Arial}
-#intro p{color:#ddd}
-#videoIntro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
+#intro .n{font-size:170px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914}
+#intro p{color:#ccc}
 #preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
 #preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
 </style>
@@ -48,230 +47,233 @@ img.foto{width:100%;border-radius:18px;margin:8px 0}
 </head>
 <body>
 <div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-<div id="intro" class="oculto" onclick="abrirSorpresa()">
-<div class="n" id="letraN">N</div><p id="toca">Toca para abrir tu sorpresa</p>
-<video id="videoIntro" src="Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4" playsinline preload="auto" onended="mostrarSorpresa()"></video>
-</div>
+<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n">N</div><p>Toca para abrir tu sorpresa</p></div>
+
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p>
 <p id="pasoTxt">Paso 1 de 8</p>
 <div class="barra"><div id="barra" style="width:12.5%"></div></div>
 <div id="preview"><p class="rojo"><b>SERIE ORIGINAL</b></p><img id="prevFoto"><div class="titulo" id="prevTitulo">Su Historia</div><p>99% de coincidencia · HD</p></div>
+
 <div class="paso" id="p1"><h2>Empecemos.</h2><div class="plantillas">
 <div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div>
 <div class="plantilla" onclick="elegir(this,'Spotify')">🟢 Spotify</div>
 <div class="plantilla" onclick="elegir(this,'GTA')">🌴 GTA VI</div>
 <div class="plantilla" onclick="elegir(this,'Biker')">🏍️ Biker</div>
 </div></div>
-<div class="paso oculto" id="p2"><h2>Tus mejores recuerdos</h2><p>Hasta 7 fotos.</p>
-<input id="fotos" type="file" accept="image/*" multiple><div id="vista"></div></div>
+
+<div class="paso oculto" id="p2"><h2>Tus mejores recuerdos</h2><p>Subí todas las fotos que quieras, sin límite.</p>
+<input id="fotos" type="file" accept="image/*" multiple><p id="conteo"></p><div id="vista"></div></div>
+
 <div class="paso oculto" id="p3"><h2>Título de tu homenaje</h2>
 <input id="titulo" placeholder="Ej: Juan y María" oninput="document.getElementById('prevTitulo').textContent=this.value||'Su Historia'"></div>
-<div class="paso oculto" id="p4"><h2>Contador de Tiempo</h2>
-<input id="fecha" type="datetime-local"></div>
+
+<div class="paso oculto" id="p4"><h2>Contador de Tiempo</h2><input id="fecha" type="datetime-local"></div>
+
 <div class="paso oculto" id="p5"><h2>Un mensaje especial</h2>
 <button onclick="generarIA()">✨ GENERAR CON IA</button>
 <textarea id="mensaje" rows="7" placeholder="Tu mensaje"></textarea></div>
+
 <div class="paso oculto" id="p6"><h2>Banda sonora</h2>
 <input id="buscar" placeholder="Busca tu canción">
 <button onclick="buscarCancion()">🔎 Buscar canción</button>
 <div id="resultados"></div><p id="elegida"></p></div>
+
 <div class="paso oculto" id="p7"><h2>¡Casi listo!</h2><p>Correo opcional. Gratis.</p>
 <input id="correo" type="email" placeholder="tu@correo.com"></div>
+
 <div class="paso oculto" id="p8"><h2>🎉 Tu sorpresa está lista</h2>
 <p id="estado" style="text-align:center">Guardando...</p>
 <div id="final"></div><h3 style="text-align:center">Tu código QR</h3><img id="qr">
 <p id="linkTxt" style="word-break:break-all;font-size:13px"></p>
-<button id="btnReintentar" class="oculto" onclick="terminar()">🔄 Reintentar guardar</button>
 <button onclick="location.reload()">Crear otra gratis</button></div>
+
 <button class="atras" id="btnAtras" onclick="mover(-1)">Atrás</button>
 <button id="btnSeguir" onclick="mover(1)">Continuar</button>
 </div>
+
 <div class="card oculto" id="visor"><div id="finalVisor"></div></div>
+
 <script>
 const SB='https://zhhaxzshsemdjfvucgqg.supabase.co';
 const KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
-const BASE='';
 emailjs.init("YUfdhuzD0uguZdkeo");
-let paso=1,plantilla='Netflix',fotos=[],archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,animando=false,mostrado=false;
+let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null;
+
 function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
-document.getElementById('fotos').addEventListener('change',e=>{
-  fotos=[];archivos=[...e.target.files].slice(0,7);
-  document.getElementById('vista').innerHTML='';
-  archivos.forEach(f=>{
-    let r=new FileReader();
-    r.onload=ev=>{
-      fotos.push(ev.target.result);
-      if(fotos.length==1)document.getElementById('prevFoto').src=ev.target.result;
-      document.getElementById('vista').innerHTML+='<img class="foto" src="'+ev.target.result+'">';
-    };
-    r.readAsDataURL(f);
-  });
-});
-function generarIA(){
-  let t=document.getElementById('titulo').value||'mi amor';
-  let a=['Desde que llegaste','Contigo aprendí que','Tu amor es','Si me preguntan por mi lugar favorito','Cada día a tu lado','Eres la casualidad más bonita'];
-  let b=['mi vida tiene más color, más calma y más sentido','hasta lo simple se vuelve inolvidable','tu sonrisa puede arreglar hasta mi peor día','tu abrazo es mi puerto seguro','quiero seguir escribiendo esta historia sin final','mi corazón te elige una y otra vez'];
-  let c=['Gracias por ser mi historia, '+t+'.','Te amo hoy, mañana y siempre, '+t+'.','Prometo cuidarte en cada capítulo, '+t+'.','Eres el mejor regalo que me dio la vida, '+t+'.','Contigo quiero todo, '+t+'.'];
-  let n;do{n=Math.floor(Math.random()*a.length);}while(n==ultimoMensaje);
-  ultimoMensaje=n;
-  document.getElementById('mensaje').value=a[n]+', '+b[Math.floor(Math.random()*b.length)]+'. '+c[Math.floor(Math.random()*c.length)];
+
+function comprimir(file){
+ return new Promise((ok,no)=>{
+  let img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   let escala=Math.min(1,1000/Math.max(img.width,img.height));
+   let c=document.createElement('canvas');
+   c.width=Math.round(img.width*escala);c.height=Math.round(img.height*escala);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   URL.revokeObjectURL(url);
+   c.toBlob(b=>b?ok(b):no(new Error('No se pudo comprimir')),'image/jpeg',0.72);
+  };
+  img.onerror=no;img.src=url;
+ });
 }
+
+document.getElementById('fotos').addEventListener('change',async e=>{
+ archivos=[];document.getElementById('vista').innerHTML='';
+ let lista=[...e.target.files];
+ for(let i=0;i<lista.length;i++){
+  document.getElementById('conteo').textContent='Preparando foto '+(i+1)+' de '+lista.length+'...';
+  try{
+   let blob=await comprimir(lista[i]);archivos.push(blob);
+   let src=URL.createObjectURL(blob);
+   if(archivos.length==1)document.getElementById('prevFoto').src=src;
+   document.getElementById('vista').innerHTML+='<img src="'+src+'">';
+  }catch(err){}
+ }
+ document.getElementById('conteo').textContent='✅ '+archivos.length+' fotos listas';
+});
+
+function generarIA(){
+ let t=document.getElementById('titulo').value||'mi amor';
+ let a=['Desde que llegaste','Contigo aprendí que','Tu amor es','Si me preguntan por mi lugar favorito','Cada día a tu lado','Eres la casualidad más bonita'];
+ let b=['mi vida tiene más color, más calma y más sentido','hasta lo simple se vuelve inolvidable','tu sonrisa puede arreglar hasta mi peor día','tu abrazo es mi puerto seguro','quiero seguir escribiendo esta historia sin final','mi corazón te elige una y otra vez'];
+ let c=['Gracias por ser mi historia, '+t+'.','Te amo hoy, mañana y siempre, '+t+'.','Prometo cuidarte en cada capítulo, '+t+'.','Eres el mejor regalo que me dio la vida, '+t+'.','Contigo quiero todo, '+t+'.'];
+ let n;do{n=Math.floor(Math.random()*a.length);}while(n==ultimoMensaje);
+ ultimoMensaje=n;
+ document.getElementById('mensaje').value=a[n]+', '+b[Math.floor(Math.random()*b.length)]+'. '+c[Math.floor(Math.random()*c.length)];
+}
+
 function buscarCancion(){
-  let q=document.getElementById('buscar').value;
-  document.getElementById('resultados').innerHTML='Buscando...';
-  let s=document.createElement('script');
-  s.src='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&callback=mostrarCanciones';
-  document.body.appendChild(s);
+ let q=document.getElementById('buscar').value;
+ document.getElementById('resultados').innerHTML='Buscando...';
+ let s=document.createElement('script');
+ s.src='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&callback=mostrarCanciones';
+ document.body.appendChild(s);
 }
 function mostrarCanciones(d){
-  window.lista=d.results;
-  document.getElementById('resultados').innerHTML=d.results.map((c,i)=>'<div class="cancion" onclick="elegirCancion('+i+')"><img src="'+c.artworkUrl100+'"><div><b>'+c.trackName+'</b><br>'+c.artistName+'</div></div>').join('');
+ window.lista=d.results;
+ document.getElementById('resultados').innerHTML=d.results.map((c,i)=>'<div class="cancion" onclick="elegirCancion('+i+')"><img src="'+c.artworkUrl100+'"><div><b>'+c.trackName+'</b><br>'+c.artistName+'</div></div>').join('');
 }
 function elegirCancion(i){
-  let c=window.lista[i];
-  cancion={trackName:c.trackName,artistName:c.artistName,previewUrl:c.previewUrl,artworkUrl100:c.artworkUrl100};
-  document.getElementById('elegida').innerHTML='✅ '+c.trackName+' - '+c.artistName;
+ let c=window.lista[i];
+ cancion={trackName:c.trackName,artistName:c.artistName,previewUrl:c.previewUrl,artworkUrl100:c.artworkUrl100};
+ document.getElementById('elegida').innerHTML='✅ '+c.trackName+' - '+c.artistName;
 }
+
 function mover(d){
-  paso=Math.min(8,Math.max(1,paso+d));
-  document.querySelectorAll('.paso').forEach(x=>x.classList.add('oculto'));
-  document.getElementById('p'+paso).classList.remove('oculto');
-  document.getElementById('pasoTxt').textContent='Paso '+paso+' de 8';
-  document.getElementById('barra').style.width=(paso*12.5)+'%';
-  document.getElementById('preview').style.display=paso==8?'none':'block';
-  document.getElementById('btnSeguir').style.display=paso==8?'none':'block';
-  document.getElementById('btnAtras').style.display=paso==8?'none':'block';
-  if(paso==8)terminar();
+ paso=Math.min(8,Math.max(1,paso+d));
+ document.querySelectorAll('.paso').forEach(x=>x.classList.add('oculto'));
+ document.getElementById('p'+paso).classList.remove('oculto');
+ document.getElementById('pasoTxt').textContent='Paso '+paso+' de 8';
+ document.getElementById('barra').style.width=(paso*12.5)+'%';
+ document.getElementById('preview').style.display=paso==8?'none':'block';
+ document.getElementById('btnSeguir').style.display=paso==8?'none':'block';
+ document.getElementById('btnAtras').style.display=paso==8?'none':'block';
+ if(paso==8)terminar();
 }
+
 function armarHTML(d){
-  let html='<div class="video" id="video">';
-  d.fotos.forEach((f,i)=>{html+='<img class="'+(i==0?'activa':'')+'" src="'+f+'">';});
-  html+='<div class="sombra"></div><div class="info"><p class="rojo"><b>SERIE ORIGINAL · '+d.plantilla+'</b></p>';
-  html+='<div class="titulo">'+d.titulo+'</div><p>99% de coincidencia · HD · '+d.fotos.length+' Episodios</p></div></div>';
-  html+='<button onclick="reproducir()">▶ Reproducir</button>';
-  if(d.cancion)html+='<audio id="audio" src="'+d.cancion.previewUrl+'"></audio><p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
-  html+='<p style="line-height:1.6">'+d.mensaje+'</p>';
-  html+='<p>Elenco: '+d.titulo+'<br>Géneros: Romance, Drama, Familia, Comedia</p>';
-  html+='<p class="rojo"><b>EN VIVO</b></p><p id="contador" style="font-size:20px"></p><h3>Episodios</h3>';
-  d.fotos.forEach((f,i)=>{html+='<div class="episodio"><b>0'+(i+1)+'</b><img src="'+f+'"><div><b>Capítulo '+(i+1)+'</b><br>Nuestro momento</div></div>';});
-  return html;
+ let html='<div class="video" id="video">';
+ d.fotos.forEach((f,i)=>{html+='<img class="'+(i==0?'activa':'')+'" src="'+f+'">';});
+ html+='<div class="sombra"></div><div class="info"><p class="rojo"><b>SERIE ORIGINAL · '+d.plantilla+'</b></p>';
+ html+='<div class="titulo">'+d.titulo+'</div><p>99% de coincidencia · HD · '+d.fotos.length+' Episodios</p></div></div>';
+ html+='<button onclick="reproducir()">▶ Reproducir</button>';
+ if(d.cancion)html+='<audio id="audio" src="'+d.cancion.previewUrl+'"></audio><p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
+ html+='<p style="line-height:1.6">'+d.mensaje+'</p>';
+ html+='<p>Elenco: '+d.titulo+'<br>Géneros: Romance, Drama, Familia, Comedia</p>';
+ html+='<p class="rojo"><b>EN VIVO</b></p><p id="contador" style="font-size:20px"></p><h3>Episodios</h3>';
+ d.fotos.forEach((f,i)=>{html+='<div class="episodio"><b>'+String(i+1).padStart(2,'0')+'</b><img src="'+f+'"><div><b>Capítulo '+(i+1)+'</b><br>Nuestro momento</div></div>';});
+ return html;
 }
+
 function iniciarContador(fecha){
-  setInterval(()=>{
-    let el=document.getElementById('contador');if(!el)return;
-    let dif=Date.now()-new Date(fecha);
-    let dias=Math.floor(dif/86400000),h=Math.floor(dif/3600000)%24,m=Math.floor(dif/60000)%60,s=Math.floor(dif/1000)%60;
-    el.textContent=dias+' días, '+h+'h '+m+'m '+s+'s juntos';
-  },1000);
+ setInterval(()=>{
+  let el=document.getElementById('contador');if(!el)return;
+  let dif=Date.now()-new Date(fecha);
+  let dias=Math.floor(dif/86400000),h=Math.floor(dif/3600000)%24,m=Math.floor(dif/60000)%60,s=Math.floor(dif/1000)%60;
+  el.textContent=dias+' días, '+h+'h '+m+'m '+s+'s juntos';
+ },1000);
 }
-function comprimir(archivo){
-  return new Promise((ok,no)=>{
-    let img=new Image();
-    img.onload=()=>{
-      let escala=Math.min(1,1000/Math.max(img.width,img.height));
-      let cv=document.createElement('canvas');
-      cv.width=Math.round(img.width*escala);
-      cv.height=Math.round(img.height*escala);
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-      cv.toBlob(b=>b?ok(b):no(new Error('No se pudo comprimir')),'image/jpeg',0.75);
-    };
-    img.onerror=no;
-    img.src=URL.createObjectURL(archivo);
-  });
-}
+
 async function terminar(){
-  document.getElementById('btnReintentar').classList.add('oculto');
-  let d={
-    plantilla:plantilla,
-    titulo:document.getElementById('titulo').value||'Su Historia de Amor',
-    mensaje:document.getElementById('mensaje').value,
-    fecha:new Date(document.getElementById('fecha').value||Date.now()).toISOString(),
-    correo:document.getElementById('correo').value,
-    cancion:cancion,
-    fotos:fotos
-  };
+ let estado=document.getElementById('estado');
+ let d={
+  plantilla:plantilla,
+  titulo:document.getElementById('titulo').value||'Su Historia de Amor',
+  mensaje:document.getElementById('mensaje').value,
+  fecha:new Date(document.getElementById('fecha').value||Date.now()).toISOString(),
+  correo:document.getElementById('correo').value,
+  cancion:cancion,fotos:[]
+ };
+ try{
+  let carpeta=Date.now()+'-'+Math.random().toString(36).slice(2,8),urls=[];
+  for(let i=0;i<archivos.length;i++){
+   estado.textContent='Subiendo foto '+(i+1)+' de '+archivos.length+'...';
+   let ruta=carpeta+'/'+i+'.jpg';
+   let r=await fetch(SB+'/storage/v1/object/fotos/'+ruta,{
+    method:'POST',
+    headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},
+    body:archivos[i]
+   });
+   if(!r.ok)throw new Error(await r.text());
+   urls.push(SB+'/storage/v1/object/public/fotos/'+ruta);
+  }
+  d.fotos=urls;
   document.getElementById('final').innerHTML=armarHTML(d);
   iniciarContador(d.fecha);
-  try{
-    let carpeta=Date.now()+'-'+Math.random().toString(36).slice(2,8);
-    let urls=[];
-    for(let i=0;i<archivos.length;i++){
-      document.getElementById('estado').textContent='Subiendo foto '+(i+1)+' de '+archivos.length+'...';
-      let liviana=await comprimir(archivos[i]);
-      let ruta=carpeta+'/'+i+'.jpg';
-      let r=await fetch(SB+'/storage/v1/object/fotos/'+ruta,{
-        method:'POST',
-        headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},
-        body:liviana
-      });
-      if(!r.ok)throw new Error(await r.text());
-      urls.push(SB+'/storage/v1/object/public/fotos/'+ruta);
-    }
-    d.fotos=urls;
-    document.getElementById('estado').textContent='Guardando sorpresa...';
-    let r2=await fetch(SB+'/rest/v1/sorpresas',{
-      method:'POST',
-      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},
-      body:JSON.stringify(d)
-    });
-    if(!r2.ok)throw new Error(await r2.text());
-    let guardada=(await r2.json())[0];
-    let base=BASE||(location.origin+location.pathname);
-    let link=base+'?id='+guardada.id;
-    let qrLink='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(link);
-    document.getElementById('qr').src=qrLink;
-    document.getElementById('linkTxt').textContent=link;
-    document.getElementById('estado').textContent='✅ Guardado en Supabase';
-    if(d.correo){
-      emailjs.send("service_ctvskfz","template_76yeygm",{
-        to_email:d.correo,correo:d.correo,email:d.correo,
-        nombre:d.titulo,nombres:d.titulo,titulo:d.titulo,
-        mensaje:d.mensaje,qr_link:qrLink,link:link
-      }).then(()=>{document.getElementById('estado').textContent='✅ Guardado y QR enviado a tu correo';});
-    }
-  }catch(e){
-    document.getElementById('estado').textContent='❌ Error: '+e.message;
-    document.getElementById('btnReintentar').classList.remove('oculto');
+  estado.textContent='Guardando sorpresa...';
+  let r2=await fetch(SB+'/rest/v1/sorpresas',{
+   method:'POST',
+   headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},
+   body:JSON.stringify(d)
+  });
+  if(!r2.ok)throw new Error(await r2.text());
+  let guardada=(await r2.json())[0];
+  let link=location.origin+location.pathname+'?id='+guardada.id;
+  let qrLink='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(link);
+  document.getElementById('qr').src=qrLink;
+  document.getElementById('linkTxt').textContent=link;
+  estado.textContent='✅ Guardado. Tu QR ya funciona';
+  if(d.correo){
+   emailjs.send("service_ctvskfz","template_76yeygm",{
+    to_email:d.correo,correo:d.correo,email:d.correo,
+    nombre:d.titulo,nombres:d.titulo,titulo:d.titulo,
+    mensaje:d.mensaje,qr_link:qrLink,link:link
+   }).then(()=>{estado.textContent='✅ Guardado y QR enviado a tu correo';})
+    .catch(()=>{estado.textContent='✅ Guardado. El correo falló, pero tu QR sí funciona';});
   }
+ }catch(e){
+  estado.textContent='❌ Error: '+(e.message||JSON.stringify(e));
+ }
 }
+
 let indice=0,intervalo=null;
 function reproducir(){
-  let audio=document.getElementById('audio');if(audio)audio.play();
-  let imgs=document.querySelectorAll('#video img');if(!imgs.length)return;
-  if(intervalo)clearInterval(intervalo);
-  intervalo=setInterval(()=>{
-    imgs[indice].classList.remove('activa');
-    indice=(indice+1)%imgs.length;
-    imgs[indice].classList.add('activa');
-  },3500);
+ let audio=document.getElementById('audio');if(audio)audio.play();
+ let imgs=document.querySelectorAll('#video img');if(!imgs.length)return;
+ if(intervalo)clearInterval(intervalo);
+ intervalo=setInterval(()=>{
+  imgs[indice].classList.remove('activa');
+  indice=(indice+1)%imgs.length;
+  imgs[indice].classList.add('activa');
+ },3500);
 }
+
 async function cargarVisor(id){
-  document.getElementById('creador').classList.add('oculto');
-  let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+id+'&select=*',{
-    headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}
-  });
-  let filas=await r.json();
-  if(!filas.length){document.body.innerHTML='<h2 style="text-align:center">Sorpresa no encontrada</h2>';return;}
-  datosVisor=filas[0];
-  document.getElementById('intro').classList.remove('oculto');
-}
-function mostrarSorpresa(){
-  if(mostrado)return;mostrado=true;
-  document.getElementById('intro').classList.add('oculto');
-  document.getElementById('visor').classList.remove('oculto');
-  document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
-  iniciarContador(datosVisor.fecha);
-  reproducir();
+ document.getElementById('creador').classList.add('oculto');
+ let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+id+'&select=*',{
+  headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}
+ });
+ let filas=await r.json();
+ if(!filas.length){document.body.innerHTML='<h2 style="text-align:center">Sorpresa no encontrada</h2>';return;}
+ datosVisor=filas[0];
+ document.getElementById('intro').classList.remove('oculto');
 }
 function abrirSorpresa(){
-  if(animando)return;animando=true;
-  document.getElementById('letraN').style.display='none';
-  document.getElementById('toca').style.display='none';
-  let v=document.getElementById('videoIntro');
-  v.style.display='block';v.volume=1;v.muted=false;
-  v.play().catch(()=>mostrarSorpresa());
-  setTimeout(mostrarSorpresa,15000);
+ document.getElementById('intro').classList.add('oculto');
+ document.getElementById('visor').classList.remove('oculto');
+ document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
+ iniciarContador(datosVisor.fecha);
+ reproducir();
 }
 let idUrl=new URLSearchParams(location.search).get('id');
 if(idUrl)cargarVisor(idUrl);

@@ -40,17 +40,18 @@ img.foto{width:100%;border-radius:18px;margin:8px 0}
 #intro.oculto{display:none}
 #intro .n{font-size:170px;font-weight:900;color:#e50914;line-height:1;text-shadow:0 0 45px rgba(229,9,20,.8);font-family:Arial Black,Arial}
 #intro p{color:#ddd}
-#yt{position:absolute;inset:0;display:none}
-#yt iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);pointer-events:none;border:0}
+#videoIntro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
 #preview{border:3px solid #a855f7;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}
 #preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="https://www.youtube.com/iframe_api"></script>
 </head>
 <body>
 <div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n" id="letraN">N</div><p id="toca">Toca para abrir tu sorpresa</p><div id="yt"></div></div>
+<div id="intro" class="oculto" onclick="abrirSorpresa()">
+<div class="n" id="letraN">N</div><p id="toca">Toca para abrir tu sorpresa</p>
+<video id="videoIntro" src="Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4" playsinline preload="auto" onended="mostrarSorpresa()"></video>
+</div>
 <div class="card" id="creador">
 <p><b>💜 Amor en Códigos</b> · Gratis</p>
 <p id="pasoTxt">Paso 1 de 8</p>
@@ -248,21 +249,10 @@ function abrirSorpresa(){
   if(animando)return;animando=true;
   document.getElementById('letraN').style.display='none';
   document.getElementById('toca').style.display='none';
-  let yt=document.getElementById('yt');yt.style.display='block';
-  setTimeout(mostrarSorpresa,12000);
-  if(window.YT&&YT.Player){
-    new YT.Player('yt',{
-      videoId:'GV3HUDMQ-F8',
-      playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,fs:0,disablekb:1},
-      events:{
-        onReady:e=>e.target.playVideo(),
-        onStateChange:e=>{if(e.data==0)mostrarSorpresa();}
-      }
-    });
-  }else{
-    yt.innerHTML='<iframe src="https://www.youtube.com/embed/GV3HUDMQ-F8?autoplay=1&controls=0&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media"></iframe>';
-    setTimeout(mostrarSorpresa,6000);
-  }
+  let v=document.getElementById('videoIntro');
+  v.style.display='block';v.volume=1;v.muted=false;
+  v.play().catch(()=>mostrarSorpresa());
+  setTimeout(mostrarSorpresa,15000);
 }
 let idUrl=new URLSearchParams(location.search).get('id');
 if(idUrl)cargarVisor(idUrl);

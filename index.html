@@ -42,6 +42,67 @@ button:disabled{opacity:.5}
 .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s}
 .video img.activa{opacity:1;animation:zoom 4s linear forwards}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1)}}
+.video::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.video img.activa.ef0{animation:ef0 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef0{from{transform:scale(.94)}to{transform:scale(1.01)}}
+.video img.activa.ef1{animation:ef1 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef1{from{transform:translateX(-35px) scale(1.02)}to{transform:translateX(35px) scale(1.02)}}
+.video img.activa.ef2{animation:ef2 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef2{from{transform:scale(1.04);filter:blur(14px) brightness(1.3)}to{transform:scale(1);filter:blur(0) brightness(1)}}
+.video img.activa.ef3{animation:ef3 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef3{from{transform:scale(.96);filter:brightness(2.2)}to{transform:scale(1);filter:brightness(1)}}
+.video img.activa.ef4{animation:ef4 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef4{from{transform:perspective(900px) rotateY(-14deg) scale(.94)}to{transform:perspective(900px) rotateY(0) scale(1)}}
+.video img.activa.ef5{animation:ef5 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef5{from{clip-path:circle(0% at 50% 50%);transform:scale(1.03)}to{clip-path:circle(75% at 50% 50%);transform:scale(1)}}
+.video img.activa.ef6{animation:ef6 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef6{from{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%)}to{clip-path:polygon(0 0,140% 0,100% 100%,0 100%)}}
+.video img.activa.ef7{animation:ef7 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef7{0%{transform:scale(.97)}35%{transform:scale(1.015)}55%{transform:scale(1)}75%{transform:scale(1.01)}100%{transform:scale(1)}}
+.video img.activa.ef8{animation:ef8 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef8{from{transform:perspective(900px) rotateX(14deg) scale(.94)}to{transform:perspective(900px) rotateX(0) scale(1)}}
+.video img.activa.ef9{animation:ef9 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef9{from{transform:scale(1.08);filter:brightness(.6)}to{transform:scale(1);filter:brightness(1)}}
+.video img.activa.ef10{animation:ef10 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef10{from{transform:scale(.97);filter:sepia(1) contrast(1.1)}to{transform:scale(1);filter:sepia(0) contrast(1)}}
+.video img.activa.ef11{animation:ef11 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef11{from{transform:scale(.97);filter:grayscale(1)}to{transform:scale(1);filter:grayscale(0)}}
+.video img.activa.ef12{animation:ef12 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef12{from{transform:translate(45px,35px) scale(.95)}to{transform:translate(0,0) scale(1)}}
+.video img.activa.ef13{animation:ef13 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef13{0%{transform:translateY(45px) scale(.96)}55%{transform:translateY(-8px) scale(1)}75%{transform:translateY(4px)}100%{transform:translateY(0) scale(1)}}
+.video img.activa.ef14{animation:ef14 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef14{0%{transform:rotate(2.5deg) scale(.96)}40%{transform:rotate(-1.5deg) scale(.99)}70%{transform:rotate(.7deg)}100%{transform:rotate(0) scale(1)}}
+.video img.activa.ef15{animation:ef15 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef15{from{transform:translateX(35px) scale(1.02);filter:blur(6px)}to{transform:translateX(-35px) scale(1.02);filter:blur(0)}}
+.video img.activa.ef16{animation:ef16 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef16{from{transform:translateY(-45px) scale(.96);filter:blur(8px)}to{transform:translateY(0) scale(1);filter:blur(0)}}
+.video img.activa.ef17{animation:ef17 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef17{from{transform:translate(-45px,-35px) scale(.95)}to{transform:translate(0,0) scale(1)}}
+.video img.activa.ef18{animation:ef18 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef18{from{transform:perspective(900px) rotateY(14deg) scale(.94)}to{transform:perspective(900px) rotateY(0) scale(1)}}
+.video img.activa.ef19{animation:ef19 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef19{from{transform:perspective(900px) rotateX(-14deg) scale(.94)}to{transform:perspective(900px) rotateX(0) scale(1)}}
+.video img.activa.ef20{animation:ef20 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef20{from{clip-path:inset(50% 0 50% 0);transform:scale(1.03)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+.video img.activa.ef21{animation:ef21 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef21{from{clip-path:inset(0 50% 0 50%);transform:scale(1.03)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+.video img.activa.ef22{animation:ef22 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef22{from{transform:scale(.9) rotate(-3deg);filter:brightness(1.4)}to{transform:scale(1) rotate(0);filter:brightness(1)}}
+.video img.activa.ef23{animation:ef23 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef23{from{transform:scale(.9) rotate(3deg)}to{transform:scale(1.01) rotate(0)}}
+.video img.activa.ef24{animation:ef24 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef24{from{transform:translateY(35px) scale(1.02)}to{transform:translateY(-25px) scale(1.02)}}
+.video img.activa.ef25{animation:ef25 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef25{from{transform:translateY(-35px) scale(1.02)}to{transform:translateY(25px) scale(1.02)}}
+.video img.activa.ef26{animation:ef26 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef26{from{filter:hue-rotate(40deg) saturate(1.8);transform:scale(.97)}to{filter:hue-rotate(0) saturate(1);transform:scale(1)}}
+.video img.activa.ef27{animation:ef27 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef27{from{filter:contrast(1.6) brightness(.7);transform:scale(1.05)}to{filter:contrast(1) brightness(1);transform:scale(1)}}
+.video img.activa.ef28{animation:ef28 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef28{0%{transform:scale(.95);filter:blur(10px)}60%{transform:scale(1.01);filter:blur(0)}100%{transform:scale(1)}}
+.video img.activa.ef29{animation:ef29 3.5s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ef29{from{clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,-40% 100%)}}
 .sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.95));z-index:2}
 #intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden;cursor:pointer}
 #intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}
@@ -57,7 +118,7 @@ button:disabled{opacity:.5}
 .nfGrande{position:relative;height:560px}
 .nfGrande .video{position:absolute;inset:0}
 .nfInfo{position:absolute;left:18px;right:18px;bottom:18px;z-index:3}
-.nfTitulo{font-size:42px;font-weight:900;text-transform:uppercase}
+ .nfTitulo{font-size:42px;font-weight:900;text-transform:uppercase}
 .nfBotones{display:flex;gap:10px}.nfBotones button{flex:1}
 .nfPlay{background:#fff;color:#000}.nfLista{background:rgba(255,255,255,.25)}
 .nfTexto{padding:0 18px;line-height:1.6}
@@ -177,7 +238,7 @@ setTimeout(()=>{
       <option value="hermana">🦋 Para mi hermana</option>
       <option value="hermano">🔥 Para mi hermano</option>
       <option value="amiga">✨ Para mi amiga</option>
-      <option value="amigo">🤝 Para mi amigo</option>
+            <option value="amigo">🤝 Para mi amigo</option>
       <option value="hija">🎀 Para mi hija</option>
       <option value="hijo">🚀 Para mi hijo</option>
       <option value="abuela">💐 Para mi abuela</option>
@@ -297,7 +358,7 @@ async function comprimir(file){
     c.height=Math.max(1,Math.round(img.height*e));
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     let blob=await new Promise((ok,no)=>
-      c.toBlob(b=>b?ok(b):no(new Error('foto')),'image/jpeg',0.75));
+           c.toBlob(b=>b?ok(b):no(new Error('foto')),'image/jpeg',0.75));
     return blob;
   }finally{
     URL.revokeObjectURL(url);
@@ -417,7 +478,7 @@ function generarIA(){
   let n;
   do{n=Math.floor(Math.random()*frases.length)}while(n==ultimoMensaje&&frases.length>1);
   ultimoMensaje=n;
-  document.getElementById('mensaje').value=frases[n];
+   document.getElementById('mensaje').value=frases[n];
 }
 
 async function buscarCancion(){
@@ -451,10 +512,15 @@ async function buscarCancion(){
   }
 }
 
+let ordenEfectos=[],posEfecto=0,ultimoEfecto=-1;
+function mezclarEfectos(){ordenEfectos=[...Array(30).keys()];for(let i=ordenEfectos.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ordenEfectos[i],ordenEfectos[j]]=[ordenEfectos[j],ordenEfectos[i]];}if(ordenEfectos[0]==ultimoEfecto)[ordenEfectos[0],ordenEfectos[1]]=[ordenEfectos[1],ordenEfectos[0]];posEfecto=0;}
+function siguienteEfecto(){if(posEfecto>=ordenEfectos.length)mezclarEfectos();ultimoEfecto=ordenEfectos[posEfecto++];return ultimoEfecto;}
+function aplicarEfecto(img){for(let i=0;i<30;i++)img.classList.remove('ef'+i);img.classList.add('ef'+siguienteEfecto());}
 function slideshow(d,clase){
+  mezclarEfectos();
   let h='<div class="video '+(clase||'')+'" id="video">';
   d.fotos.forEach((f,i)=>{
-    h+='<img class="'+(i==0?'activa':'')+'" src="'+esc(f)+'">';
+    h+='<img class="'+(i==0?'activa ef'+siguienteEfecto():'')+'" src="'+esc(f)+'">';
   });
   return h+'</div>';
 }
@@ -532,7 +598,7 @@ function armarHTML(d){
     return h;
   }
   let h='<div class="netflix"><div class="nfTop"><span class="nfLogo">NETFLIX</span>';
-  h+='<span style="font-size:24px">🔍</span></div>';
+   h+='<span style="font-size:24px">🔍</span></div>';
   h+='<div class="nfGrande">'+slideshow(d)+'<div class="sombra"></div>';
   h+='<div class="nfInfo"><div class="nfTitulo">'+titulo+'</div>';
   h+='<p style="color:#46d369"><b>99% de coincidencia</b> ';
@@ -652,7 +718,7 @@ async function terminar(){
         mensaje:d.mensaje,qr_link:qrFinal,link:linkFinal
       }).then(()=>{
         if(!fallidas.length)
-          estado.textContent='✅ Guardado y QR enviado a tu correo';
+                   estado.textContent='✅ Guardado y QR enviado a tu correo';
       }).catch(()=>{
         if(!fallidas.length)
           estado.textContent='✅ Guardado. El correo falló, pero tu QR sí funciona';
@@ -745,14 +811,14 @@ function cambiarFoto(dir){
   if(!imgs.length)return;
   imgs[indice].classList.remove('activa');
   indice=(indice+dir+imgs.length)%imgs.length;
-  imgs[indice].classList.add('activa');
+  imgs[indice].classList.add('activa');aplicarEfecto(imgs[indice]);
 }
 function ponerFoto(i){
   let imgs=document.querySelectorAll('#video img');
   if(!imgs[i])return;
   imgs[indice].classList.remove('activa');
   indice=i;
-  imgs[indice].classList.add('activa');
+  imgs[indice].classList.add('activa');aplicarEfecto(imgs[indice]);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function togglePlay(){
@@ -772,7 +838,7 @@ function fmt(s){
   s=Math.max(0,Math.floor(s||0));
   return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 }
-function actualizarBarra(a){
+ function actualizarBarra(a){
   if(!a.duration)return;
   let pct=(a.currentTime/a.duration*100)+'%';
   let p=document.getElementById('progreso');

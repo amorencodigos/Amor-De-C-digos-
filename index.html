@@ -10,6 +10,7 @@ orig('load',()=>{
 let st=document.createElement('style');st.textContent=".video{background:#000 url('IMG-20261229-WA4097.jpg') center/contain no-repeat!important}";
 
 document.head.appendChild(st);
+  setInterval(()=>{if(document.body.innerText.includes('Paso 1')){let vi=document.querySelector('.video img');if(vi&&!vi.src.includes('WA4097'))vi.src='IMG-20261229-WA4097.jpg'}},400);
 let mapa=[['novia','Romance'],['novio','Romance'],['esposa','Romance'],['esposo','Romance'],['mamá','Familia'],['papá','Familia'],['abuela','Familia'],['abuelo','Familia'],['tía','Familia'],['tío','Familia'],['hermana','Familia'],['hermano','Familia'],['amiga','Amistad'],['amigo','Amistad']];
 function ponerGenero(g){document.querySelectorAll('select').forEach(s=>{[...s.options].forEach(o=>{if(o.text.trim().toLowerCase()==g.toLowerCase()){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}})})}
 function revisar(txt){txt=(txt||'').toLowerCase().trim();for(let[p,g]of mapa){if(txt==p||txt.includes(p)){ponerGenero(g);break}}}

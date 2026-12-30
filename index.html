@@ -256,10 +256,14 @@ setTimeout(()=>{
 
   <div class="paso oculto" id="p6">
     <h2>Banda sonora</h2>
-    <input id="buscar" placeholder="Busca tu canción">
-    <button type="button" onclick="buscarCancion()">🔎 Buscar canción</button>
-    <div id="resultados"></div>
+    <input type="file" id="mp3" accept="audio/mpeg,audio/mp3,audio/*" onchange="cargarMP3(this)">
     <p id="elegida"></p>
+    <div id="recorte" class="oculto">
+      <p>Elegí qué parte de la canción querés usar</p>
+      <input type="range" id="inicioCancion" min="0" max="0" step="1" value="0" oninput="moverRecorte()">
+      <p id="textoRecorte"></p>
+      <button type="button" onclick="probarRecorte()">▶ Probar este pedazo</button>
+    </div>
   </div>
 
   <div class="paso oculto" id="p7">
@@ -642,7 +646,7 @@ async function subirFoto(blob,ruta){
         headers:{
           'apikey':KEY,
           'Authorization':'Bearer '+KEY,
-          'Content-Type':'image/jpeg',
+'Content-Type':blob.type||'image/jpeg',
           'x-upsert':'true'
         },
         body:blob

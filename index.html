@@ -485,7 +485,57 @@ function generarIA(){
    document.getElementById('mensaje').value=frases[n];
 }
 
-async function buscarCancion(){
+let mp3Archivo=null,mp3Duracion=0,audioPrueba=null;
+function duracionVideo(){
+  let n=Math.max(fotos.length,document.getElementById('fotos').files.length,1);
+  return n*4;
+}
+function fmt(s){
+  s=Math.round(s);
+  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function cargarMP3(input){
+  let f=input.files[0];
+  if(!f)return;
+  if(f.size>20*1024*1024){alert('La canción pesa mucho, máximo 20 MB');input.value='';return;}
+  mp3Archivo=f;
+  let a=new Audio(URL.createObjectURL(f));
+  a.onloadedmetadata=function(){
+    mp3Duracion=a.duration;
+    cancion={nombre:f.name.replace(/\.mp3$/i,''),artista:'',preview:'',inicio:0};
+    document.getElementById('elegida').textContent='🎵 '+cancion.nombre+' ('+fmt(mp3Duracion)+')';
+    document.getElementById('recorte').classList.remove('oculto');
+    document.getElementById('inicioCancion').value=0;
+    moverRecorte();
+  };
+}
+function moverRecorte(){
+  if(!mp3Duracion)return;
+  let v=duracionVideo(),sl=document.getElementById('inicioCancion');
+  sl.max=Math.max(0,Math.floor(mp3Duracion-v));
+  if(+sl.value>+sl.max)sl.value=sl.max;
+  let ini=+sl.value;
+  if(cancion)cancion.inicio=ini;
+  document.getElementById('textoRecorte').textContent=
+    mp3Duracion<=v
+    ? 'Tu video dura '+fmt(v)+' y la canción se repetirá hasta completarlo'
+    : 'Usarás de '+fmt(ini)+' a '+fmt(ini+v)+' según tus fotos';
+}
+function probarRecorte(){
+  if(!mp3Archivo)return;
+  if(audioPrueba){audioPrueba.pause();audioPrueba=null;return;}
+  moverRecorte();
+  let ini=cancion?cancion.inicio||0:0,fin=Date.now()+duracionVideo()*1000;
+  audioPrueba=new Audio(URL.createObjectURL(mp3Archivo));
+  audioPrueba.currentTime=ini;
+  audioPrueba.ontimeupdate=function(){
+    if(Date.now()>=fin){audioPrueba.pause();audioPrueba=null;}
+  };
+  audioPrueba.onended=function(){
+    if(Date.now()<fin&&audioPrueba){audioPrueba.currentTime=ini;audioPrueba.play();}
+  };
+  audioPrueba.play();
+}async function buscarCancion(){
   let q=document.getElementById('buscar').value.trim();
   let res=document.getElementById('resultados');
   if(!q)return;
@@ -690,6 +740,11 @@ async function terminar(){
     if(!urls.length)
       throw new Error('No se pudo subir ninguna foto. Revisá tu internet y volvé a intentarlo.');
     d.fotos=urls;
+   if(mp3Archivo&&cancion){
+      estado.textContent='Subiendo tu canción...';
+      moverRecorte();
+      cancion.preview=await subirFoto(mp3Archivo,carpeta+'/cancion.mp3');
+    }
     document.getElementById('final').innerHTML=armarHTML(d);
     iniciarContador(d.fecha);
     estado.textContent='Guardando sorpresa...';

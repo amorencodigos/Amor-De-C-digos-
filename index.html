@@ -111,6 +111,20 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
+ <div id="splashVideo" onclick="this.remove()">
+  <video src="intro.mp4" autoplay muted playsinline
+    onended="document.getElementById('splashVideo').remove()"></video>
+</div>
+<style>
+#splashVideo{position:fixed;inset:0;background:#000;z-index:99999}
+#splashVideo video{width:100%;height:100%;object-fit:contain}
+</style>
+<script>
+setTimeout(()=>{
+  let s=document.getElementById('splashVideo');
+  if(s)s.remove();
+},11000);
+</script>
  <div id="intro" class="oculto" onclick="abrirSorpresa()">
   <div class="n" id="letraN">N</div>
   <p id="tocaTxt">Toca para abrir tu sorpresa</p>

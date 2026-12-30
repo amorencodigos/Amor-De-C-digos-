@@ -220,3 +220,32 @@ capa.onclick=()=>{v.muted=false;v.play()};
 v.play().catch(()=>{});
 </script>
 </body></html>
+<script>
+cargarFotos=async function(input){
+ S.files=[];S.fotos=[];
+ let lista=[...input.files];
+ alert("Cargando "+lista.length+" fotos, esperá un momento...");
+ for(let f of lista){
+  try{
+   let url=URL.createObjectURL(f);
+   let img=await new Promise((ok,no)=>{
+    let im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url;
+   });
+   let c=document.createElement("canvas");
+   let e=Math.min(1,700/Math.max(img.width,img.height));
+   c.width=img.width*e;c.height=img.height*e;
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   S.fotos.push(c.toDataURL("image/jpeg",.75));
+   S.files.push(await new Promise(r=>c.toBlob(r,"image/jpeg",.75)));
+   URL.revokeObjectURL(url);
+  }catch(e){}
+ }
+ ver();
+};
+setInterval(()=>{
+ document.querySelectorAll("p").forEach(p=>{
+  if(p.textContent.includes("de 1 a 30"))
+   p.textContent="Subí todas las fotos que quieras, sin límite.";
+ });
+},500);
+</script>

@@ -37,11 +37,11 @@ button:disabled{opacity:.5}
 .titulo{font-size:34px;font-weight:bold;text-transform:uppercase}
 .rojo{color:#e50914}.verde{color:#1ed760}
 #preview{border:3px solid #e50914;border-radius:28px;padding:12px;margin:14px 0;background:linear-gradient(160deg,#2a0a4a,#000 70%);box-shadow:0 0 35px rgba(168,85,247,.55);text-align:center}
-#preview img{width:100%;height:220px;object-fit:cover;border-radius:18px;background:#000}
+#preview img{width:100%;height:220px;object-fit:contain;border-radius:18px;background:#000}
 .video{position:relative;overflow:hidden;background:#000}
-.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s}
 .video img.activa{opacity:1;animation:zoom 4s linear forwards}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1)}}
 .sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.95));z-index:2}
 #intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden;cursor:pointer}
 #intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}

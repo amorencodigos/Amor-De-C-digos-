@@ -1,283 +1,236 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amor en Códigos</title>
-  <meta property="og:title" content="Amor en Códigos"><meta property="og:description" content="Crea tu sorpresa con fotos, música y código QR"><meta property="og:image" content="https://amorencodigos.github.io/Amor-De-Codigos-/IMG-20261229-WA4097.jpg"><meta name="twitter:card" content="summary_large_image">
- <script>
-(function(){
-let orig=window.addEventListener.bind(window);
-orig('load',()=>{
-let st=document.createElement('style');st.textContent=".video{background:#000 url('IMG-20261229-WA4097.jpg') center/contain no-repeat!important}";
-
-document.head.appendChild(st);
- setInterval(()=>{if(document.body.innerText.includes('Paso 1')){let vi=[...document.images].sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height)[0];if(vi){if(!vi.src.includes('WA4097'))vi.src='IMG-20261229-WA4097.jpg';vi.style.setProperty('opacity','1','important');vi.style.setProperty('visibility','visible','important');vi.style.setProperty('object-fit','contain','important')}}},400);
- setInterval(()=>{let l=[...document.querySelectorAll('a,button')].find(e=>e.innerText.includes('Crear otra'));let h=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&e.innerText=='Tu código QR');if(!l||!h)return;let q=[...document.querySelectorAll('canvas,img,table,svg')].find(e=>{let r=e.getBoundingClientRect();return r.width>200&&Math.abs(r.width-r.height)<30&&r.top>h.getBoundingClientRect().bottom-5});if(q){let p=q.parentNode;p.style.position='relative';let lg=document.getElementById('logoQR');if(!lg){lg=document.createElement('img');lg.id='logoQR';lg.src='IMG-20261229-WA4097.jpg';lg.style.cssText='position:absolute;width:64px;height:64px;object-fit:cover;border-radius:12px;border:4px solid #fff;z-index:5;pointer-events:none';p.appendChild(lg)}let r=q.getBoundingClientRect(),pr=p.getBoundingClientRect();lg.style.left=(r.left-pr.left+r.width/2-36)+'px';lg.style.top=(r.top-pr.top+r.height/2-36)+'px'}if(!document.getElementById('btnCompartir')){let b=document.createElement('button');b.id='btnCompartir';b.innerText='📤 Compartir sorpresa';b.style.cssText='width:100%;background:#25D366;color:#fff;padding:18px;border:0;border-radius:14px;font-weight:bold;font-size:17px;margin:10px 0';b.onclick=()=>{let t=document.body.innerText.replace(/\s/g,'');let m=t.match(/https:\/\/\S+?\?id=[0-9a-f-]{36}/i);let u=m?m[0]:null;if(!u){let a=[...document.querySelectorAll('a')].find(e=>e.href.includes('?id='));if(a)u=a.href}if(!u){let id=document.documentElement.innerHTML.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);if(id)u=location.origin+location.pathname+'?id='+id[0]}if(!u){alert('Esperá unos segundos a que cargue el QR y volvé a tocar Compartir');return}if(navigator.share)navigator.share({title:'Amor en Códigos',text:'💜 Te hice una sorpresa, abrila aquí: '+u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent('💜 Te hice una sorpresa: '+u))};l.parentNode.insertBefore(b,l)}},500);
-if(new URLSearchParams(location.search).get('id')){setTimeout(()=>{let s=[...document.scripts].map(x=>x.src.split('/').pop()||'inline').join(', ');let k=[];try{k=Object.keys(localStorage)}catch(e){}let d=document.createElement('div');d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;background:#7f1d1d;color:#fff;padding:14px;border-radius:12px;z-index:9999;font-size:12px;word-break:break-all;max-height:50vh;overflow:auto';d.innerText='DIAGNÓSTICO\nURL: '+location.search+'\nSCRIPTS: '+s+'\nGUARDADO: '+(k.join(', ')||'nada')+'\nROOT: '+(document.getElementById('root')?document.getElementById('root').innerHTML.length+' letras':'no hay root');document.body.appendChild(d)},14000)}
-  let mapa=[['novia','Romance'],['novio','Romance'],['esposa','Romance'],['esposo','Romance'],['mamá','Familia'],['papá','Familia'],['abuela','Familia'],['abuelo','Familia'],['tía','Familia'],['tío','Familia'],['hermana','Familia'],['hermano','Familia'],['amiga','Amistad'],['amigo','Amistad']];
-function ponerGenero(g){document.querySelectorAll('select').forEach(s=>{[...s.options].forEach(o=>{if(o.text.trim().toLowerCase()==g.toLowerCase()){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}})})}
-function revisar(txt){txt=(txt||'').toLowerCase().trim();for(let[p,g]of mapa){if(txt==p||txt.includes(p)){ponerGenero(g);break}}}
-document.addEventListener('change',e=>{let t=e.target;revisar(t.options?t.options[t.selectedIndex].text:t.value)},true);
-let ultimoToque=0;
-document.addEventListener('click',e=>{
-let img=[...document.images].find(i=>i.getBoundingClientRect().height>200);
-if(img){let r=img.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)ultimoToque=Date.now()}
-revisar(e.target.textContent);
-let card=e.target.closest('div');
-while(card&&!(card.querySelector('img')&&card.innerText&&card.innerText.length>3&&card.innerText.length<90&&card.getBoundingClientRect().height>50&&card.getBoundingClientRect().height<130))card=card.parentElement;
-if(!card||!document.body.innerText.includes('Banda sonora'))return;
-document.querySelectorAll('.fxcheck').forEach(c=>c.remove());
-document.querySelectorAll('[data-fxsel]').forEach(c=>{c.style.borderColor='';c.removeAttribute('data-fxsel')});
-card.style.position='relative';card.style.borderColor='#1db954';card.setAttribute('data-fxsel','1');
-let chk=document.createElement('div');chk.className='fxcheck';chk.textContent='✓';
-chk.style.cssText='position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:#1db954;color:#fff;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;z-index:5';
-card.appendChild(chk)},true);
-function color(){let t=document.body.innerText.toLowerCase();if(t.includes('cumpleaños'))return'#ffcc00';if(t.includes('familia'))return'#ffd700';if(t.includes('amistad'))return'#ffe14d';return'#ff4d8d'}
-let prev='',prevRect=null,n=0,orden=[...Array(12).keys()].sort(()=>Math.random()-.5);
-function piezas(r,src,cols,rows,modo){for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){let d=document.createElement('div'),w=r.width/cols,h=r.height/rows;d.style.cssText='position:fixed;z-index:9999;pointer-events:none;left:'+(r.left+i*w)+'px;top:'+(r.top+j*h)+'px;width:'+(w+1)+'px;height:'+(h+1)+'px;background-image:url("'+src+'");background-size:'+r.width+'px '+r.height+'px;background-position:-'+(i*w)+'px -'+(j*h)+'px;transition:all 1s ease '+((i+j)*.04)+'s';document.body.appendChild(d);requestAnimationFrame(()=>{if(modo==0)d.style.transform='translate('+((Math.random()-.5)*300)+'px,'+((Math.random()-.5)*300)+'px) rotate(150deg) scale(.15)';else if(modo==1)d.style.transform='scale(0) rotate(100deg)';else if(modo==2)d.style.transform='translateY('+(r.height*.7)+'px)';else d.style.transform='translateX('+((i<cols/2?-1:1)*r.width*.8)+'px)';d.style.opacity=0});setTimeout(()=>d.remove(),1700)}}
-function overlay(r,src,css,trans){let d=document.createElement('div');d.style.cssText='position:fixed;z-index:9999;pointer-events:none;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background-image:url("'+src+'");background-size:cover;background-position:center;transition:all 1.1s ease;'+css;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.cssText+=trans});setTimeout(()=>d.remove(),1500)}
-function luz(r){let d=document.createElement('div');d.style.cssText='position:fixed;z-index:10000;pointer-events:none;left:'+(r.left+r.width/2-70)+'px;top:'+(r.top+r.height/2-70)+'px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff,'+color()+',transparent 70%);transition:all .9s ease';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform='scale(8)';d.style.opacity=0});setTimeout(()=>d.remove(),1000)}
-setInterval(()=>{
-if(Date.now()-ultimoToque>=1200){document.querySelectorAll('*').forEach(el=>{if(el.children.length>0)return;let txt=el.textContent.trim().replace(/\uFE0F/g,'');if(txt!='⏸'&&txt!='▶')return;let er=el.getBoundingClientRect();if(er.width<28||er.left<window.innerWidth*.25||er.left>window.innerWidth*.75)return;let caja=el;for(let i=0;i<4&&caja.parentElement;i++){caja=caja.parentElement;if(caja.getBoundingClientRect().width>=70)break}caja.style.setProperty('transition','opacity .5s ease','important');caja.style.setProperty('opacity','0','important')})}
-let imgs=[...document.images].filter(i=>i.getBoundingClientRect().height>260&&i.getBoundingClientRect().width>200);
-let img=imgs.sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height)[0];
-if(!img)return;let r=img.getBoundingClientRect();
-if(img.src===prev){prevRect=r;return}
-let ant=prev,ar=prevRect||r;prev=img.src;prevRect=r;if(!ant)return;
-let t=orden[n++%12];
-if(t<4)piezas(ar,ant,6,8,t);
-else if(t<7)piezas(ar,ant,10,1,t-4);
-else if(t==7){luz(ar);overlay(ar,ant,'','opacity:0;transform:scale(1.25)')}
-else if(t==8)overlay(ar,ant,'clip-path:circle(80% at 50% 50%)','clip-path:circle(0% at 50% 50%)');
-else if(t==9)overlay(ar,ant,'clip-path:inset(0 0 0 0)','clip-path:inset(50% 0 50% 0)');
-else if(t==10)overlay(ar,ant,'filter:blur(0) brightness(1)','filter:blur(22px) brightness(2);opacity:0');
-else overlay(ar,ant,'','transform:scale(.55) rotate(-9deg);opacity:0;border-radius:60px');
-},350);
-});
-window.addEventListener=function(tipo,fn,op){if(tipo==='load')return;orig(tipo,fn,op)};
-})();
- </script><script>window.addEventListener('load',()=>{function cajaCentro(v){let r=v.getBoundingClientRect(),res=[];v.querySelectorAll('*').forEach(el=>{if(el.children.length>0)return;let txt=el.textContent.trim();if(txt!='⏸'&&txt!='▶'&&txt!='⏸️'&&txt!='▶️')return;let er=el.getBoundingClientRect();if(Math.abs((er.left+er.width/2)-(r.left+r.width/2))>80||Math.abs((er.top+er.height/2)-(r.top+r.height/2))>80)return;let caja=el;for(let i=0;i<3&&caja.parentElement&&caja.parentElement!==v;i++)caja=caja.parentElement;if(!res.includes(caja))res.push(caja)});return res}setInterval(()=>{let v=document.querySelector('.video');if(!v)return;v.querySelectorAll('div').forEach(d=>{if(d.style.position=='absolute'&&d.style.inset=='0px'&&d.style.zIndex=='50')d.remove()});cajaCentro(v).forEach(caja=>{caja.style.transition='opacity .5s ease';if(caja.style.opacity!=='0'&&!caja.dataset.fxespera){caja.dataset.fxespera='1';setTimeout(()=>{caja.style.opacity='0';delete caja.dataset.fxespera},1200)}})},400);document.addEventListener('click',e=>{let v=document.querySelector('.video');if(v&&v.contains(e.target)){setTimeout(()=>{cajaCentro(v).forEach(caja=>{caja.style.transition='opacity .5s ease';caja.style.opacity='1';setTimeout(()=>caja.style.opacity='0',1200)})},150);return}let card=e.target.closest('div');while(card&&!(card.querySelector('img')&&card.innerText&&card.innerText.length>3&&card.innerText.length<90&&card.getBoundingClientRect().height>50&&card.getBoundingClientRect().height<130))card=card.parentElement;if(!card||!document.body.innerText.includes('Banda sonora'))return;document.querySelectorAll('.fxcheck').forEach(c=>c.remove());document.querySelectorAll('[data-fxsel]').forEach(c=>{c.style.borderColor='';c.removeAttribute('data-fxsel')});card.style.position='relative';card.style.borderColor='#1db954';card.setAttribute('data-fxsel','1');let chk=document.createElement('div');chk.className='fxcheck';chk.textContent='✓';chk.style.cssText='position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:#1db954;color:#fff;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;z-index:5';card.appendChild(chk)},true)});</script>
-  <script>window.addEventListener('load',()=>{let hecho=false;let iv=setInterval(()=>{let v=document.querySelector('.video');if(!v||hecho)return;let t=document.body.innerText.toLowerCase();let plat=t.includes('spotify')?'spotify':t.includes('tiktok')?'tiktok':t.includes('youtube')?'youtube':'netflix';hecho=true;clearInterval(iv);v.style.position='relative';v.querySelectorAll('button').forEach(b=>b.style.display='none');let audio=document.querySelector('audio');let ui=document.createElement('div');ui.style.cssText='position:absolute;inset:0;z-index:50;pointer-events:none;font-family:Arial,sans-serif;color:#fff';let centro=document.createElement('div');centro.textContent='▶';centro.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:32px;transition:opacity .45s ease;opacity:0';ui.appendChild(centro);let barra=document.createElement('div');let relleno=document.createElement('div');relleno.style.cssText='height:100%;width:0%';barra.appendChild(relleno);if(plat=='spotify'){let p=document.createElement('div');p.style.cssText='position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#121212 35%);padding:34px 14px 12px';p.innerHTML='<div style="display:flex;align-items:center;gap:12px"><img id="fxCover" style="width:52px;height:52px;border-radius:6px;object-fit:cover"><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nuestra canción</div><div style="color:#b3b3b3;font-size:13px">🟢 Spotify</div></div><div style="font-size:22px">🤍</div></div>';barra.style.cssText='height:4px;background:#4d4d4d;border-radius:4px;margin:12px 0 8px';relleno.style.background='#1db954';relleno.style.borderRadius='4px';p.appendChild(barra);let c=document.createElement('div');c.style.cssText='display:flex;justify-content:space-between;align-items:center;font-size:20px;padding:0 6px';c.innerHTML='<span style="color:#1db954">🔀</span><span>⏮</span><span id="fxPlay" style="background:#fff;color:#000;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px">▶</span><span>⏭</span><span>🔁</span>';p.appendChild(c);ui.appendChild(p)}else if(plat=='youtube'){barra.style.cssText='position:absolute;left:0;right:0;bottom:34px;height:4px;background:rgba(255,255,255,.3)';relleno.style.background='#ff0000';ui.appendChild(barra);let p=document.createElement('div');p.style.cssText='position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;align-items:center;gap:16px;padding:0 12px;font-size:17px';p.innerHTML='<span id="fxPlay">▶</span><span>⏭</span><span>🔊</span><span style="flex:1"></span><span>⚙️</span><span>⛶</span>';ui.appendChild(p)}else if(plat=='netflix'){let n=document.createElement('div');n.textContent='N';n.style.cssText='position:absolute;left:12px;top:8px;color:#e50914;font-size:34px;font-weight:900;text-shadow:0 2px 8px #000';ui.appendChild(n);barra.style.cssText='position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3)';relleno.style.background='#e50914';ui.appendChild(barra)}else{let col=document.createElement('div');col.style.cssText='position:absolute;right:10px;bottom:70px;display:flex;flex-direction:column;align-items:center;gap:18px;font-size:30px;text-shadow:0 2px 6px #000';col.innerHTML='<div style="text-align:center">❤️<div style="font-size:12px">128 mil</div></div><div style="text-align:center">💬<div style="font-size:12px">2.431</div></div><div style="text-align:center">↗️<div style="font-size:12px">Compartir</div></div><div id="fxDisco" style="width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fe2c55 0 28%,#111 30% 100%);border:3px solid #333;transition:transform 4s linear"></div>';ui.appendChild(col);let cap=document.createElement('div');cap.style.cssText='position:absolute;left:12px;bottom:16px;text-shadow:0 2px 6px #000';cap.innerHTML='<div style="font-weight:bold">@amorencodigos</div><div style="font-size:14px">🎵 Nuestra canción</div>';ui.appendChild(cap);barra.style.cssText='position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)';relleno.style.background='#fe2c55';ui.appendChild(barra)}v.appendChild(ui);let girando=0;setInterval(()=>{let a=document.querySelector('audio');let pct=a&&a.duration?(a.currentTime/a.duration*100):0;relleno.style.width=pct+'%';let img=v.querySelector('img.activa')||v.querySelector('img');let cover=document.getElementById('fxCover');if(cover&&img)cover.src=img.src;let disco=document.getElementById('fxDisco');if(disco&&(!a||!a.paused)){girando+=180;disco.style.transform='rotate('+girando+'deg)'}let fp=document.getElementById('fxPlay');if(fp)fp.textContent=a&&!a.paused?'⏸':'▶'},500);v.addEventListener('click',()=>{let a=document.querySelector('audio');if(!a)return;if(a.paused){a.play();centro.textContent='▶'}else{a.pause();centro.textContent='⏸'}if(plat!='netflix'){centro.style.opacity=1;setTimeout(()=>centro.style.opacity=0,650)}})},600)});</script>
-  <script>window.addEventListener('load',()=>{let st=document.createElement('style');st.textContent='.video{background:#000!important}.video img{object-fit:contain!important;background:#000!important;animation:none!important;transform:none!important}';document.head.appendChild(st)});</script>
-  <script>window.addEventListener('load',()=>{let mapa=[['novia','Romance'],['novio','Romance'],['esposa','Romance'],['esposo','Romance'],['pareja','Romance'],['mamá','Familia'],['mama','Familia'],['papá','Familia'],['papa','Familia'],['abuela','Familia'],['abuelo','Familia'],['tía','Familia'],['tia','Familia'],['tío','Familia'],['tio','Familia'],['hermana','Familia'],['hermano','Familia'],['hija','Familia'],['hijo','Familia'],['amiga','Amistad'],['amigo','Amistad']];function ponerGenero(g){document.querySelectorAll('select').forEach(s=>{[...s.options].forEach(o=>{if(o.text.trim().toLowerCase()==g.toLowerCase()){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}})});document.querySelectorAll('button,label,div,span').forEach(el=>{if(el.children.length==0&&el.textContent.trim().toLowerCase()==g.toLowerCase()&&el.offsetParent!==null)el.click()})}function revisar(txt){txt=(txt||'').toLowerCase().trim();for(let [palabra,genero] of mapa){if(txt==palabra||txt.startsWith(palabra+' ')||txt.includes(' '+palabra)){ponerGenero(genero);break}}}document.addEventListener('change',e=>{let t=e.target;revisar(t.options?t.options[t.selectedIndex].text:t.value)},true);document.addEventListener('click',e=>{revisar(e.target.textContent)},true)});</script>
-  <script>window.addEventListener('load',()=>{new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.tagName=='DIV'&&n.style.position=='fixed'&&n.textContent.trim().length<=2&&n.textContent.trim().length>0&&!n.style.backgroundImage)n.remove()}))}).observe(document.body,{childList:true});let st=document.createElement('style');st.textContent='@keyframes fxAlejar2{from{transform:scale(1.1)}to{transform:scale(1.01)}}.video img.activa{animation:fxAlejar2 5s ease forwards!important}';document.head.appendChild(st);function color(){let t=document.body.innerText.toLowerCase();if(t.includes('cumpleaños'))return'#ffcc00';if(t.includes('familia')||t.includes('mamá')||t.includes('abuela'))return'#ffd700';if(t.includes('amistad'))return'#ffe14d';return'#ff4d8d'}let prev='',prevRect=null,n=0,orden=[...Array(24).keys()].sort(()=>Math.random()-.5);function fotoGrande(){let imgs=[...document.images].filter(i=>i.getBoundingClientRect().height>260&&i.getBoundingClientRect().width>200);return imgs.sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height)[0]}function piezas(r,src,cols,rows,modo){for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){let d=document.createElement('div'),w=r.width/cols,h=r.height/rows;d.style.cssText='position:fixed;z-index:9999;pointer-events:none;left:'+(r.left+i*w)+'px;top:'+(r.top+j*h)+'px;width:'+(w+1)+'px;height:'+(h+1)+'px;background-image:url("'+src+'");background-size:'+r.width+'px '+r.height+'px;background-position:-'+(i*w)+'px -'+(j*h)+'px;transition:all 1s ease '+((i+j)*.045)+'s';document.body.appendChild(d);requestAnimationFrame(()=>{if(modo==0)d.style.transform='translate('+((Math.random()-.5)*320)+'px,'+((Math.random()-.5)*320)+'px) rotate(160deg) scale(.15)';else if(modo==1)d.style.transform='scale(0) rotate(100deg)';else if(modo==2)d.style.transform='translateY('+(r.height*.7)+'px)';else if(modo==3)d.style.transform='translateX('+((i<cols/2?-1:1)*r.width*.8)+'px)';else if(modo==4)d.style.transform='rotateY(90deg)';else d.style.transform='translateY(-'+(r.height*.7)+'px) scale(.5)';d.style.opacity=0});setTimeout(()=>d.remove(),1800)}}function overlay(r,src,css,trans){let d=document.createElement('div');d.style.cssText='position:fixed;z-index:9999;pointer-events:none;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background-image:url("'+src+'");background-size:cover;background-position:center;transition:all 1.1s ease;'+css;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.cssText+=trans});setTimeout(()=>d.remove(),1500)}function luz(r){let d=document.createElement('div');d.style.cssText='position:fixed;z-index:10000;pointer-events:none;left:'+(r.left+r.width/2-70)+'px;top:'+(r.top+r.height/2-70)+'px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff,'+color()+',transparent 70%);transition:all .9s ease';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform='scale(8)';d.style.opacity=0});setTimeout(()=>d.remove(),1000)}setInterval(()=>{let img=fotoGrande();if(!img)return;let r=img.getBoundingClientRect();if(img.src===prev){prevRect=r;return}let ant=prev,ar=prevRect||r;prev=img.src;prevRect=r;if(!ant)return;let t=orden[n++%24];if(t<6)piezas(ar,ant,6,8,t);else if(t<10)piezas(ar,ant,10,1,t-6);else if(t<13)piezas(ar,ant,1,8,t-10);else if(t==13){luz(ar);overlay(ar,ant,'','opacity:0;transform:scale(1.25)')}else if(t==14)overlay(ar,ant,'clip-path:circle(80% at 50% 50%)','clip-path:circle(0% at 50% 50%)');else if(t==15)overlay(ar,ant,'clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)','clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%)');else if(t==16)overlay(ar,ant,'','transform:translateX(-106%)');else if(t==17)overlay(ar,ant,'','transform:translateY(-106%)');else if(t==18)overlay(ar,ant,'clip-path:inset(0 0 0 0)','clip-path:inset(50% 0 50% 0)');else if(t==19)overlay(ar,ant,'clip-path:inset(0 0 0 0)','clip-path:inset(0 50% 0 50%)');else if(t==20)overlay(ar,ant,'filter:blur(0) brightness(1)','filter:blur(22px) brightness(2);opacity:0');else if(t==21)overlay(ar,ant,'','transform:scale(.55) rotate(-9deg);opacity:0;border-radius:60px');else if(t==22){luz(ar);piezas(ar,ant,8,10,0)}else overlay(ar,ant,'','transform:rotateY(90deg) scale(.85);opacity:0')},300)});</script>
-  <script>window.addEventListener('load',()=>{function tema(){let t=document.body.innerText.toLowerCase();if(t.includes('cumpleaños'))return['🎉','🎂','🎊','⭐','🎈'];if(t.includes('mamá')||t.includes('abuela')||t.includes('tía')||t.includes('hermana'))return['🌸','💐','🌷','💖','✨'];if(t.includes('papá')||t.includes('abuelo')||t.includes('tío')||t.includes('hermano'))return['🍂','⭐','🤎','✨','🏆'];if(t.includes('amistad')||t.includes('amig'))return['⭐','🎉','💛','✨','🎊'];if(t.includes('familia'))return['🌼','✨','💛','🌸','⭐'];return['❤️','🌹','💖','✨','💕']}let prev='',n=0,orden=[...Array(24).keys()].sort(()=>Math.random()-.5);function tiles(img,src,modo){let r=img.getBoundingClientRect(),cols=6,rows=8;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){let d=document.createElement('div'),w=r.width/cols,h=r.height/rows;d.style.cssText='position:fixed;z-index:9999;pointer-events:none;left:'+(r.left+i*w)+'px;top:'+(r.top+j*h)+'px;width:'+(w+1)+'px;height:'+(h+1)+'px;background-image:url("'+src+'");background-size:'+r.width+'px '+r.height+'px;background-position:-'+(i*w)+'px -'+(j*h)+'px;transition:all .95s ease '+(Math.random()*.4)+'s';document.body.appendChild(d);requestAnimationFrame(()=>{let dx=(Math.random()-.5)*300,dy=(Math.random()-.5)*300;if(modo==0)d.style.transform='translate('+dx+'px,'+dy+'px) rotate(180deg) scale(.15)';else if(modo==1)d.style.transform='scale(0) rotate(120deg)';else if(modo==2)d.style.transform='translateY('+(160+Math.random()*200)+'px) rotate(60deg)';else if(modo==3)d.style.transform='translateX('+((i<3?-1:1)*(200+Math.random()*160))+'px)';else if(modo==4)d.style.transform='translateY(-'+(160+Math.random()*200)+'px) scale(.4)';else d.style.transform='rotateY(90deg) scale(.6)';d.style.opacity=0});setTimeout(()=>d.remove(),1700)}}function overlay(img,src,css,trans){let r=img.getBoundingClientRect(),d=document.createElement('div');d.style.cssText='position:fixed;z-index:9999;pointer-events:none;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background-image:url("'+src+'");background-size:cover;background-position:center;transition:all 1.05s ease;'+css;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.cssText+=trans});setTimeout(()=>d.remove(),1400)}function explosion(img){let r=img.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,em=tema();let f=document.createElement('div');f.style.cssText='position:fixed;z-index:10000;pointer-events:none;left:'+(cx-60)+'px;top:'+(cy-60)+'px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd700,transparent 70%);transition:all .85s ease';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform='scale(8)';f.style.opacity=0});setTimeout(()=>f.remove(),950);for(let i=0;i<40;i++){let p=document.createElement('div');p.textContent=em[i%em.length];let a=Math.random()*Math.PI*2,dist=130+Math.random()*260;p.style.cssText='position:fixed;z-index:10000;pointer-events:none;left:'+cx+'px;top:'+cy+'px;font-size:'+(16+Math.random()*24)+'px;transition:all 1.15s ease-out';document.body.appendChild(p);requestAnimationFrame(()=>{p.style.transform='translate('+(Math.cos(a)*dist)+'px,'+(Math.sin(a)*dist)+'px) rotate(320deg) scale(.4)';p.style.opacity=0});setTimeout(()=>p.remove(),1350)}}function forma(img){let r=img.getBoundingClientRect(),h=document.createElement('div');h.textContent=tema()[0];h.style.cssText='position:fixed;z-index:10000;pointer-events:none;left:'+(r.left+r.width/2-45)+'px;top:'+(r.top+r.height/2-45)+'px;font-size:90px;transition:all 1.05s ease';document.body.appendChild(h);requestAnimationFrame(()=>{h.style.transform='scale(10) rotate(20deg)';h.style.opacity=0});setTimeout(()=>h.remove(),1250)}setInterval(()=>{let img=document.querySelector('.video img.activa');if(!img||img.src===prev)return;let ant=prev;prev=img.src;if(!ant)return;let t=orden[n++%24];if(t<6)tiles(img,ant,t);else if(t==6){explosion(img);overlay(img,ant,'','opacity:0;transform:scale(1.3)')}else if(t==7){forma(img);overlay(img,ant,'clip-path:circle(78% at 50% 50%)','clip-path:circle(0% at 50% 50%)')}else if(t==8)overlay(img,ant,'','transform:translateX(-106%)');else if(t==9)overlay(img,ant,'','transform:translateX(106%)');else if(t==10)overlay(img,ant,'','transform:translateY(-106%)');else if(t==11)overlay(img,ant,'','transform:translateY(106%)');else if(t==12)overlay(img,ant,'','transform:scale(.55) rotate(-10deg);opacity:0;border-radius:50px');else if(t==13)overlay(img,ant,'','transform:scale(1.6) rotate(6deg);opacity:0');else if(t==14)overlay(img,ant,'filter:blur(0) brightness(1)','filter:blur(20px) brightness(2.2);opacity:0');else if(t==15)overlay(img,ant,'clip-path:inset(0 0 0 0)','clip-path:inset(50% 0 50% 0)');else if(t==16)overlay(img,ant,'clip-path:inset(0 0 0 0)','clip-path:inset(0 50% 0 50%)');else if(t==17)overlay(img,ant,'clip-path:polygon(0 0,100% 0,100% 100%,0 100%)','clip-path:polygon(0 0,0 0,0 100%,0 100%)');else if(t==18)overlay(img,ant,'clip-path:polygon(0 0,100% 0,100% 100%,0 100%)','clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)');else if(t==19){explosion(img);tiles(img,ant,0)}else if(t==20){forma(img);tiles(img,ant,1)}else if(t==21)overlay(img,ant,'','transform:rotateY(90deg) scale(.8);opacity:0');else if(t==22)overlay(img,ant,'','transform:rotateX(80deg) scale(.85);opacity:0');else{explosion(img);overlay(img,ant,'clip-path:circle(0% at 50% 50%)','clip-path:circle(78% at 50% 50%);opacity:0')}},350)});</script>
-  <script>window.addEventListener('load',()=>{let st=document.createElement('style');st.textContent='@keyframes fxSuave{from{transform:scale(1)}to{transform:scale(1.08) translateY(-8px)}}@keyframes fxLado{from{transform:scale(1.1) translateX(-30px);opacity:.4}to{transform:scale(1.05) translateX(0);opacity:1}}@keyframes fxGiro{from{transform:scale(1.15) rotate(-2deg);opacity:.3}to{transform:scale(1.05) rotate(0);opacity:1}}@keyframes fxBrillo{from{transform:scale(1.2);filter:blur(12px) brightness(1.8);opacity:.2}to{transform:scale(1.05);filter:blur(0) brightness(1);opacity:1}}@keyframes fxCaer{to{transform:translateY(110vh) rotate(320deg);opacity:0}}.video img.activa{animation:fxSuave 5s ease forwards}';document.head.appendChild(st);let fx=['fxSuave','fxLado','fxGiro','fxBrillo'];let ultima='';function emojis(){let t=document.body.innerText.toLowerCase();if(t.includes('novia')||t.includes('esposa'))return['🌹','❤️','💖','✨'];if(t.includes('novio')||t.includes('esposo'))return['⭐','⚡','💙','✨'];if(t.includes('mamá')||t.includes('abuela')||t.includes('tía'))return['🌸','💐','🌷','💖'];if(t.includes('papá')||t.includes('abuelo')||t.includes('tío'))return['🍂','✨','⭐','🤎'];if(t.includes('amig'))return['🎉','⭐','🎊','💛'];return['❤️','✨','💖','🌹']}setInterval(()=>{let img=document.querySelector('.video img.activa');if(!img)return;let clave=img.src;if(clave!==ultima){ultima=clave;img.style.animation='none';void img.offsetWidth;img.style.animation=fx[Math.floor(Math.random()*fx.length)]+' 5s ease forwards';for(let i=0;i<14;i++){let p=document.createElement('div');p.textContent=emojis()[Math.floor(Math.random()*4)];p.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(18+Math.random()*26)+'px;z-index:9998;pointer-events:none;animation:fxCaer '+(3+Math.random()*3)+'s linear forwards';document.body.appendChild(p);setTimeout(()=>p.remove(),6500)}}},400)});</script>
-  <script>window.addEventListener('load',()=>{setInterval(()=>{let d=[...document.querySelectorAll('button,a')].find(b=>b.innerText&&b.innerText.includes('Crear otra'));if(!d||document.getElementById('btnCompartir'))return;let b=document.createElement('button');b.id='btnCompartir';b.innerText='📤 Compartir tarjeta';b.style.cssText='display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:14px;background:linear-gradient(90deg,#25D366,#128C7E);color:#fff;font-size:17px;font-weight:bold';d.parentElement.insertBefore(b,d);b.onclick=async()=>{b.innerText='⏳ Creando tarjeta...';let link=(document.body.innerText.match(/https:\/\/\S+\?id=\S+/)||[location.href])[0];let logo=new Image();logo.src='IMG-20261229-WA4097.jpg';await logo.decode().catch(()=>{});let q=new Image();q.crossOrigin='anonymous';q.src='https://api.qrserver.com/v1/create-qr-code/?size=540x540&margin=10&data='+encodeURIComponent(link);await q.decode().catch(()=>{});let cv=document.createElement('canvas');cv.width=900;cv.height=1250;let x=cv.getContext('2d');let g=x.createLinearGradient(0,0,0,1250);g.addColorStop(0,'#1a0533');g.addColorStop(1,'#4a0e6e');x.fillStyle=g;x.fillRect(0,0,900,1250);x.drawImage(logo,300,40,300,300);x.fillStyle='#fff';x.textAlign='center';x.font='bold 52px Arial';x.fillText('Amor en Códigos',450,410);x.font='32px Arial';x.fillText('Escaneá y descubrí tu sorpresa',450,465);x.fillStyle='#fff';x.beginPath();x.roundRect(150,510,600,600,30);x.fill();x.drawImage(q,180,540,540,540);x.fillStyle='#ffd6f2';x.font='28px Arial';x.fillText('amorencodigos.github.io/Amor-De-Codigos-',450,1180);cv.toBlob(async bl=>{b.innerText='📤 Compartir tarjeta';let f=new File([bl],'amor-en-codigos-qr.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Amor en Códigos',text:'Te hice una sorpresa, escaneá el código QR: '+link})}else{let a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='amor-en-codigos-qr.png';a.click()}},'image/png')}},800)});</script>
-  <div id="splashVideo" onclick="this.remove()"><video src="intro.mp4" autoplay muted playsinline onended="document.getElementById('splashVideo').remove()"></video></div><style>#splashVideo{position:fixed;inset:0;background:#000;z-index:99999}#splashVideo video{width:100%;height:100%;object-fit:contain}</style><script>setTimeout(()=>{let s=document.getElementById('splashVideo');if(s)s.remove()},11000);</script>
-  <style>#preview{background:linear-gradient(160deg,#2a0a4a,#000 70%)!important;box-shadow:0 0 35px rgba(168,85,247,.55)}#prevFoto{object-fit:cover}</style><script>window.addEventListener('load',()=>{let f=document.getElementById('prevFoto');if(f&&!f.src)f.src='IMG-20261229-WA4097.jpg'});</script>
-<script>window.addEventListener('load',()=>{let i=setInterval(()=>{let f=document.getElementById('edFoto');if(!f)return;clearInterval(i);let ed=f.parentElement.parentElement;ed.style.overflowY='auto';ed.style.padding='12px';f.parentElement.style.height='42vh';ed.querySelectorAll('button').forEach(b=>{b.style.display='inline-block';b.style.width='31%';b.style.padding='14px 2px';b.style.fontSize='14px';b.style.margin='2px'})},300)});</script>
-  <script>window.addEventListener('load',()=>{let ed=document.createElement('div');ed.style.cssText='display:none;position:fixed;inset:0;background:#000;z-index:9999;text-align:center;color:#fff;padding:20px';ed.innerHTML='<h3>✂️ Acomodá tu foto</h3><div style="width:85vw;height:55vh;margin:auto;overflow:hidden;border-radius:20px"><img id=edFoto style="width:100%;height:100%;object-fit:cover;touch-action:none"></div><p>👆 Arrastrala con el dedo</p><input id=edZoom type=range min=100 max=250 value=100 style=width:80%><br><br><button id=edCambiar style="padding:12px;border-radius:12px">🔄 Cambiar foto</button> <button id=edBorrar style="padding:12px;border-radius:12px;background:#c00;color:#fff">🗑️ Borrar</button> <button id=edGuardar style="padding:12px;border-radius:12px;background:#a855f7;color:#fff">✅ Guardar</button><input id=edFile type=file accept=image/* hidden>';document.body.appendChild(ed);let act=null,x=50,y=50;let im=ed.querySelector('#edFoto');function abrir(f){act=f;x=parseFloat(f.dataset.x||50);y=parseFloat(f.dataset.y||50);im.src=f.src;im.style.objectPosition=x+'% '+y+'%';im.style.transform=f.style.transform||'';ed.querySelector('#edZoom').value=(f.dataset.z||100);ed.style.display='block'}document.addEventListener('click',e=>{let f=e.target.closest('img');if(f&&f.id!='prevFoto'&&f.id!='edFoto'&&(f.src.startsWith('blob:')||f.src.startsWith('data:'))){e.preventDefault();abrir(f)}},true);let d=false,lx,ly;im.onpointerdown=e=>{d=true;lx=e.clientX;ly=e.clientY;im.setPointerCapture(e.pointerId)};im.onpointermove=e=>{if(!d)return;x=Math.max(0,Math.min(100,x-(e.clientX-lx)/3));y=Math.max(0,Math.min(100,y-(e.clientY-ly)/3));lx=e.clientX;ly=e.clientY;im.style.objectPosition=x+'% '+y+'%'};im.onpointerup=()=>d=false;ed.querySelector('#edZoom').oninput=e=>im.style.transform='scale('+(e.target.value/100)+')';ed.querySelector('#edGuardar').onclick=()=>{act.dataset.x=x;act.dataset.y=y;act.dataset.z=ed.querySelector('#edZoom').value;act.style.objectPosition=x+'% '+y+'%';act.style.transform=im.style.transform;let p=document.getElementById('prevFoto');if(p&&p.src==act.src){p.style.objectPosition=act.style.objectPosition;p.style.transform=act.style.transform}ed.style.display='none'};ed.querySelector('#edBorrar').onclick=()=>{let c=act.parentElement;if(c&&c.querySelectorAll('img').length==1)c.remove();else act.remove();ed.style.display='none'};let file=ed.querySelector('#edFile');ed.querySelector('#edCambiar').onclick=()=>file.click();file.onchange=()=>{if(file.files[0]){let u=URL.createObjectURL(file.files[0]);act.src=u;im.src=u}}});</script>
-  <script>window.onerror=function(m,u,l){alert('Error: '+m+' en la linea '+l)}</script>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amor en Códigos 2.0</title>
+<meta property="og:title" content="Amor en Códigos">
+<meta property="og:description" content="Te hice una sorpresa, abrila aquí">
 <style>
-body{font-family:Arial;background:#07051a;color:#fff;margin:0;padding:18px}
-#splash{position:fixed;inset:0;background:#07051a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;animation:salir .6s 2.6s forwards}
-#splash .corazon{font-size:90px;animation:latir .7s infinite alternate}#splash h1{color:#c084fc}
-@keyframes latir{from{transform:scale(1)}to{transform:scale(1.25)}}@keyframes salir{to{opacity:0;visibility:hidden}}
-.card{max-width:540px;margin:auto}.barra{height:8px;background:#2a2145;border-radius:20px;overflow:hidden}.barra div{height:100%;background:#a855f7}
-input,textarea,button{width:100%;padding:15px;margin:9px 0;border-radius:14px;border:0;box-sizing:border-box;font-size:16px}
-input,textarea{background:#1d1738;color:#fff}button{background:#a855f7;color:#fff;font-weight:bold}.atras{background:#2a2145}
-.plantillas{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plantilla{background:#1d1738;border:2px solid #a855f7;border-radius:18px;padding:22px;text-align:center;font-weight:bold}.plantilla.sel{background:#a855f7}
-#vista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#vista img{width:100%;height:110px;object-fit:cover;border-radius:12px}
-.oculto{display:none!important}.cancion{display:flex;gap:12px;align-items:center;background:#1d1738;border:1px solid #a855f7;border-radius:16px;padding:12px;margin:10px 0}.cancion img{width:64px;height:64px;border-radius:12px}
-#qr{display:block;margin:16px auto;width:230px;background:#fff;padding:10px;border-radius:16px}
-.titulo{font-size:34px;font-weight:bold;text-transform:uppercase}.rojo{color:#e50914}.verde{color:#1ed760}
-.video{position:relative;overflow:hidden;background:#000}.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
-.video img.activa{opacity:1;animation:zoom 4s linear forwards}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
-.sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.95));z-index:2}
-#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden}
-#intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}#intro p{color:#ccc}
-#introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.logoYt{background:#ff0000;color:#fff;font-size:70px;width:170px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #ff0000}
-.logoSp{background:#1ed760;color:#000;font-size:95px;width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #1ed760}
-.logoTt{color:#fff;font-size:160px;font-weight:900;text-shadow:6px 6px 0 #fe2c55,-6px -6px 0 #25f4ee;line-height:1}
-#preview{border:3px solid #e50914;border-radius:28px;padding:12px;margin:14px 0;background:#000;text-align:center}#preview img{width:100%;height:220px;object-fit:cover;border-radius:18px}
-.netflix{background:#000;border-radius:24px;margin:-18px;padding:0 0 22px;overflow:hidden}.nfTop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
-.nfLogo{color:#e50914;font-size:30px;font-weight:900;letter-spacing:2px}.nfGrande{position:relative;height:560px;max-height:72vh}.nfGrande .video{height:100%}
-.nfInfo{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;text-align:center}.nfTitulo{font-size:44px;font-weight:900;text-transform:uppercase;line-height:1.05;text-shadow:0 3px 14px #000}
-.nfBotones{display:flex;gap:12px;margin-top:16px}.nfBotones button{margin:0;border-radius:6px}.nfPlay{background:#fff!important;color:#000!important}.nfLista{background:rgba(90,90,90,.75)!important}
-.nfTexto{padding:18px;line-height:1.6}.nfFila{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 10px}.nfFila img{width:112px;height:168px;object-fit:cover;border-radius:8px;flex:0 0 auto}
-.spotify{background:linear-gradient(#3a3a3a,#121212 45%);border-radius:24px;margin:-18px;padding:18px}.spTop{display:flex;justify-content:space-between;font-size:22px}
-.spDesde{text-align:center;color:#ddd;font-size:14px;line-height:1.35;margin-top:-8px}.spPortada{aspect-ratio:1;border-radius:8px;margin:26px 0 24px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.spFila{display:flex;justify-content:space-between;align-items:center;gap:14px}.spCancion{font-size:22px;font-weight:bold}.spArtista{color:#b3b3b3}.spCorazon{color:#1ed760;font-size:34px}
-.repBarra{display:flex;align-items:center;gap:10px;color:#b3b3b3;font-size:13px;margin-top:22px}.repFondo{flex:1;height:6px;background:#5a5a5a;border-radius:10px;overflow:hidden}#progreso{height:100%;width:0%;background:#fff}
-.repBotones{display:flex;align-items:center;justify-content:space-between;margin:18px 2px}.repBotones button{width:auto;background:none;margin:0;padding:4px;font-size:28px;color:#b3b3b3}
-.repBotones .play{width:72px;height:72px;border-radius:50%;background:#fff;color:#000;font-size:34px}.spLetra{background:#7a2d1d;border-radius:18px;padding:18px;line-height:1.65;margin-top:16px}
-.youtube{background:#0f0f0f;border-radius:24px;margin:-18px;padding:14px 14px 22px}.ytTop{display:flex;justify-content:space-between;font-size:20px;padding:4px 2px 12px}
-.ytPlayer{position:relative}.ytPlayer .video{aspect-ratio:16/9;border-radius:12px}.ytCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
-.ytCentro span{background:rgba(0,0,0,.65);width:74px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
-.ytControles{position:absolute;left:12px;right:12px;bottom:10px;z-index:4}.ytBarra{height:5px;background:rgba(255,255,255,.35);border-radius:10px;overflow:hidden;margin-bottom:8px}
-#progresoYt{height:100%;width:0%;background:#ff0000}.ytIconos{display:flex;justify-content:space-between;font-size:19px;text-shadow:0 2px 6px #000}
-.youtube .titulo{text-transform:none;font-size:23px;line-height:1.3;margin:14px 0 6px}.ytCanal{display:flex;gap:12px;align-items:center;margin:14px 0}
-.ytCanal img{width:46px;height:46px;border-radius:50%;object-fit:cover}.ytCanal button{width:auto;margin:0 0 0 auto;background:#fff;color:#000;border-radius:30px;padding:10px 18px}
-.ytBtns{display:flex;gap:8px;flex-wrap:wrap}.ytBtns span{background:#272727;padding:9px 14px;border-radius:30px;font-size:14px}
-.ytDesc{background:#272727;border-radius:14px;padding:14px;line-height:1.6;margin-top:14px}.ytVideo{display:flex;gap:12px;margin:14px 0;align-items:center}
-.ytVideo img{width:150px;height:86px;object-fit:cover;border-radius:12px}.ytVideo small{color:#aaa}
-.tiktok{background:#000;border-radius:24px;margin:-18px;overflow:hidden}.ttPantalla{position:relative;height:700px;max-height:86vh}.ttPantalla .video{height:100%}
-.ttTop{position:absolute;top:14px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:18px;font-weight:bold;text-shadow:0 2px 8px #000}.ttTop .activo{border-bottom:3px solid #fff;padding-bottom:5px}
-.ttIconos{position:absolute;right:12px;bottom:92px;text-align:center;font-size:38px;line-height:1.1;z-index:4;text-shadow:0 2px 8px #000}.ttIconos small{display:block;font-size:13px;margin:2px 0 18px}
-.ttPerfil{position:relative;width:54px;height:54px;margin:0 auto 22px}.ttPerfil img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff}
-.ttPerfil span{position:absolute;left:17px;bottom:-11px;background:#fe2c55;width:20px;height:20px;border-radius:50%;font-size:17px;line-height:20px}
-.ttDisco{width:46px;height:46px;border-radius:50%;object-fit:cover;border:11px solid #222;animation:girar 4s linear infinite}@keyframes girar{to{transform:rotate(360deg)}}
-.ttInfo{position:absolute;left:14px;right:86px;bottom:76px;z-index:4;text-shadow:0 2px 8px #000;line-height:1.45}
-.ttNav{display:flex;justify-content:space-around;align-items:center;background:#000;padding:10px 4px 14px;font-size:12px;text-align:center;border-top:1px solid #222}
-.ttNav b{display:block;font-size:23px}.ttMas{background:linear-gradient(90deg,#25f4ee 0 33%,#fff 33% 66%,#fe2c55 66%);color:#000;font-size:28px;font-weight:bold;width:46px;border-radius:10px;line-height:34px}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-</head><body>
-<style>#splash{display:none!important}
-#splashLogo{position:fixed;inset:0;background:#0a0614;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:salir .8s ease 3.4s forwards}
-#splashLogo img{width:300px;height:205px;object-fit:cover;object-position:top;animation:zoom 1.6s ease both;filter:drop-shadow(0 0 35px #a855f7)}
-#splashLogo h1{color:#fff;font-size:34px;margin:6px 0 4px;letter-spacing:1px}
-#splashLogo p{color:#c084fc;letter-spacing:4px;font-size:13px;opacity:0;animation:letra .8s ease 2s forwards}
-.letra{opacity:0;display:inline-block;animation:letra .45s ease forwards;animation-delay:calc(var(--d)*.09s + .7s)}
-@keyframes zoom{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes letra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes salir{to{opacity:0;visibility:hidden}}</style>
-<div id="splashLogo"><img src="IMG-20261229-WA4097.jpg"><h1><span class="letra" style="--d:0">A</span><span class="letra" style="--d:1">m</span><span class="letra" style="--d:2">o</span><span class="letra" style="--d:3">r</span><span class="letra" style="--d:4">&nbsp;</span><span class="letra" style="--d:5">e</span><span class="letra" style="--d:6">n</span><span class="letra" style="--d:7">&nbsp;</span><span class="letra" style="--d:8">C</span><span class="letra" style="--d:9">ó</span><span class="letra" style="--d:10">d</span><span class="letra" style="--d:11">i</span><span class="letra" style="--d:12">g</span><span class="letra" style="--d:13">o</span><span class="letra" style="--d:14">s</span></h1><p>CONECTA • ESCANEA • SORPRENDE</p></div><div id="splash"><div class="corazon">💜</div><h1>Amor en Códigos</h1><p>Tu historia, en un código</p></div>
-<div id="intro" class="oculto" onclick="abrirSorpresa()"><div class="n" id="letraN">N</div><p id="tocaTxt">Toca para abrir tu sorpresa</p><video id="introVideo" class="oculto" playsinline preload="auto"></video></div>
-<div class="card" id="creador">
-<p><b>💜 Amor en Códigos</b> · Gratis</p><p id="pasoTxt">Paso 1 de 8</p>
-<div class="barra"><div id="barra" style="width:12.5%"></div></div>
-<div id="preview"><p id="prevEtiqueta" class="rojo"><b>NETFLIX</b></p><img id="prevFoto"><div class="titulo" id="prevTitulo">Su Historia</div><p id="prevSub">▶ Play · + Mi lista</p></div>
-<div class="paso" id="p1"><h2>Empecemos.</h2><div class="plantillas">
-<div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div><div class="plantilla" onclick="elegir(this,'Spotify')">🟢 Spotify</div>
-<div class="plantilla" onclick="elegir(this,'YouTube')">▶️ YouTube</div><div class="plantilla" onclick="elegir(this,'TikTok')">🎵 TikTok</div></div></div>
-<div class="paso oculto" id="p2"><h2>Tus mejores recuerdos</h2><p>Subí todas las fotos que quieras, sin límite.</p><input id="fotos" type="file" accept="image/*" multiple><p id="conteo"></p><div id="vista"></div></div>
-<div class="paso oculto" id="p3"><h2>Título de tu homenaje</h2><input id="titulo" placeholder="Ej: Juan y María" oninput="document.getElementById('prevTitulo').textContent=this.value||'Su Historia'"></div>
-<div class="paso oculto" id="p4"><h2>¿para quien es?</h2><select id="paraQuien" style="width:100%;padding:14px;border-radius:12px;margin:10px 0;font-size:16px"><option value="novia">💖 Para mi novia</option><option value="novio">💙 Para mi novio</option><option value="mama">🌸 Para mi mamá</option><option value="papa">⭐ Para mi papá</option><option value="hermana">🦋 Para mi hermana</option><option value="hermano">🔥 Para mi hermano</option><option value="amiga">✨ Para mi amiga</option><option value="amigo">🤝 Para mi amigo</option><option value="hija">🎀 Para mi hija</option><option value="hijo">🚀 Para mi hijo</option><option value="abuela">💐 Para mi abuela</option><option value="abuelo">🎩 Para mi abuelo</option></select><input id="fecha" type="datetime-local"></div>
-<div class="paso oculto" id="p5"><h2>Un mensaje especial</h2><button onclick="generarIA()">✨ GENERAR CON IA</button><textarea id="mensaje" rows="7" placeholder="Tu mensaje"></textarea></div>
-<div class="paso oculto" id="p6"><h2>Banda sonora</h2><input id="buscar" placeholder="Busca tu canción"><button onclick="buscarCancion()">🔎 Buscar canción</button><div id="resultados"></div><p id="elegida"></p></div>
-<div class="paso oculto" id="p7"><h2>¡Casi listo!</h2><p>Correo opcional. Gratis.</p><input id="correo" type="email" placeholder="tu@correo.com"></div>
-<div class="paso oculto" id="p8"><h2>🎉 Tu sorpresa está lista</h2><p id="estado" style="text-align:center">Guardando...</p><div id="final"></div><h3 style="text-align:center">Tu código QR</h3><img id="qr"><p id="linkTxt" style="word-break:break-all;font-size:13px"></p><button onclick="location.reload()">Crear otra gratis</button></div>
-<button class="atras" id="btnAtras" onclick="mover(-1)">Atrás</button><button id="btnSeguir" onclick="mover(1)">Continuar</button>
-</div>
-<div class="card oculto" id="visor"><div id="finalVisor"></div></div>
+*{box-sizing:border-box}body{margin:0;background:#0b0618;color:#fff;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit;width:100%;padding:15px;border-radius:14px;border:1px solid #7c3aed;background:#1d1238;color:#fff;margin:7px 0}
+button{background:#8b3dff;font-weight:bold;cursor:pointer}.sec{background:#241845}
+.wrap{max-width:520px;margin:auto;padding:16px}.bar{height:7px;background:#2a1b52;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#a855f7;transition:.3s}
+.card{border:3px solid #e50914;border-radius:24px;overflow:hidden;background:#000;margin:14px 0;position:relative}
+.card img.main{width:100%;height:330px;object-fit:cover;display:block}
+.card .ov{position:absolute;inset:auto 0 0;padding:45px 16px 16px;background:linear-gradient(transparent,#000)}
+.logo{position:absolute;top:12px;left:14px;font-weight:900;letter-spacing:2px;font-size:22px;text-shadow:0 2px 8px #000;z-index:2}
+h1{margin:4px 0;font-size:34px;text-transform:uppercase}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button.on{background:#a855f7;outline:2px solid #fff}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs img{width:100%;height:105px;object-fit:cover;border-radius:12px}
+.song{display:flex;gap:10px;align-items:center;text-align:left}.song img{width:52px;height:52px;border-radius:9px}
+.song.on{outline:3px solid #22c55e}.foot{text-align:center;opacity:.75;font-size:13px;padding:22px}
+#intro{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#intro b{font-size:38px;color:#f59e0b;text-shadow:0 0 25px #f97316;animation:zoom 2.4s}
+#intro span{color:#e879f9}@keyframes zoom{from{transform:scale(.7);opacity:0}}
+#sorpresa{display:none;background:#000;min-height:100vh}
+.hero{position:relative;height:62vh;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;animation:kb 5s alternate infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero .ov{position:absolute;inset:auto 0 0;padding:70px 16px 16px;background:linear-gradient(transparent,#000)}
+.play{background:#fff;color:#000}.row{display:flex;gap:10px}.sec2{padding:16px}
+.rail{display:flex;gap:10px;overflow:auto}.rail img{width:130px;height:180px;object-fit:cover;border-radius:12px;flex:none}
+#qr{width:280px;max-width:90%;background:#fff;padding:10px;border-radius:18px;display:block;margin:14px auto}
+.verde{background:#16a34a}.match{color:#46d369;font-weight:bold}
+#nIntro{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center}
+#nIntro b{font-size:170px;color:#e50914;text-shadow:0 0 45px #e50914;cursor:pointer}
+</style></head><body>
+<div id="intro"><b>AMOR EN CODIGOS</b><span>conecta - escanea - sorprende</span></div>
+<div id="nIntro"><b id="nBtn">N</b><p>Tocá para abrir tu sorpresa</p></div>
+<div id="app" class="wrap"></div>
+<div id="sorpresa"></div>
 <script>
-const SB='https://zhhaxzshsemdjfvucgqg.supabase.co',KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
-if(window.emailjs)emailjs.init("YUfdhuzD0uguZdkeo");
-let paso=1,plantilla='Netflix',archivos=[],cancion=null,ultimoMensaje=-1,datosVisor=null,abriendo=false,indice=0,intervalo=null;
-function elegir(el,n){plantilla=n;document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
-let et=document.getElementById('prevEtiqueta'),sub=document.getElementById('prevSub'),prev=document.getElementById('preview');
-if(n=='Spotify'){et.innerHTML='<b>🟢 Spotify</b>';et.className='verde';sub.textContent='▶ Reproduciendo ahora';prev.style.borderColor='#1ed760';}
-else if(n=='YouTube'){et.innerHTML='<b>▶️ YouTube</b>';et.className='rojo';sub.textContent='1 M de vistas · hace 1 día';prev.style.borderColor='#ff0000';}
-else if(n=='TikTok'){et.innerHTML='<b>🎵 TikTok</b>';et.className='';sub.textContent='❤️ 1 M · 💬 9999';prev.style.borderColor='#fe2c55';}
-else{et.innerHTML='<b>NETFLIX</b>';et.className='rojo';sub.textContent='▶ Play · + Mi lista';prev.style.borderColor='#e50914';}}
-function comprimir(file){return new Promise((ok,no)=>{let img=new Image(),url=URL.createObjectURL(file);
-img.onload=()=>{let e=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');
-c.width=Math.round(img.width*e);c.height=Math.round(img.height*e);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-URL.revokeObjectURL(url);c.toBlob(b=>b?ok(b):no(new Error('foto')),'image/jpeg',0.72);};img.onerror=no;img.src=url;});}
-document.getElementById('fotos').addEventListener('change',async e=>{archivos=[];document.getElementById('vista').innerHTML='';let lista=[...e.target.files];
-for(let i=0;i<lista.length;i++){document.getElementById('conteo').textContent='Preparando foto '+(i+1)+' de '+lista.length+'...';
-try{let blob=await comprimir(lista[i]);archivos.push(blob);let src=URL.createObjectURL(blob);
-if(archivos.length==1)document.getElementById('prevFoto').src=src;document.getElementById('vista').innerHTML+='<img src="'+src+'">';}catch(err){}}
-document.getElementById('conteo').textContent='✅ '+archivos.length+' fotos listas';});
-function generarIA(){let t=document.getElementById('titulo').value||'mi amor';
-let a=['Desde que llegaste','Contigo aprendí que','Tu amor es','Si me preguntan por mi lugar favorito','Cada día a tu lado','Eres la casualidad más bonita'];
-let b=['mi vida tiene más color, más calma y más sentido','hasta lo simple se vuelve inolvidable','tu sonrisa puede arreglar hasta mi peor día','tu abrazo es mi puerto seguro','quiero seguir escribiendo esta historia sin final','mi corazón te elige una y otra vez'];
-let c=['Gracias por ser mi historia, '+t+'.','Te amo hoy, mañana y siempre, '+t+'.','Prometo cuidarte en cada capítulo, '+t+'.','Eres el mejor regalo que me dio la vida, '+t+'.','Contigo quiero todo, '+t+'.'];
-let n;do{n=Math.floor(Math.random()*a.length);}while(n==ultimoMensaje);ultimoMensaje=n;
-document.getElementById('mensaje').value=a[n]+', '+b[Math.floor(Math.random()*b.length)]+'. '+c[Math.floor(Math.random()*c.length)];}
-function generarIA(){let q=document.getElementById('paraQuien').value,t=document.getElementById('titulo').value||'ti';
-let D={
-novia:{a:['Desde que llegaste','Eres la casualidad más bonita','Contigo aprendí que','Cada día a tu lado','Tu sonrisa es','Si me preguntan por mi lugar favorito'],b:['mi vida tiene más color y más calma','hasta lo simple se vuelve inolvidable','tu abrazo es mi puerto seguro','mi corazón te elige una y otra vez','quiero seguir escribiendo esta historia sin final','todo se siente más bonito'],c:['Te amo hoy, mañana y siempre, {n}.','Gracias por ser mi historia, {n}.','Prometo cuidarte en cada capítulo, {n}.','Eres el mejor regalo que me dio la vida, {n}.','Contigo quiero todo, {n}.','Eres mi persona favorita, {n}.']},
-novio:{a:['Desde que llegaste','Eres la casualidad más bonita','Contigo aprendí que','Cada día a tu lado','Tu sonrisa es','Si me preguntan por mi lugar favorito'],b:['mi vida tiene más color y más calma','hasta lo simple se vuelve inolvidable','tu abrazo es mi puerto seguro','mi corazón te elige una y otra vez','quiero seguir escribiendo esta historia sin final','todo se siente más bonito'],c:['Te amo hoy, mañana y siempre, {n}.','Gracias por ser mi historia, {n}.','Prometo cuidarte en cada capítulo, {n}.','Eres el mejor regalo que me dio la vida, {n}.','Contigo quiero todo, {n}.','Eres mi persona favorita, {n}.']},
-mama:{a:['Gracias por tu amor infinito','Tu abrazo siempre fue','Eres la mujer más fuerte','Todo lo bueno que soy','Tu corazón es','Desde niño tu amor'],b:['mi refugio en los días difíciles','la luz que guía mi camino','mi ejemplo de lucha y ternura','el motor que me enseñó a no rendirme','mi hogar, estés donde estés','la bendición más grande de mi vida'],c:['Te amo con todo mi corazón, {n}.','Gracias por tanto, {n}, nunca me va a alcanzar la vida para pagarte.','Eres mi orgullo, {n}.','Que Dios te cuide siempre, {n}.','Feliz de ser tu hijo, {n}.','Eres la mejor mamá del mundo, {n}.']},
-papa:{a:['Gracias por tu ejemplo','Tu fuerza siempre fue','Eres mi héroe sin capa','Todo lo que aprendí','Tu consejo es','Desde niño tu apoyo'],b:['mi guía en cada paso','la seguridad de que todo va a estar bien','mi escuela de valores y respeto','el impulso para seguir adelante','mi orgullo más grande','la base de nuestra familia'],c:['Te admiro y te quiero mucho, {n}.','Gracias por tanto sacrificio, {n}.','Eres el mejor papá del mundo, {n}.','Que Dios te cuide siempre, {n}.','Feliz de ser tu hijo, {n}.','Tu ejemplo vive en mí, {n}.']},
-hermana:{a:['Tenerte como hermana es','Contigo crecí entre risas','Eres mi cómplice de vida','Tu alegría siempre','Aunque peleemos a veces','Eres de las personas'],b:['un regalo que agradezco todos los días','y secretos que nadie más entiende','y mi apoyo en todo momento','ilumina hasta el día más gris','mi cariño por ti nunca cambia','que más quiero en este mundo'],c:['Te quiero muchísimo, {n}.','Siempre voy a estar para ti, {n}.','Eres la mejor hermana, {n}.','Gracias por ser mi amiga también, {n}.','Que cumplas todos tus sueños, {n}.','Contigo la vida es más divertida, {n}.']},
-hermano:{a:['Tenerte como hermano es','Contigo crecí entre risas','Eres mi cómplice de vida','Tu apoyo siempre','Aunque peleemos a veces','Eres de las personas'],b:['un regalo que agradezco todos los días','y travesuras que nunca voy a olvidar','y mi respaldo en todo momento','me da fuerza para seguir','mi cariño por ti nunca cambia','que más respeto en este mundo'],c:['Te quiero muchísimo, {n}.','Siempre voy a estar para ti, {n}.','Eres el mejor hermano, {n}.','Gracias por ser mi amigo también, {n}.','Que cumplas todos tus sueños, {n}.','Contigo la vida es más divertida, {n}.']},
-amiga:{a:['Tu amistad es','Contigo las risas','Eres esa amiga que','En los días buenos y malos','Tu buena vibra','Gracias por estar'],b:['de las cosas más bonitas que me pasaron','nunca se acaban','todos quisieran tener','siempre apareces','hace todo más ligero','cuando más te necesito'],c:['Te quiero un montón, {n}.','Amigas como tú no se encuentran fácil, {n}.','Siempre cuentas conmigo, {n}.','Eres una bendición, {n}.','Que la vida te devuelva todo lo bueno, {n}.','Por mil momentos más juntas, {n}.']},
-amigo:{a:['Tu amistad es','Contigo las risas','Eres ese amigo que','En las buenas y en las malas','Tu buena vibra','Gracias por estar'],b:['de las cosas más valiosas que tengo','nunca se acaban','todos quisieran tener','siempre apareces','hace todo más ligero','cuando más te necesito'],c:['Te aprecio un montón, {n}.','Amigos como tú no se encuentran fácil, {n}.','Siempre cuentas conmigo, {n}.','Eres un hermano que me dio la vida, {n}.','Que la vida te devuelva todo lo bueno, {n}.','Por mil momentos más, {n}.']},
-hija:{a:['Desde que naciste','Tu sonrisa es','Eres mi mayor orgullo','Verte crecer es','Tu ternura llena','Eres la luz'],b:['mi vida cambió para siempre','el sol de mis días','y mi razón para esforzarme','el regalo más bonito de la vida','cada rincón de mi corazón','que ilumina mi camino'],c:['Te amo infinitamente, {n}.','Siempre voy a cuidarte, {n}.','Eres mi princesa, {n}.','Que todos tus sueños se hagan realidad, {n}.','Estoy orgulloso de ti, {n}.','Eres lo mejor que me pasó, {n}.']},
-hijo:{a:['Desde que naciste','Tu sonrisa es','Eres mi mayor orgullo','Verte crecer es','Tu energía llena','Eres la fuerza'],b:['mi vida cambió para siempre','el sol de mis días','y mi razón para esforzarme','el regalo más bonito de la vida','cada rincón de mi corazón','que me impulsa a seguir'],c:['Te amo infinitamente, {n}.','Siempre voy a cuidarte, {n}.','Eres mi campeón, {n}.','Que todos tus sueños se hagan realidad, {n}.','Estoy orgulloso de ti, {n}.','Eres lo mejor que me pasó, {n}.']},
-abuela:{a:['Tu amor de abuela es','Tus abrazos siempre fueron','Tu cocina y tus historias','Eres la raíz','Tu ternura es','Gracias por tus oraciones'],b:['el más dulce del mundo','mi lugar seguro','son recuerdos que guardo en el alma','y el corazón de nuestra familia','una bendición para todos','que siempre me cuidan'],c:['Te amo muchísimo, {n}.','Que Dios te dé mucha salud, {n}.','Eres la mejor abuela, {n}.','Gracias por tanto amor, {n}.','Tu ejemplo vive en nosotros, {n}.','Eres un tesoro, {n}.']},
-abuelo:{a:['Tu ejemplo de abuelo es','Tus historias siempre fueron','Tu sabiduría es','Eres la raíz','Tu cariño es','Gracias por tus consejos'],b:['una lección de vida','recuerdos que guardo en el alma','una guía para toda la familia','y el pilar de nuestro hogar','una bendición para todos','que siempre me acompañan'],c:['Te quiero muchísimo, {n}.','Que Dios te dé mucha salud, {n}.','Eres el mejor abuelo, {n}.','Gracias por tanto, {n}.','Tu ejemplo vive en nosotros, {n}.','Eres un tesoro, {n}.']}};
-let d=D[q]||D.novia,r=x=>x[Math.floor(Math.random()*x.length)];
-document.getElementById('mensaje').value=r(d.a)+', '+r(d.b)+'. '+r(d.c).replace('{n}',t);}function buscarCancion(){document.getElementById('resultados').innerHTML='Buscando...';let s=document.createElement('script');
-s.src='https://itunes.apple.com/search?term='+encodeURIComponent(document.getElementById('buscar').value)+'&media=music&limit=8&callback=mostrarCanciones';document.body.appendChild(s);}
-function mostrarCanciones(d){window.lista=d.results;document.getElementById('resultados').innerHTML=d.results.map((c,i)=>'<div class="cancion" onclick="elegirCancion('+i+')"><img src="'+c.artworkUrl100+'"><div><b>'+c.trackName+'</b><br>'+c.artistName+'</div></div>').join('');}
-function elegirCancion(i){let c=window.lista[i];cancion={trackName:c.trackName,artistName:c.artistName,previewUrl:c.previewUrl,artworkUrl100:c.artworkUrl100};
-document.getElementById('elegida').innerHTML='✅ '+c.trackName+' - '+c.artistName;}
-function mover(d){paso=Math.min(8,Math.max(1,paso+d));document.querySelectorAll('.paso').forEach(x=>x.classList.add('oculto'));
-document.getElementById('p'+paso).classList.remove('oculto');document.getElementById('pasoTxt').textContent='Paso '+paso+' de 8';
-document.getElementById('barra').style.width=(paso*12.5)+'%';document.getElementById('preview').style.display=paso==8?'none':'block';
-document.getElementById('btnSeguir').style.display=paso==8?'none':'block';document.getElementById('btnAtras').style.display=paso==8?'none':'block';if(paso==8)terminar();}
-function slideshow(d,clase){let h='<div class="video '+(clase||'')+'" id="video">';d.fotos.forEach((f,i)=>{h+='<img class="'+(i==0?'activa':'')+'" src="'+f+'">';});return h+'</div>';}
-function audioHTML(d){return d.cancion?'<audio id="audio" src="'+d.cancion.previewUrl+'" ontimeupdate="actualizarBarra(this)" onended="togglePlay()"></audio>':'';}
-function armarHTML(d){
-if(d.plantilla=='Spotify'){let nombre=d.cancion?d.cancion.trackName:d.titulo,artista=d.cancion?d.cancion.artistName:'Nuestra historia';
-let h='<div class="spotify"><div class="spTop"><span>⌄</span><span>⋯</span></div><div class="spDesde">Reproduciendo desde tu biblioteca<br><b>'+d.titulo+'</b></div>';
-h+=slideshow(d,'spPortada');h+='<div class="spFila"><div><div class="spCancion">'+nombre+'</div><div class="spArtista">'+artista+'</div></div><div class="spCorazon">♥</div></div>';
-h+='<div class="repBarra"><span id="tActual">0:00</span><div class="repFondo"><div id="progreso"></div></div><span id="tRestante">-0:30</span></div>';
-h+='<div class="repBotones"><button>🔀</button><button onclick="cambiarFoto(-1)">⏮</button><button class="play" id="btnPausa" onclick="togglePlay()">⏸</button><button onclick="cambiarFoto(1)">⏭</button><button>🔁</button></div>';
-h+='<div style="display:flex;justify-content:space-between;color:#b3b3b3;font-size:22px"><span>📺</span><span>↗</span><span>☰</span></div>'+audioHTML(d);
-h+='<div class="spLetra"><b>Letra</b><br><br>'+d.mensaje+'<br><br>❤️ <span id="contador"></span> juntos</div>';return h+'</div>';}
-if(d.plantilla=='YouTube'){let h='<div class="youtube"><div class="ytTop"><span><span style="background:#ff0000;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></span><span>🔍 ⋮</span></div>';
-h+='<div class="ytPlayer" onclick="togglePlay()">'+slideshow(d)+'<div class="ytCentro"><span id="ytCentro">⏸</span></div>';
-h+='<div class="ytControles"><div class="ytBarra"><div id="progresoYt"></div></div><div class="ytIconos"><span>⏸ ⏭ 🔊</span><span id="tActual">0:00</span><span>⚙ ⛶</span></div></div></div>';
-h+='<div class="titulo">'+d.titulo+' ❤️ '+d.mensaje+'</div><p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>';
-h+='<div class="ytCanal"><img src="'+(d.fotos[0]||'')+'"><div><b>'+d.titulo+'</b><br><small style="color:#aaa">1 M suscriptores</small></div><button>Suscribirse</button></div>';
-h+='<div class="ytBtns"><span>👍 999 mil</span><span>👎</span><span>↗ Compartir</span><span>⬇ Descargar</span><span>✂ Recortar</span></div>'+audioHTML(d);
-if(d.cancion)h+='<p>🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
-h+='<div class="ytDesc"><b>Descripción</b><br>'+d.mensaje+'<br><br>⏱️ <span id="contador"></span> juntos</div><h3>Videos relacionados</h3>';
-d.fotos.forEach((f,i)=>{h+='<div class="ytVideo" onclick="ponerFoto('+i+')"><img src="'+f+'"><div><b>Nuestro momento '+(i+1)+'</b><br><small>'+d.titulo+' · 1 M vistas</small></div></div>';});return h+'</div>';}
-if(d.plantilla=='TikTok'){let h='<div class="tiktok"><div class="ttPantalla" onclick="togglePlay()">'+slideshow(d)+'<div class="sombra"></div>';
-h+='<div class="ttTop"><span>📺 LIVE</span><span>Siguiendo</span><span class="activo">Para ti</span><span>🔍</span></div>';
-h+='<div class="ttIconos"><div class="ttPerfil"><img src="'+(d.fotos[0]||'')+'"><span>+</span></div>❤️<small>1.2 M</small>💬<small>9999</small>🔖<small>8888</small>↗️<small>7777</small>';
-if(d.fotos[0])h+='<img class="ttDisco" src="'+d.fotos[0]+'">';
-h+='</div><div class="ttInfo"><b>@'+d.titulo.replace(/\s+/g,'')+'</b><br>'+d.mensaje+'<br>🎵 '+(d.cancion?d.cancion.trackName+' - '+d.cancion.artistName:'sonido original · '+d.titulo)+'<br>❤️ <span id="contador"></span> juntos</div></div>';
-h+='<div class="ttNav"><span><b>⌂</b>Inicio</span><span><b>👥</b>Amigos</span><span class="ttMas">+</span><span><b>💬</b>Mensajes</span><span><b>👤</b>Perfil</span></div>'+audioHTML(d);return h+'</div>';}
-let h='<div class="netflix"><div class="nfTop"><span class="nfLogo">NETFLIX</span><span style="font-size:24px">🔍</span></div>';
-h+='<div class="nfGrande">'+slideshow(d)+'<div class="sombra"></div><div class="nfInfo"><div class="nfTitulo">'+d.titulo+'</div>';
-h+='<p style="color:#46d369"><b>99% de coincidencia</b> <span style="color:#fff">· HD · Romance</span></p>';
-h+='<div class="nfBotones"><button class="nfPlay" onclick="reproducir()">▶ Play</button><button class="nfLista">+ Mi lista</button></div></div></div>'+audioHTML(d);
-if(d.cancion)h+='<p style="padding:0 18px">🎵 '+d.cancion.trackName+' - '+d.cancion.artistName+'</p>';
-h+='<div class="nfTexto">'+d.mensaje+'<br><br><span style="color:#aaa">Elenco:</span> '+d.titulo+'<br><span style="color:#aaa">Géneros:</span> Romance, Drama, Familia<br><br>❤️ <span id="contador"></span> juntos</div>';
-h+='<h3 style="padding:0 18px">Nuestra historia</h3><div class="nfFila">';d.fotos.forEach((f,i)=>{h+='<img src="'+f+'" onclick="ponerFoto('+i+')">';});
-h+='</div><h3 style="padding:0 18px">Más como esto</h3><div class="nfFila">';
-d.fotos.slice().reverse().forEach((f,i)=>{h+='<img src="'+f+'" onclick="ponerFoto('+(d.fotos.length-1-i)+')">';});return h+'</div></div>';}
-function iniciarContador(fecha){setInterval(()=>{let el=document.getElementById('contador');if(!el)return;let dif=Date.now()-new Date(fecha);
-el.textContent=Math.floor(dif/86400000)+' días, '+(Math.floor(dif/3600000)%24)+'h '+(Math.floor(dif/60000)%60)+'m '+(Math.floor(dif/1000)%60)+'s';},1000);}
-async function terminar(){let estado=document.getElementById('estado');
-let d={plantilla:plantilla,titulo:document.getElementById('titulo').value||'Su Historia de Amor',mensaje:document.getElementById('mensaje').value,fecha:new Date(document.getElementById('fecha').value||Date.now()).toISOString(),correo:document.getElementById('correo').value,cancion:cancion,fotos:[]};
-try{let carpeta=Date.now()+'-'+Math.random().toString(36).slice(2,8),urls=[];
-for(let i=0;i<archivos.length;i++){estado.textContent='Subiendo foto '+(i+1)+' de '+archivos.length+'...';let ruta=carpeta+'/'+i+'.jpg';
-let r=await fetch(SB+'/storage/v1/object/fotos/'+ruta,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},body:archivos[i]});
-if(!r.ok)throw new Error(await r.text());urls.push(SB+'/storage/v1/object/public/fotos/'+ruta);}
-d.fotos=urls;document.getElementById('final').innerHTML=armarHTML(d);iniciarContador(d.fecha);estado.textContent='Guardando sorpresa...';
-let r2=await fetch(SB+'/rest/v1/sorpresas',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(d)});
-if(!r2.ok)throw new Error(await r2.text());let guardada=(await r2.json())[0];
-let link=location.origin+location.pathname+'?id='+guardada.id,qrLink='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(link);
-document.getElementById('qr').src=qrLink;document.getElementById('linkTxt').textContent=link;estado.textContent='✅ Guardado. Tu QR ya funciona';
-if(d.correo&&window.emailjs)emailjs.send("service_ctvskfz","template_76yeygm",{to_email:d.correo,correo:d.correo,email:d.correo,nombre:d.titulo,nombres:d.titulo,titulo:d.titulo,mensaje:d.mensaje,qr_link:qrLink,link:link})
-.then(()=>{estado.textContent='✅ Guardado y QR enviado a tu correo';}).catch(()=>{estado.textContent='✅ Guardado. El correo falló, pero tu QR sí funciona';});
-}catch(e){estado.textContent='❌ Error: '+(e.message||JSON.stringify(e));}}
-function reproducir(){let a=document.getElementById('audio');if(a)a.play();let b=document.getElementById('btnPausa');if(b)b.textContent='⏸';
-let c=document.getElementById('ytCentro');if(c)c.textContent='⏸';if(!document.querySelectorAll('#video img').length)return;
-if(intervalo)clearInterval(intervalo);intervalo=setInterval(()=>cambiarFoto(1),3500);}
-function cambiarFoto(dir){let imgs=document.querySelectorAll('#video img');if(!imgs.length)return;imgs[indice].classList.remove('activa');
-indice=(indice+dir+imgs.length)%imgs.length;imgs[indice].classList.add('activa');}
-function ponerFoto(i){let imgs=document.querySelectorAll('#video img');if(!imgs[i])return;imgs[indice].classList.remove('activa');indice=i;imgs[indice].classList.add('activa');window.scrollTo({top:0,behavior:'smooth'});}
-function togglePlay(){let a=document.getElementById('audio'),b=document.getElementById('btnPausa'),c=document.getElementById('ytCentro');
-if(a&&!a.paused){a.pause();clearInterval(intervalo);if(b)b.textContent='▶';if(c)c.textContent='▶';}
-else if(!a&&intervalo){clearInterval(intervalo);intervalo=null;if(c)c.textContent='▶';}else reproducir();}
-function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function actualizarBarra(a){if(!a.duration)return;let pct=(a.currentTime/a.duration*100)+'%';
-let p=document.getElementById('progreso');if(p)p.style.width=pct;let py=document.getElementById('progresoYt');if(py)py.style.width=pct;
-let t=document.getElementById('tActual');if(t)t.textContent=fmt(a.currentTime);let r=document.getElementById('tRestante');if(r)r.textContent='-'+fmt(a.duration-a.currentTime);}
-async function cargarVisor(id){document.getElementById('creador').classList.add('oculto');
-let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+id+'&select=*',{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}}),filas=await r.json();
-if(!filas.length){document.body.innerHTML='<h2 style="text-align:center">Sorpresa no encontrada</h2>';return;}datosVisor=filas[0];
-let n=document.getElementById('letraN'),toca=document.getElementById('tocaTxt'),v=document.getElementById('introVideo');
-if(datosVisor.plantilla=='Spotify'){n.textContent='♫';n.className='logoSp';toca.textContent='Spotify · Toca para reproducir';v.src='Spotify.mp4';}
-else if(datosVisor.plantilla=='YouTube'){n.textContent='▶';n.className='logoYt';toca.textContent='YouTube · Toca para ver tu video';v.src='YouTube.mp4';}
-else if(datosVisor.plantilla=='TikTok'){n.textContent='♪';n.className='logoTt';toca.textContent='TikTok · Toca para ver tu video';v.src='TIKTOK.mp4';}
-else{n.textContent='N';n.className='n';toca.textContent='Netflix · Toca para abrir tu sorpresa';v.src='Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4';}
-v.load();document.getElementById('intro').classList.remove('oculto');}
-function mostrarSorpresa(){document.getElementById('intro').classList.add('oculto');document.getElementById('visor').classList.remove('oculto');
-document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);iniciarContador(datosVisor.fecha);reproducir();}
-function abrirSorpresa(){if(abriendo)return;abriendo=true;let v=document.getElementById('introVideo');
-document.getElementById('letraN').classList.add('oculto');document.getElementById('tocaTxt').classList.add('oculto');v.classList.remove('oculto');
-v.currentTime=0;v.muted=false;v.volume=1;v.onended=mostrarSorpresa;v.onerror=mostrarSorpresa;let p=v.play();if(p)p.catch(mostrarSorpresa);
-setTimeout(()=>{if(abriendo&&!document.getElementById('intro').classList.contains('oculto'))mostrarSorpresa();},10000);}
-let idUrl=new URLSearchParams(location.search).get('id');if(idUrl)cargarVisor(idUrl);
-</script><div style="text-align:center;color:#999;font-size:13px;padding:30px 20px;line-height:1.7">© 2026–2027 <b>Elder Medina</b><br>Amor en Códigos — Todos los derechos reservados.<br>Prohibida la reproducción total o parcial de este sitio sin autorización.</div></body></html>
+let paso=1,linkFinal="";
+let S={p:"Netflix",fotos:[],files:[],titulo:"",para:"Para mi novia",fecha:"",msg:"",song:null,correo:""};
+const $=id=>document.getElementById(id);
+const temas={Netflix:["NETFLIX","#e50914","▶ Play · + Mi lista"],Spotify:["● Spotify","#1db954","▶ Reproduciendo ahora"],YouTube:["▶ YouTube","#ff0000","1 M de vistas · hace 1 día"],TikTok:["♪ TikTok","#ffffff","❤️ 1 M · 💬 9999"]};
+function card(){
+ let t=temas[S.p],img=S.fotos[0]||"";
+ return `<div class="card" style="border-color:${t[1]}"><div class="logo" style="color:${t[1]}">${t[0]}</div>
+ ${img?`<img class="main" src="${img}">`:`<div style="height:330px;display:flex;align-items:center;justify-content:center;font-size:80px">💜</div>`}
+ <div class="ov"><h1>${S.titulo||"SU HISTORIA"}</h1><div>${t[2]}</div></div></div>`;
+}
+function base(titulo,contenido){
+ $("app").innerHTML=`<p>💜 Amor en Códigos 2.0 · Gratis</p><p>Paso ${paso} de 8</p>
+ <div class="bar"><i style="width:${paso*12.5}%"></i></div>${card()}
+ <h2>${titulo}</h2>${contenido}
+ ${paso>1?`<button class="sec" onclick="paso--;ver()">Atrás</button>`:""}
+ <button onclick="sig()">${paso==8?"Crear otra gratis":"Continuar"}</button>
+ <div class="foot">© 2026–2027 Elder Medina<br>Amor en Códigos 2.0 — Todos los derechos reservados.</div>`;
+}
+function ver(){
+ if(paso==1)base("Empecemos.",`<div class="grid">${Object.keys(temas).map(p=>`<button class="${S.p==p?"on":""}" onclick="S.p='${p}';ver()">${p}</button>`).join("")}</div>`);
+ if(paso==2)base("Tus mejores recuerdos",`<p>Subí de 1 a 30 fotos.</p><input type="file" accept="image/*" multiple onchange="cargarFotos(this)">
+ <p>${S.fotos.length?`✅ ${S.fotos.length} fotos listas`:""}</p><div class="thumbs">${S.fotos.map(f=>`<img src="${f}">`).join("")}</div>`);
+ if(paso==3)base("Título de tu homenaje",`<input placeholder="Ej: Elder y Ruth" value="${S.titulo}" oninput="S.titulo=this.value">`);
+ if(paso==4)base("¿Para quién es?",`<select onchange="S.para=this.value">
+ ${["Para mi novia","Para mi novio","Para mi mamá","Para mi papá","Para mi hermana","Para mi hermano","Para mi amiga","Para mi amigo","Para mi hija","Para mi hijo","Para mi abuela","Para mi abuelo"].map(x=>`<option ${S.para==x?"selected":""}>${x}</option>`).join("")}</select>
+ <label>Fecha desde que están juntos</label><input type="datetime-local" value="${S.fecha}" onchange="S.fecha=this.value">`);
+ if(paso==5)base("Un mensaje especial",`<button onclick="generarMsg()">✨ GENERAR CON IA</button>
+ <textarea rows="6" oninput="S.msg=this.value">${S.msg}</textarea>`);
+ if(paso==6)base("Banda sonora",`<input id="q" placeholder="Busca tu canción"><button onclick="buscarCancion()">🔎 Buscar canción</button>
+ <div id="songs">${S.song?`✅ ${S.song.t} - ${S.song.a}`:""}</div>`);
+ if(paso==7)base("¡Casi listo!",`<p>Correo opcional. Gratis.</p><input type="email" placeholder="tu@correo.com" value="${S.correo}" oninput="S.correo=this.value">`);
+ if(paso==8)crear();
+}
+function sig(){
+ if(paso==2&&!S.fotos.length)return alert("Subí al menos 1 foto");
+ if(paso==3&&!S.titulo.trim())return alert("Escribí el título");
+ if(paso==8)return location.href=location.pathname;
+ paso++;ver();
+}
+async function cargarFotos(input){
+ S.files=[];S.fotos=[];
+ for(let f of [...input.files].slice(0,30)){
+  let bmp=await createImageBitmap(f),c=document.createElement("canvas");
+  let e=Math.min(1,900/Math.max(bmp.width,bmp.height));
+  c.width=bmp.width*e;c.height=bmp.height*e;
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  S.fotos.push(c.toDataURL("image/jpeg",.82));
+  S.files.push(await new Promise(r=>c.toBlob(r,"image/jpeg",.82)));
+ }
+ ver();
+}
+function generarMsg(){
+ let t=S.titulo||"vos",m=[`Contigo aprendí que tu abrazo es mi puerto seguro. Te amo hoy, mañana y siempre, ${t}.`,
+ `Desde que llegaste, mi vida tiene más color y más calma. Gracias por existir, ${t}.`,
+ `Si me preguntan cuál es mi lugar favorito, siempre voy a decir que es a tu lado, ${t}.`,
+ `Cada día a tu lado, hasta lo simple se vuelve inolvidable. Prometo cuidarte en cada capítulo, ${t}.`];
+ S.msg=m[Math.floor(Math.random()*m.length)];ver();
+}
+async function buscarCancion(){
+ let q=$("q").value;if(!q)return;
+ $("songs").innerHTML="Buscando...";
+ let d=await(await fetch("https://itunes.apple.com/search?media=music&limit=12&term="+encodeURIComponent(q))).json();
+ window._songs=d.results;
+ $("songs").innerHTML=d.results.map((x,i)=>`<button class="song ${S.song&&S.song.t==x.trackName?"on":""}" onclick="elegirCancion(${i})">
+ <img src="${x.artworkUrl100}"><span><b>${x.trackName}</b><br>${x.artistName}</span></button>`).join("");
+}
+function elegirCancion(i){let x=_songs[i];S.song={t:x.trackName,a:x.artistName,img:x.artworkUrl100,pre:x.previewUrl};ver()}
+</script>
+<script>
+async function crear(){
+ base("¡Tu sorpresa está lista! 💜",`<div id="res"><p id="estado">Subiendo...</p></div>`);
+ try{
+  let urls=[];
+  for(let i=0;i<S.files.length;i++){
+   $("estado").textContent=`Subiendo foto ${i+1} de ${S.files.length}...`;
+   let f=new FormData();f.append("file",S.files[i]);f.append("upload_preset","AmorEnCodigos2.0");
+   let r=await fetch("https://api.cloudinary.com/v1_1/csug2pim/image/upload",{method:"POST",body:f});
+   let d=await r.json();if(!d.secure_url)throw 0;
+   urls.push(d.secure_url.split("/upload/")[1]);
+  }
+  let datos={p:S.p,fotos:urls,titulo:S.titulo,para:S.para,fecha:S.fecha,msg:S.msg,song:S.song};
+  let cod=btoa(unescape(encodeURIComponent(JSON.stringify(datos)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+  linkFinal=location.origin+location.pathname+"?d="+cod;
+  let qr="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=10&data="+encodeURIComponent(linkFinal);
+  $("res").innerHTML=`<p class="match">✅ Código QR listo para compartir</p><img id="qr" src="${qr}">
+  <button class="verde" onclick="compartirImagen()">🟢 Compartir imagen del QR</button>
+  <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('Te hice una sorpresa ❤️ '+linkFinal))">Compartir link por WhatsApp</button>
+  <button class="sec" onclick="navigator.clipboard.writeText(linkFinal);alert('Link copiado')">📋 Copiar link</button>
+  <button class="sec" onclick="window.open(linkFinal)">👀 Ver la sorpresa</button>
+  <p style="word-break:break-all;font-size:12px">${linkFinal}</p>`;
+ }catch(e){$("res").innerHTML=`<p>❌ No se pudo subir una foto. Revisá tu internet, tocá Atrás y luego Continuar.</p>`}
+}
+async function compartirImagen(){
+ try{
+  let b=await(await fetch($("qr").src)).blob();
+  let f=new File([b],"codigo-qr.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))
+   await navigator.share({files:[f],text:"Escaneá el código QR para ver tu sorpresa ❤️"});
+  else await navigator.share({text:linkFinal});
+ }catch(e){}
+}
+function reproducir(){let a=$("audio");if(a)a.play()}
+function contar(){
+ let c=$("contador");if(!c||!window._fecha)return;
+ let s=Math.max(0,Math.floor((Date.now()-new Date(_fecha))/1000));
+ let dias=Math.floor(s/86400);s%=86400;
+ c.textContent=`${dias} días juntos · ${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`;
+}
+function abrirSorpresa(d){
+ $("app").style.display="none";
+ let fotos=d.fotos.map(x=>"https://res.cloudinary.com/csug2pim/image/upload/"+x),i=0;
+ let audio=d.song&&d.song.pre?`<audio id="audio" loop src="${d.song.pre}"></audio>`:"";
+ if(d.p!="Netflix")otraPlataforma(d,fotos,audio);
+ else $("sorpresa").innerHTML=`
+ <div class="hero"><img id="heroImg" src="${fotos[0]}">
+ <div class="logo" style="color:#e50914">NETFLIX</div>
+ <div class="ov"><p>${d.para||""}</p><h1>${d.titulo}</h1>
+ <p><span class="match">99% de coincidencia</span> · 2026 · Romance · HD</p>
+ <div class="row"><button class="play" onclick="reproducir()">▶ Play</button>
+ <button class="sec" onclick="alert('Agregado a Mi lista ❤️')">+ Mi lista</button></div></div></div>
+ <div class="sec2">${d.song?`<p>🎵 <b>${d.song.t}</b><br>${d.song.a}</p>`:""}
+ <p style="font-size:18px;line-height:1.5">${d.msg||""}</p>
+ <p>Elenco: ${d.titulo}<br>Géneros: Romance, Drama, Para llorar</p>
+ <h3 id="contador"></h3><h2>Nuestra historia</h2>
+ <div class="rail">${fotos.map(f=>`<img src="${f}">`).join("")}</div>
+ <h2>Más como esto</h2>
+ <div class="rail">${[...fotos].reverse().map(f=>`<img src="${f}">`).join("")}</div>
+ <div class="foot">Amor en Códigos 2.0</div></div>${audio}`;
+ window._fecha=d.fecha;
+ setInterval(()=>{i=(i+1)%fotos.length;let h=$("heroImg");if(h)h.src=fotos[i]},3000);
+ setInterval(contar,1000);contar();
+}
+</script>
+<script>
+function otraPlataforma(d,fotos,audio){
+ let historia=fotos.map((f,n)=>`<div style="display:flex;gap:12px;align-items:center;margin:10px 0">
+ <img src="${f}" style="width:58px;height:58px;object-fit:cover;border-radius:8px">
+ <div><b>Capítulo ${n+1}</b><br><small>${d.titulo}</small></div><span style="margin-left:auto">▶</span></div>`).join("");
+ if(d.p=="Spotify")$("sorpresa").innerHTML=`
+ <div style="min-height:100vh;padding:22px;background:linear-gradient(#14532d,#000 55%)">
+ <p style="text-align:center;color:#1db954;font-weight:bold">● Spotify</p>
+ <p style="text-align:center"><small>REPRODUCIENDO DESDE TU HISTORIA</small><br><b>${d.para}</b></p>
+ <img id="heroImg" src="${fotos[0]}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 20px 50px #000">
+ <h1 style="text-transform:none">${d.titulo}</h1>
+ <p style="opacity:.8">${d.song?d.song.t+" · "+d.song.a:"Nuestra canción"}</p>
+ <div style="height:5px;background:#555;border-radius:9px"><div style="width:35%;height:100%;background:#fff;border-radius:9px"></div></div>
+ <p style="display:flex;justify-content:space-between"><small>1:12</small><small>3:24</small></p>
+ <div style="display:flex;justify-content:space-around;align-items:center;font-size:30px">
+ <span>🔀</span><span>⏮</span><button onclick="reproducir()" style="width:72px;height:72px;border-radius:50%;background:#1db954;color:#000;font-size:30px">▶</button><span>⏭</span><span>🔁</span></div>
+ <div style="background:#282828;border-radius:16px;padding:18px;margin-top:22px"><b>Letra para vos</b>
+ <p style="font-size:19px;line-height:1.5">${d.msg}</p></div>
+ <h3 id="contador"></h3><h2>Nuestra historia</h2>${historia}
+ <div class="foot">Amor en Códigos 2.0</div></div>${audio}`;
+ if(d.p=="YouTube")$("sorpresa").innerHTML=`
+ <div style="min-height:100vh;background:#0f0f0f">
+ <p style="padding:14px;font-size:22px"><span style="background:red;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></p>
+ <div style="position:relative"><img id="heroImg" src="${fotos[0]}" style="width:100%;aspect-ratio:16/9;object-fit:cover">
+ <button onclick="reproducir()" style="position:absolute;inset:0;margin:auto;width:74px;height:54px;background:red;font-size:26px">▶</button></div>
+ <div style="padding:16px"><h2 style="margin:0">${d.titulo} ❤️ Nuestra historia</h2>
+ <p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>
+ <div style="display:flex;align-items:center;gap:12px">
+ <div style="width:44px;height:44px;border-radius:50%;background:#8b3dff;display:flex;align-items:center;justify-content:center;font-weight:bold">${d.titulo[0]||"A"}</div>
+ <div><b>${d.titulo}</b><br><small style="color:#aaa">1 M suscriptores</small></div>
+ <button style="width:auto;margin-left:auto;background:#fff;color:#000;border-radius:99px" onclick="alert('Suscrito ❤️')">Suscribirse</button></div>
+ <p>👍 999 mil &nbsp; 👎 &nbsp; ↗ Compartir &nbsp; ⬇ Descargar</p>
+ <div style="background:#272727;border-radius:14px;padding:15px"><b>${d.para}</b><p>${d.msg}</p>
+ <p>🎵 ${d.song?d.song.t+" - "+d.song.a:""}</p></div>
+ <h3 id="contador"></h3><h2>A continuación</h2>${historia}
+ <div class="foot">Amor en Códigos 2.0</div></div></div>${audio}`;
+ if(d.p=="TikTok")$("sorpresa").innerHTML=`
+ <div style="position:relative;height:100vh;overflow:hidden;background:#000">
+ <img id="heroImg" src="${fotos[0]}" style="width:100%;height:100%;object-fit:cover">
+ <p style="position:absolute;top:16px;width:100%;text-align:center;font-weight:bold">Siguiendo &nbsp; <u>Para ti</u> &nbsp; 🔎</p>
+ <div style="position:absolute;right:14px;bottom:120px;text-align:center;font-size:34px;line-height:1.25">
+ <div onclick="this.textContent='❤️'">🤍</div><small>1 M</small><div>💬</div><small>9999</small><div>↗</div><small>Compartir</small></div>
+ <div style="position:absolute;left:16px;right:90px;bottom:28px;text-shadow:0 2px 8px #000">
+ <h2>@${d.titulo.replaceAll(" ","")}</h2><p>${d.msg}</p>
+ <p>🎵 ${d.song?d.song.t+" - "+d.song.a:"Sonido original"}</p><h3 id="contador"></h3>
+ <button onclick="reproducir()" style="background:#fe2c55">▶ Reproducir canción</button></div></div>${audio}`;
+}
+let cod=new URLSearchParams(location.search).get("d");
+setTimeout(()=>{
+ $("intro").style.display="none";
+ if(cod){
+  let d=JSON.parse(decodeURIComponent(escape(atob(cod.replaceAll("-","+").replaceAll("_","/")))));
+  abrirSorpresa(d);
+  if(d.p=="Netflix"){
+   $("nIntro").style.display="flex";
+   $("nBtn").onclick=()=>{$("nIntro").style.display="none";$("sorpresa").style.display="block";reproducir()};
+  }else $("sorpresa").style.display="block";
+ }else ver();
+},2600);
+</script>
+</body></html>

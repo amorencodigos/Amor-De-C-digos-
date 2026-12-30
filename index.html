@@ -1,276 +1,843 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amor en Códigos 2.0</title>
+<title>Amor en Códigos</title>
 <meta property="og:title" content="Amor en Códigos">
-<meta property="og:description" content="Te hice una sorpresa, abrila aquí">
+<meta property="og:description" content="Crea tu sorpresa con fotos, música y código QR">
+<meta property="og:image" content="https://amorencodigos.github.io/Amor-De-Codigos-/IMG-20261229-WA4097.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0618;color:#fff;font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit;width:100%;padding:15px;border-radius:14px;border:1px solid #7c3aed;background:#1d1238;color:#fff;margin:7px 0}
-button{background:#8b3dff;font-weight:bold;cursor:pointer}.sec{background:#241845}
-.wrap{max-width:520px;margin:auto;padding:16px}
-.bar{height:7px;background:#2a1b52;border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:#a855f7;transition:.3s}
-.card{border:3px solid #e50914;border-radius:24px;overflow:hidden;background:#000;margin:14px 0}
-.card .plat{padding:12px 16px 4px;font-weight:900;letter-spacing:2px;font-size:22px}
-.card .cuadro{position:relative;margin:8px 12px;border-radius:18px;overflow:hidden;background:#000;min-height:300px}
-.card .cuadro img.foto{width:100%;height:330px;object-fit:cover;display:block}
-.card .cuadro img.logo{width:100%;height:330px;object-fit:contain;display:block}
-.card .cuadro img.logoMini{position:absolute;top:8px;left:8px;width:82px;height:82px;object-fit:contain;mix-blend-mode:screen}
-.card .ov{padding:6px 16px 16px}
-h1{margin:4px 0;font-size:34px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid button.on{background:#a855f7;outline:2px solid #fff}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.thumbs img{width:100%;height:105px;object-fit:cover;border-radius:12px}
-.song{display:flex;gap:10px;align-items:center;text-align:left}
-.song img{width:52px;height:52px;border-radius:9px}.song.on{outline:3px solid #22c55e}
-.foot{text-align:center;opacity:.8;font-size:13px;padding:22px;line-height:1.6}
-#videoIntro{position:fixed;inset:0;background:#000;z-index:999;display:flex;align-items:center;justify-content:center}
-#videoIntro video{width:100%;height:100%;object-fit:contain}
-#videoIntro p{position:absolute;bottom:24px;text-shadow:0 2px 8px #000}
-#sorpresa{display:none;background:#000;min-height:100vh}
-.hero{position:relative;height:62vh;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;animation:kb 5s alternate infinite}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
-.hero .ov{position:absolute;inset:auto 0 0;padding:70px 16px 16px;background:linear-gradient(transparent,#000)}
-.logoPlat{position:absolute;top:12px;left:14px;font-weight:900;letter-spacing:2px;font-size:22px;text-shadow:0 2px 8px #000;z-index:2}
-.play{background:#fff;color:#000}.row{display:flex;gap:10px}.sec2{padding:16px}
-.rail{display:flex;gap:10px;overflow:auto}
-.rail img{width:130px;height:180px;object-fit:cover;border-radius:12px;flex:none}
-#qr{width:280px;max-width:90%;background:#fff;padding:10px;border-radius:18px;display:block;margin:14px auto}
-.verde{background:#16a34a}.match{color:#46d369;font-weight:bold}
-</style></head><body>
-<div id="videoIntro"><video id="miIntro" autoplay muted playsinline></video>
-<p>Tocá para escuchar 🔊</p></div>
-<div id="app" class="wrap"></div>
-<div id="sorpresa"></div><script>
-const LOGO="https://res.cloudinary.com/dvbxvfr8t/image/upload/v1785446602/1000078223_vz5e2k.jpg";
-const PLAT=[
- {n:"NETFLIX",c:"#e50914",v:"https://res.cloudinary.com/dvbxvfr8t/video/upload/v1785500105/1000078228_xqrg5f.mp4"},
- {n:"MAX",c:"#2563eb",v:"https://res.cloudinary.com/dvbxvfr8t/video/upload/v1785500147/1000078229_mh9t9f.mp4"},
- {n:"DISNEY+",c:"#1e40af",v:"https://res.cloudinary.com/dvbxvfr8t/video/upload/v1785500172/1000078230_wsv7ox.mp4"},
- {n:"PRIME VIDEO",c:"#00a8e1",v:"https://res.cloudinary.com/dvbxvfr8t/video/upload/v1785500196/1000078231_gd4lyu.mp4"},
- {n:"AMORFLIX",c:"#ff2e88",v:"https://res.cloudinary.com/dvbxvfr8t/video/upload/v1785500105/1000078228_xqrg5f.mp4"},
- {n:"SPOTIFY",c:"#1db954",v:"https://res.cloudinary.com/dvbxvfr8t/video/upload/v1785500218/1000078232_hg6a3e.mp4"}
-];
-const GENEROS=["Romance","Drama","Comedia","Acción","Terror","Aventura","Fantasía","Musical"];
-const EDADES=["TP","7+","13+","16+","18+"];
-const CATS=["Cita de película","Te amo","Te extraño","Feliz cumpleaños","Feliz aniversario","¿Quieres ser mi novia?","Perdóname","Para mi mejor amigo","Para mamá","Para papá"];
-let S={paso:1,plat:0,fotos:[],files:[],cancion:null,
- d:{titulo:"",genero:"Romance",edad:"13+",anio:new Date().getFullYear(),
- dur:"1h 30m",de:"",para:"",cat:"Te amo",msg:""}};
-function intro(){
- let v=document.getElementById("miIntro"),box=document.getElementById("videoIntro");
- v.src=PLAT[S.plat].v;
- v.onclick=()=>{v.muted=false;v.play()};
- box.onclick=()=>{v.muted=false;v.play()};
- v.onended=()=>box.style.display="none";
- setTimeout(()=>box.style.display="none",9000);
- v.play().catch(()=>{});
-}
-function card(){
- let p=PLAT[S.plat],d=S.d;
- let foto=S.fotos[0]
-  ?`<img class="foto" src="${S.fotos[0]}"><img class="logoMini" src="${LOGO}">`
-  :`<img class="logo" src="${LOGO}">`;
- return `<div class="card" style="border-color:${p.c}">
- <div class="plat" style="color:${p.c}">${p.n}</div>
- <div class="cuadro">${foto}</div>
- <div class="ov"><div class="match">98% para ti</div>
- <h1>${d.titulo||"TU PELÍCULA"}</h1>
- <p>${d.anio} • ${d.dur} • ${d.edad} • ${d.genero}</p>
- <p>${d.msg||"Tu historia de amor hecha película."}</p>
- <p><b>De:</b> ${d.de||"..."} &nbsp; <b>Para:</b> ${d.para||"..."}</p>
- </div></div>`;
-}
-function barra(){
- let p=S.paso>=9?100:Math.round(S.paso/8*100);
- return `<div class="bar"><i style="width:${p}%"></i></div>
- <p>Paso ${Math.min(S.paso,8)} de 8</p>`;
-}
-function ver(){
- let a=document.getElementById("app"),d=S.d;
- if(S.paso==1)a.innerHTML=barra()+`
-  <h2>¿Qué plataforma querés?</h2><div class="grid">
-  ${PLAT.map((p,i)=>`<button class="${i==S.plat?'on':''}"
-   style="color:${p.c}" onclick="S.plat=${i};ver()">${p.n}</button>`).join("")}
-  </div>${card()}<button onclick="S.paso=2;ver()">Continuar</button>`;
- else if(S.paso==2)a.innerHTML=barra()+`
-  <h2>Subí tus fotos</h2>
-  <p>Subí todas las que quieras, sin límite. La primera es la portada.</p>
-  <input type="file" accept="image/*" multiple onchange="cargarFotos(this)">
-  ${S.fotos.length?`<p>✅ ${S.fotos.length} foto(s) listas</p>
-  <div class="thumbs">${S.fotos.map(f=>`<img src="${f}">`).join("")}</div>`:""}
-  ${card()}
-  <button onclick="S.paso=3;ver()">Continuar</button>
-  <button class="sec" onclick="S.paso=1;ver()">Atrás</button>`; else if(S.paso==3)a.innerHTML=barra()+`
-  <h2>Título de tu película</h2>
-  <input placeholder="Ej: NUESTRA HISTORIA" value="${d.titulo}"
-   oninput="S.d.titulo=this.value">
-  <label>Género</label>
-  <select onchange="S.d.genero=this.value">
-  ${GENEROS.map(g=>`<option ${g==d.genero?'selected':''}>${g}</option>`).join("")}
-  </select>
-  <label>Clasificación</label>
-  <select onchange="S.d.edad=this.value">
-  ${EDADES.map(e=>`<option ${e==d.edad?'selected':''}>${e}</option>`).join("")}
-  </select>
-  <label>Año</label>
-  <input type="number" value="${d.anio}" oninput="S.d.anio=this.value">
-  <label>Duración</label>
-  <input value="${d.dur}" oninput="S.d.dur=this.value">
-  ${card()}
-  <button onclick="S.paso=4;ver()">Continuar</button>
-  <button class="sec" onclick="S.paso=2;ver()">Atrás</button>`;
- else if(S.paso==4)a.innerHTML=barra()+`
-  <h2>¿Para quién es?</h2>
-  <input placeholder="Tu nombre (De)" value="${d.de}"
-   oninput="S.d.de=this.value">
-  <input placeholder="Su nombre (Para)" value="${d.para}"
-   oninput="S.d.para=this.value">
-  <label>Motivo</label>
-  <select onchange="S.d.cat=this.value">
-  ${CATS.map(c=>`<option ${c==d.cat?'selected':''}>${c}</option>`).join("")}
-  </select>
-  ${card()}
-  <button onclick="S.paso=5;ver()">Continuar</button>
-  <button class="sec" onclick="S.paso=3;ver()">Atrás</button>`;
- else if(S.paso==5)a.innerHTML=barra()+`
-  <h2>Tu mensaje</h2>
-  <textarea rows="5" placeholder="Escribí tu mensaje de amor..."
-   oninput="S.d.msg=this.value">${d.msg}</textarea>
-  ${card()}
-  <button onclick="S.paso=6;ver()">Continuar</button>
-  <button class="sec" onclick="S.paso=4;ver()">Atrás</button>`;
- else if(S.paso==6)a.innerHTML=barra()+`
-  <h2>Buscá una canción 🎵</h2>
-  <input id="q" placeholder="Ej: Camila Cabello">
-  <button onclick="buscar()">Buscar</button>
-  <div id="res"></div>
-  ${S.cancion?`<p>✅ ${S.cancion.t} - ${S.cancion.a}</p>
-  <audio controls src="${S.cancion.p}"></audio>`:""}
-  <button onclick="S.paso=7;ver()">Continuar</button>
-  <button class="sec" onclick="S.paso=5;ver()">Atrás</button>`; else if(S.paso==7)a.innerHTML=barra()+`
-  <h2>Vista previa</h2>${card()}
-  <p>📷 ${S.fotos.length} foto(s) • 🎵 ${S.cancion?S.cancion.t:"Sin canción"}</p>
-  <button onclick="S.paso=8;ver()">Continuar</button>
-  <button class="sec" onclick="S.paso=6;ver()">Atrás</button>`;
- else if(S.paso==8)a.innerHTML=barra()+`
-  <h2>Crear mi sorpresa</h2>${card()}
-  <p id="estado">Al tocar el botón se suben tus fotos y se crea tu QR.</p>
-  <button class="verde" onclick="crear(this)">🎁 Crear mi sorpresa</button>
-  <button class="sec" onclick="S.paso=7;ver()">Atrás</button>`;
- else if(S.paso==9)a.innerHTML=barra()+`
-  <h2>🎉 ¡Tu sorpresa está lista!</h2>${card()}
-  <img id="qr">
-  <input id="link" readonly>
-  <button onclick="navigator.clipboard.writeText(
-   document.getElementById('link').value);alert('Link copiado')">
-   📋 Copiar link</button>
-  <a id="wa" target="_blank"><button class="verde">
-   💬 Enviar por WhatsApp</button></a>
-  <button class="sec" onclick="location.href=location.pathname">
-   Crear otra</button>`;
- window.scrollTo(0,0);
-}
-async function cargarFotos(input){
- S.files=[];S.fotos=[];
- for(let f of [...input.files]){
-  let data=await new Promise(ok=>{
-   let r=new FileReader();
-   r.onload=()=>ok(r.result);
-   r.onerror=()=>ok("");
-   r.readAsDataURL(f);
-  });
-  if(data){S.fotos.push(data);S.files.push(f)}
- }
- ver();
- if(S.fotos.length)alert("✅ "+S.fotos.length+" foto(s) listas");
-}
-async function buscar(){
- let q=document.getElementById("q").value.trim();
- let r=document.getElementById("res");
- if(!q)return;r.innerHTML="Buscando...";
- try{
-  let j=await(await fetch("https://itunes.apple.com/search?term="+
-   encodeURIComponent(q)+"&media=music&entity=song&limit=10")).json();
-  window.R=j.results;
-  r.innerHTML=j.results.map((x,i)=>`
-   <button class="song" onclick="elegir(${i})">
-   <img src="${x.artworkUrl100}">
-   <span><b>${x.trackName}</b><br>${x.artistName}</span>
-   </button>`).join("")||"No se encontró";
- }catch(e){r.innerHTML="Error buscando, probá de nuevo"}
-}
-function elegir(i){
- let x=window.R[i];
- S.cancion={t:x.trackName,a:x.artistName,p:x.previewUrl,img:x.artworkUrl100};
- ver();
-              }async function crear(btn){
- btn.disabled=true;
- let est=document.getElementById("estado"),urls=[];
- try{
-  for(let i=0;i<S.files.length;i++){
-   est.textContent="Subiendo foto "+(i+1)+" de "+S.files.length+"...";
-   let fd=new FormData();
-   fd.append("file",S.files[i]);
-   fd.append("upload_preset","amorencodigos");
-   let j=await(await fetch(
-    "https://api.cloudinary.com/v1_1/dvbxvfr8t/image/upload",
-    {method:"POST",body:fd})).json();
-   if(!j.secure_url)throw 0;
-   urls.push(j.secure_url.replace(
-    "/image/upload/","/image/upload/f_jpg,w_900/"));
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#07051a;color:#fff;margin:0;padding:18px}
+.card{max-width:540px;margin:auto}
+.barra{height:8px;background:#2a2145;border-radius:20px;overflow:hidden}
+.barra div{height:100%;background:#a855f7;transition:width .3s}
+input,textarea,select,button{width:100%;padding:15px;margin:9px 0;border-radius:14px;border:0;font-size:16px}
+input,textarea,select{background:#1d1738;color:#fff}
+button{background:#a855f7;color:#fff;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.atras{background:#2a2145}
+.plantillas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plantilla{background:#1d1738;border:2px solid #a855f7;border-radius:18px;padding:22px;text-align:center;font-weight:bold;cursor:pointer}
+.plantilla.sel{background:#a855f7}
+#vista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fotoItem{position:relative}
+.fotoItem img{width:100%;height:110px;object-fit:cover;border-radius:12px;display:block}
+.fotoItem button{position:absolute;top:4px;right:4px;width:34px;height:34px;padding:0;margin:0;border-radius:50%;background:rgba(0,0,0,.75)}
+.fotoMala{border:2px solid #ff3355;border-radius:14px;padding:10px;text-align:center;background:#2a0a18}
+.fotoMala button{padding:10px;font-size:14px}
+.oculto{display:none!important}
+.cancion{display:flex;gap:12px;align-items:center;background:#1d1738;border:1px solid #a855f7;border-radius:16px;padding:12px;margin:10px 0;cursor:pointer;text-align:left}
+.cancion img{width:64px;height:64px;border-radius:12px}
+.cancion.sel{border-color:#1ed760;background:#123524}
+#qr{display:block;margin:16px auto;width:250px;height:250px;background:#fff;padding:10px;border-radius:16px}
+.titulo{font-size:34px;font-weight:bold;text-transform:uppercase}
+.rojo{color:#e50914}.verde{color:#1ed760}
+#preview{border:3px solid #e50914;border-radius:28px;padding:12px;margin:14px 0;background:linear-gradient(160deg,#2a0a4a,#000 70%);box-shadow:0 0 35px rgba(168,85,247,.55);text-align:center}
+#preview img{width:100%;height:220px;object-fit:cover;border-radius:18px;background:#000}
+.video{position:relative;overflow:hidden;background:#000}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.video img.activa{opacity:1;animation:zoom 4s linear forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+.sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.95));z-index:2}
+#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;overflow:hidden;cursor:pointer}
+#intro .n{font-size:150px;font-weight:900;color:#e50914;text-shadow:0 0 40px #e50914;line-height:1;animation:latir .8s infinite alternate}
+#intro p{color:#ccc;z-index:2}
+@keyframes latir{from{transform:scale(1)}to{transform:scale(1.25)}}
+#introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.logoYt{background:#ff0000;color:#fff;font-size:70px;width:170px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #ff0000;z-index:2}
+.logoSp{background:#1ed760;color:#000;font-size:95px;width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 45px #1ed760;z-index:2}
+.logoTt{color:#fff;font-size:160px;font-weight:900;text-shadow:6px 6px 0 #fe2c55,-6px -6px 0 #25f4ee;line-height:1;z-index:2}
+.netflix{background:#000;border-radius:24px;margin:-18px;padding:0 0 22px;overflow:hidden}
+.nfTop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.nfLogo{color:#e50914;font-size:30px;font-weight:900;letter-spacing:2px}
+.nfGrande{position:relative;height:560px}
+.nfGrande .video{position:absolute;inset:0}
+.nfInfo{position:absolute;left:18px;right:18px;bottom:18px;z-index:3}
+.nfTitulo{font-size:42px;font-weight:900;text-transform:uppercase}
+.nfBotones{display:flex;gap:10px}.nfBotones button{flex:1}
+.nfPlay{background:#fff;color:#000}.nfLista{background:rgba(255,255,255,.25)}
+.nfTexto{padding:0 18px;line-height:1.6}
+.nfFila{display:flex;gap:10px;overflow-x:auto;padding:0 18px}
+.nfFila img{width:150px;height:210px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.spotify{background:linear-gradient(#3b1d63,#121212 55%);border-radius:24px;margin:-18px;padding:18px;min-height:100vh}
+.spTop{display:flex;justify-content:space-between;font-size:24px}
+.spDesde{text-align:center;color:#ccc;margin:10px 0}
+.spPortada{height:420px;border-radius:16px}
+.spFila{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.spCancion{font-size:24px;font-weight:bold}.spArtista{color:#b3b3b3}
+.spCorazon{color:#1ed760;font-size:34px}
+.repBarra{display:flex;align-items:center;gap:10px;color:#b3b3b3;font-size:13px}
+.repFondo{flex:1;height:5px;background:#555;border-radius:5px;overflow:hidden}
+#progreso,#progresoYt{height:100%;width:0;background:#fff}
+.repBotones{display:flex;align-items:center;justify-content:space-between}
+.repBotones button{width:auto;background:none;font-size:26px}
+.repBotones .play{background:#fff;color:#000;width:68px;height:68px;border-radius:50%}
+.spLetra{background:#2a1a4a;border-radius:18px;padding:18px;line-height:1.7;margin-top:16px}
+.youtube{background:#0f0f0f;border-radius:24px;margin:-18px;padding:14px;min-height:100vh}
+.ytTop{display:flex;justify-content:space-between;font-size:20px;padding:6px 2px 14px}
+.ytPlayer{position:relative}
+.ytPlayer .video{height:320px;border-radius:16px}
+.ytCentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;font-size:64px;text-shadow:0 0 20px #000}
+.ytControles{position:absolute;left:12px;right:12px;bottom:8px;z-index:4}
+.ytBarra{height:4px;background:#555}.ytIconos{display:flex;justify-content:space-between}
+.ytCanal{display:flex;align-items:center;gap:12px}
+.ytCanal img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.ytCanal button{width:auto;margin-left:auto;background:#fff;color:#000;border-radius:24px;padding:10px 16px}
+.ytBtns{display:flex;gap:8px;overflow-x:auto}
+.ytBtns span{background:#272727;padding:10px 14px;border-radius:24px;white-space:nowrap}
+.ytDesc{background:#272727;border-radius:14px;padding:14px;line-height:1.6}
+.ytVideo{display:flex;gap:12px;margin:12px 0;cursor:pointer}
+.ytVideo img{width:150px;height:88px;object-fit:cover;border-radius:12px}
+.tiktok{background:#000;border-radius:24px;margin:-18px;overflow:hidden}
+.ttPantalla{position:relative;height:82vh}
+.ttPantalla .video{position:absolute;inset:0}
+.ttTop{position:absolute;top:14px;left:12px;right:12px;z-index:4;display:flex;justify-content:space-between;text-shadow:0 1px 6px #000}
+.ttTop .activo{border-bottom:3px solid #fff;font-weight:bold}
+.ttIconos{position:absolute;right:12px;bottom:90px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:34px;text-shadow:0 1px 6px #000}
+.ttIconos small{font-size:12px;margin-top:-8px}
+.ttPerfil{position:relative}.ttPerfil img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.ttPerfil span{position:absolute;left:16px;bottom:-10px;background:#fe2c55;width:20px;height:20px;border-radius:50%;font-size:16px;text-align:center;line-height:20px}
+.ttDisco{width:46px;height:46px;border-radius:50%;object-fit:cover;animation:girar 4s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.ttInfo{position:absolute;left:14px;right:82px;bottom:24px;z-index:4;line-height:1.55;text-shadow:0 1px 6px #000}
+.ttNav{display:flex;justify-content:space-around;padding:12px 4px;background:#000}
+.ttNav span{display:flex;flex-direction:column;align-items:center;font-size:12px}
+.ttMas{background:linear-gradient(90deg,#25f4ee 0 33%,#fff 33% 66%,#fe2c55 66%);color:#000;border-radius:9px;padding:2px 16px;font-size:22px!important}
+.pie{text-align:center;color:#999;font-size:13px;padding:30px 20px;line-height:1.7}
+</style>
+</head>
+<body>
+ <div id="intro" class="oculto" onclick="abrirSorpresa()">
+  <div class="n" id="letraN">N</div>
+  <p id="tocaTxt">Toca para abrir tu sorpresa</p>
+  <video id="introVideo" class="oculto" playsinline preload="auto"></video>
+</div>
+
+<div class="card" id="creador">
+  <p><b>💜 Amor en Códigos</b> · Gratis</p>
+  <p id="pasoTxt">Paso 1 de 8</p>
+  <div class="barra"><div id="barra" style="width:12.5%"></div></div>
+
+  <div id="preview">
+    <p id="prevEtiqueta" class="rojo"><b>NETFLIX</b></p>
+    <img id="prevFoto" src="IMG-20261229-WA4097.jpg" alt="">
+    <div class="titulo" id="prevTitulo">Su Historia</div>
+    <p id="prevSub">▶ Play · + Mi lista</p>
+  </div>
+
+  <div class="paso" id="p1">
+    <h2>Empecemos.</h2>
+    <div class="plantillas">
+      <div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div>
+      <div class="plantilla" onclick="elegir(this,'Spotify')">🟢 Spotify</div>
+      <div class="plantilla" onclick="elegir(this,'YouTube')">▶️ YouTube</div>
+      <div class="plantilla" onclick="elegir(this,'TikTok')">🎵 TikTok</div>
+    </div>
+  </div>
+
+  <div class="paso oculto" id="p2">
+    <h2>Tus mejores recuerdos</h2>
+    <p>Subí todas las fotos que quieras: 5, 20, 30, 50 o más, sin límite.</p>
+    <input id="fotos" type="file" accept="image/*" multiple>
+    <p id="conteo"></p>
+    <div id="vista"></div>
+  </div>
+
+  <div class="paso oculto" id="p3">
+    <h2>Título de tu homenaje</h2>
+    <input id="titulo" placeholder="Ej: Juan y María"
+      oninput="document.getElementById('prevTitulo').textContent=this.value||'Su Historia'">
+  </div>
+
+  <div class="paso oculto" id="p4">
+    <h2>¿Para quién es?</h2>
+    <select id="paraQuien">
+      <option value="novia">💖 Para mi novia</option>
+      <option value="novio">💙 Para mi novio</option>
+      <option value="mama">🌸 Para mi mamá</option>
+      <option value="papa">⭐ Para mi papá</option>
+      <option value="hermana">🦋 Para mi hermana</option>
+      <option value="hermano">🔥 Para mi hermano</option>
+      <option value="amiga">✨ Para mi amiga</option>
+      <option value="amigo">🤝 Para mi amigo</option>
+      <option value="hija">🎀 Para mi hija</option>
+      <option value="hijo">🚀 Para mi hijo</option>
+      <option value="abuela">💐 Para mi abuela</option>
+      <option value="abuelo">🎩 Para mi abuelo</option>
+    </select>
+    <label>Fecha especial</label>
+    <input id="fecha" type="datetime-local">
+  </div>
+
+  <div class="paso oculto" id="p5">
+    <h2>Un mensaje especial</h2>
+    <button type="button" onclick="generarIA()">✨ GENERAR CON IA</button>
+    <textarea id="mensaje" rows="7" placeholder="Tu mensaje"></textarea>
+  </div>
+
+  <div class="paso oculto" id="p6">
+    <h2>Banda sonora</h2>
+    <input id="buscar" placeholder="Busca tu canción">
+    <button type="button" onclick="buscarCancion()">🔎 Buscar canción</button>
+    <div id="resultados"></div>
+    <p id="elegida"></p>
+  </div>
+
+  <div class="paso oculto" id="p7">
+    <h2>¡Casi listo!</h2>
+    <p>Correo opcional. Gratis.</p>
+    <input id="correo" type="email" placeholder="tu@correo.com">
+  </div>
+
+  <div class="paso oculto" id="p8">
+    <h2>🎉 Tu sorpresa está lista</h2>
+    <p id="estado" style="text-align:center">Guardando...</p>
+    <div id="final"></div>
+    <h3 style="text-align:center">Tu código QR</h3>
+    <img id="qr" alt="Código QR">
+    <p id="linkTxt" style="word-break:break-all;font-size:13px"></p>
+    <button id="btnTarjeta" type="button" class="oculto"
+      onclick="compartirTarjeta()">📤 Compartir QR con logo</button>
+    <button type="button" onclick="copiarLink()">📋 Copiar link</button>
+    <button type="button" onclick="location.href=location.pathname">Crear otra gratis</button>
+  </div>
+
+  <button class="atras oculto" id="btnAtras" type="button" onclick="mover(-1)">Atrás</button>
+  <button id="btnSeguir" type="button" onclick="mover(1)">Continuar</button>
+</div>
+
+<div class="card oculto" id="visor"><div id="finalVisor"></div></div>
+
+<div class="pie">© 2026–2027 <b>Elder Medina</b><br>
+Amor en Códigos — Todos los derechos reservados.<br>
+Prohibida la reproducción total o parcial de este sitio sin autorización.</div>
+<script>
+const SB='https://zhhaxzshsemdjfvucgqg.supabase.co';
+const KEY='sb_publishable_2nvSnGaMbOZGFlkZ2V1VDA_mr8nnRwj';
+const LOGO='IMG-20261229-WA4097.jpg';
+if(window.emailjs)emailjs.init('YUfdhuzD0uguZdkeo');
+
+let paso=1,plantilla='Netflix',fotos=[],cancion=null;
+let ultimoMensaje=-1,datosVisor=null,abriendo=false;
+let indice=0,intervalo=null,creando=false;
+let linkFinal='',qrFinal='';
+
+function elegir(el,n){
+  plantilla=n;
+  document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  let et=document.getElementById('prevEtiqueta');
+  let sub=document.getElementById('prevSub');
+  let prev=document.getElementById('preview');
+  if(n=='Spotify'){
+    et.innerHTML='<b>🟢 Spotify</b>';et.className='verde';
+    sub.textContent='▶ Reproduciendo ahora';prev.style.borderColor='#1ed760';
+  }else if(n=='YouTube'){
+    et.innerHTML='<b>▶️ YouTube</b>';et.className='rojo';
+    sub.textContent='1 M de vistas · hace 1 día';prev.style.borderColor='#ff0000';
+  }else if(n=='TikTok'){
+    et.innerHTML='<b>🎵 TikTok</b>';et.className='';
+    sub.textContent='❤️ 1 M · 💬 9999';prev.style.borderColor='#fe2c55';
+  }else{
+    et.innerHTML='<b>NETFLIX</b>';et.className='rojo';
+    sub.textContent='▶ Play · + Mi lista';prev.style.borderColor='#e50914';
   }
-  let datos={p:S.plat,f:urls,d:S.d,c:S.cancion};
-  let link=location.origin+location.pathname+"#"+
-   btoa(unescape(encodeURIComponent(JSON.stringify(datos))));
-  S.paso=9;ver();
-  document.getElementById("link").value=link;
-  document.getElementById("qr").src=
-   "https://api.qrserver.com/v1/create-qr-code/?size=600x600&data="+
-   encodeURIComponent(link);
-  document.getElementById("wa").href=
-   "https://wa.me/?text="+encodeURIComponent(
-    "Te hice una sorpresa ❤️ "+link);
- }catch(e){
-  est.textContent="❌ No se pudo subir. Revisá tu internet y probá otra vez.";
-  btn.disabled=false;
- }
 }
-function sorpresa(x){
- S.plat=x.p;intro();
- document.getElementById("app").style.display="none";
- let s=document.getElementById("sorpresa"),d=x.d,p=PLAT[x.p];
- s.style.display="block";
- s.innerHTML=`
- <div class="hero"><div class="logoPlat" style="color:${p.c}">${p.n}</div>
- <img src="${x.f[0]||LOGO}">
- <div class="ov"><div class="match">98% para ti</div>
- <h1>${d.titulo||"TU PELÍCULA"}</h1>
- <p>${d.anio} • ${d.dur} • ${d.edad} • ${d.genero}</p>
- <div class="row"><button class="play" onclick="play(this)">▶ Reproducir</button>
- <button class="sec">+ Mi lista</button></div></div></div>
- <div class="sec2"><h3>${d.cat}</h3><p>${d.msg}</p>
- <p><b>De:</b> ${d.de} &nbsp; <b>Para:</b> ${d.para}</p>
- ${x.c?`<p>🎵 ${x.c.t} - ${x.c.a}</p>
- <audio id="audio" src="${x.c.p}"></audio>`:""}
- <h3>Momentos</h3>
- <div class="rail">${x.f.map(f=>`<img src="${f}">`).join("")}</div>
-<p class="foot">Hecho con ❤️ en Amor en Códigos</p></div>`;
+
+function mover(dir){
+  if(dir>0&&paso==2){
+    if(fotos.some(f=>f.mala)){
+      alert('Hay una foto que no se pudo leer. Borrala o reemplazala para continuar.');
+      return;
+    }
+    if(!fotos.length){
+      alert('Subí al menos una foto para continuar.');
+      return;
+    }
+  }
+  paso=Math.max(1,Math.min(8,paso+dir));
+  for(let i=1;i<=8;i++)
+    document.getElementById('p'+i).classList.toggle('oculto',i!=paso);
+  document.getElementById('pasoTxt').textContent='Paso '+paso+' de 8';
+  document.getElementById('barra').style.width=(paso/8*100)+'%';
+  document.getElementById('btnAtras').classList.toggle('oculto',paso==1||paso==8);
+  document.getElementById('btnSeguir').classList.toggle('oculto',paso==8);
+  document.getElementById('preview').classList.toggle('oculto',paso==8);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(paso==8)terminar();
 }
-function play(b){
- let a=document.getElementById("audio");
- if(!a){b.textContent="Sin canción";return}
- if(a.paused){a.play();b.textContent="⏸ Pausar"}
- else{a.pause();b.textContent="▶ Reproducir"}
+
+async function comprimir(file){
+  let url=URL.createObjectURL(file);
+  try{
+    let img=new Image();
+    img.src=url;
+    await img.decode();
+    let e=Math.min(1,1200/Math.max(img.width,img.height));
+    let c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.width*e));
+    c.height=Math.max(1,Math.round(img.height*e));
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    let blob=await new Promise((ok,no)=>
+      c.toBlob(b=>b?ok(b):no(new Error('foto')),'image/jpeg',0.75));
+    return blob;
+  }finally{
+    URL.revokeObjectURL(url);
+  }
 }
-if(location.hash.length>10){
- try{sorpresa(JSON.parse(decodeURIComponent(
-  escape(atob(location.hash.slice(1))))))}
- catch(e){intro();ver()}
-}else{intro();ver()}
-</script>
-<div class="foot">Hecho con ❤️ en Amor en Códigos</div>
-</body></html>
+
+function pintarFotos(){
+  let vista=document.getElementById('vista');
+  vista.innerHTML='';
+  fotos.forEach((f,i)=>{
+    let caja=document.createElement('div');
+    if(f.mala){
+      caja.className='fotoMala';
+      caja.innerHTML='<p>⚠️ No se pudo leer<br><b></b></p>'+
+        '<p>Borrala o subí otra en su lugar.</p>';
+      caja.querySelector('b').textContent=f.nombre;
+      let reemplazar=document.createElement('button');
+      reemplazar.textContent='🔄 Subir otra';
+      reemplazar.onclick=()=>reemplazarFoto(i);
+      let borrar=document.createElement('button');
+      borrar.textContent='🗑️ Borrar esta foto';
+      borrar.onclick=()=>{fotos.splice(i,1);pintarFotos()};
+      caja.append(reemplazar,borrar);
+    }else{
+      caja.className='fotoItem';
+      let img=document.createElement('img');
+      img.src=f.url;
+      let borrar=document.createElement('button');
+      borrar.textContent='✕';
+      borrar.title='Borrar esta foto';
+      borrar.onclick=()=>{
+        URL.revokeObjectURL(f.url);
+        fotos.splice(i,1);
+        pintarFotos();
+      };
+      caja.append(img,borrar);
+    }
+    vista.appendChild(caja);
+  });
+  let buenas=fotos.filter(f=>!f.mala).length;
+  let malas=fotos.length-buenas;
+  document.getElementById('conteo').textContent=
+    buenas+' foto(s) listas'+(malas?' · '+malas+' con error':'');
+  let primera=fotos.find(f=>!f.mala);
+  document.getElementById('prevFoto').src=primera?primera.url:LOGO;
+}
+
+function reemplazarFoto(i){
+  let input=document.createElement('input');
+  input.type='file';
+  input.accept='image/*';
+  input.onchange=async()=>{
+    let file=input.files[0];
+    if(!file)return;
+    try{
+      let blob=await comprimir(file);
+      fotos[i]={blob:blob,url:URL.createObjectURL(blob),nombre:file.name,mala:false};
+    }catch(e){
+      fotos[i]={nombre:file.name,mala:true};
+    }
+    pintarFotos();
+  };
+  input.click();
+}
+
+document.getElementById('fotos').addEventListener('change',async e=>{
+  let lista=[...e.target.files];
+  let conteo=document.getElementById('conteo');
+  let seguir=document.getElementById('btnSeguir');
+  seguir.disabled=true;
+  for(let i=0;i<lista.length;i++){
+    conteo.textContent='Preparando foto '+(i+1)+' de '+lista.length+'...';
+    try{
+      let blob=await comprimir(lista[i]);
+      fotos.push({blob:blob,url:URL.createObjectURL(blob),
+        nombre:lista[i].name,mala:false});
+    }catch(err){
+      fotos.push({nombre:lista[i].name,mala:true});
+    }
+    pintarFotos();
+  }
+  seguir.disabled=false;
+  e.target.value='';
+});
+ function esc(t){
+  return String(t||'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function generarIA(){
+  let quien=document.getElementById('paraQuien').value;
+  let t=document.getElementById('titulo').value||'ti';
+  let familiar=['mama','papa','hermana','hermano','hija','hijo','abuela','abuelo'];
+  let amistad=['amiga','amigo'];
+  let frases;
+  if(familiar.includes(quien)){
+    frases=[
+      'Gracias por todo lo que has hecho por mí, '+t+'. Tu amor y tu ejemplo son un regalo que llevo siempre en el corazón.',
+      'Hoy quiero decirte lo importante que sos para mí, '+t+'. Gracias por estar siempre, en los días buenos y en los difíciles.',
+      t+', sos una de las personas más especiales de mi vida. Te quiero muchísimo y siempre voy a estar para vos.'
+    ];
+  }else if(amistad.includes(quien)){
+    frases=[
+      'Gracias por ser esa persona que siempre está, '+t+'. Tu amistad vale oro y la celebro todos los días.',
+      t+', con vos hasta lo simple se vuelve inolvidable. Gracias por tu amistad de verdad.',
+      'Que nunca nos falten las risas ni las historias, '+t+'. Sos de las mejores personas que me dio la vida.'
+    ];
+  }else{
+    frases=[
+      'Desde que llegaste, mi vida tiene más color, más calma y más sentido. Te amo hoy, mañana y siempre, '+t+'.',
+      'Eres la casualidad más bonita que me pasó. Contigo quiero todo, '+t+'.',
+      'Cada día a tu lado quiero seguir escribiendo esta historia sin final. Mi corazón te elige una y otra vez, '+t+'.',
+      'Si me preguntan por mi lugar favorito, es tu abrazo. Gracias por ser mi historia, '+t+'.'
+    ];
+  }
+  let n;
+  do{n=Math.floor(Math.random()*frases.length)}while(n==ultimoMensaje&&frases.length>1);
+  ultimoMensaje=n;
+  document.getElementById('mensaje').value=frases[n];
+}
+
+async function buscarCancion(){
+  let q=document.getElementById('buscar').value.trim();
+  let res=document.getElementById('resultados');
+  if(!q)return;
+  res.textContent='Buscando...';
+  try{
+    let r=await fetch('https://itunes.apple.com/search?term='+
+      encodeURIComponent(q)+'&media=music&entity=song&limit=10');
+    let j=await r.json();
+    res.innerHTML='';
+    if(!j.results.length){res.textContent='No se encontró esa canción.';return}
+    j.results.forEach(x=>{
+      let b=document.createElement('button');
+      b.className='cancion';
+      b.innerHTML='<img src="'+esc(x.artworkUrl100)+'"><span><b>'+
+        esc(x.trackName)+'</b><br>'+esc(x.artistName)+'</span>';
+      b.onclick=()=>{
+        cancion={trackName:x.trackName,artistName:x.artistName,
+          previewUrl:x.previewUrl,artworkUrl100:x.artworkUrl100};
+        res.querySelectorAll('.cancion').forEach(c=>c.classList.remove('sel'));
+        b.classList.add('sel');
+        document.getElementById('elegida').textContent=
+          '✅ '+x.trackName+' - '+x.artistName;
+      };
+      res.appendChild(b);
+    });
+  }catch(e){
+    res.textContent='No se pudo buscar. Revisá tu internet y probá otra vez.';
+  }
+}
+
+function slideshow(d,clase){
+  let h='<div class="video '+(clase||'')+'" id="video">';
+  d.fotos.forEach((f,i)=>{
+    h+='<img class="'+(i==0?'activa':'')+'" src="'+esc(f)+'">';
+  });
+  return h+'</div>';
+}
+
+function audioHTML(d){
+  return d.cancion
+    ?'<audio id="audio" src="'+esc(d.cancion.previewUrl)+
+     '" ontimeupdate="actualizarBarra(this)" onended="togglePlay()"></audio>'
+    :'';
+}
+
+function armarHTML(d){
+  let titulo=esc(d.titulo),mensaje=esc(d.mensaje);
+  if(d.plantilla=='Spotify'){
+    let nombre=d.cancion?esc(d.cancion.trackName):titulo;
+    let artista=d.cancion?esc(d.cancion.artistName):'Nuestra historia';
+    let h='<div class="spotify"><div class="spTop"><span>⌄</span><span>⋯</span></div>';
+    h+='<div class="spDesde">Reproduciendo desde tu biblioteca<br><b>'+titulo+'</b></div>';
+    h+=slideshow(d,'spPortada');
+    h+='<div class="spFila"><div><div class="spCancion">'+nombre+'</div>';
+    h+='<div class="spArtista">'+artista+'</div></div><div class="spCorazon">♥</div></div>';
+    h+='<div class="repBarra"><span id="tActual">0:00</span>';
+    h+='<div class="repFondo"><div id="progreso"></div></div>';
+    h+='<span id="tRestante">-0:30</span></div>';
+    h+='<div class="repBotones"><button>🔀</button>';
+    h+='<button onclick="cambiarFoto(-1)">⏮</button>';
+    h+='<button class="play" id="btnPausa" onclick="togglePlay()">⏸</button>';
+    h+='<button onclick="cambiarFoto(1)">⏭</button><button>🔁</button></div>';
+    h+=audioHTML(d);
+    h+='<div class="spLetra"><b>Letra</b><br><br>'+mensaje;
+    h+='<br><br>❤️ <span id="contador"></span> juntos</div></div>';
+    return h;
+  }
+  if(d.plantilla=='YouTube'){
+    let h='<div class="youtube"><div class="ytTop">';
+    h+='<span><span style="background:#ff0000;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></span>';
+    h+='<span>🔍 ⋮</span></div>';
+    h+='<div class="ytPlayer" onclick="togglePlay()">'+slideshow(d);
+    h+='<div class="ytCentro"><span id="ytCentro">⏸</span></div>';
+    h+='<div class="ytControles"><div class="ytBarra"><div id="progresoYt"></div></div>';
+    h+='<div class="ytIconos"><span>⏸ ⏭ 🔊</span><span id="tActual">0:00</span>';
+    h+='<span>⚙ ⛶</span></div></div></div>';
+    h+='<div class="titulo" style="font-size:24px;text-transform:none">'+titulo+' ❤️ '+mensaje+'</div>';
+    h+='<p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>';
+    h+='<div class="ytCanal"><img src="'+esc(d.fotos[0]||LOGO)+'">';
+    h+='<div><b>'+titulo+'</b><br><small style="color:#aaa">1 M suscriptores</small></div>';
+    h+='<button>Suscribirse</button></div>';
+    h+='<div class="ytBtns"><span>👍 999 mil</span><span>👎</span>';
+    h+='<span>↗ Compartir</span><span>⬇ Descargar</span><span>✂ Recortar</span></div>';
+    h+=audioHTML(d);
+    if(d.cancion)h+='<p>🎵 '+esc(d.cancion.trackName)+' - '+esc(d.cancion.artistName)+'</p>';
+    h+='<div class="ytDesc"><b>Descripción</b><br>'+mensaje;
+    h+='<br><br>⏱️ <span id="contador"></span> juntos</div><h3>Videos relacionados</h3>';
+    d.fotos.forEach((f,i)=>{
+      h+='<div class="ytVideo" onclick="ponerFoto('+i+')"><img src="'+esc(f)+'">';
+      h+='<div><b>Nuestro momento '+(i+1)+'</b><br><small>'+titulo+' · 1 M vistas</small></div></div>';
+    });
+    return h+'</div>';
+  }
+  if(d.plantilla=='TikTok'){
+    let h='<div class="tiktok"><div class="ttPantalla" onclick="togglePlay()">';
+    h+=slideshow(d)+'<div class="sombra"></div>';
+    h+='<div class="ttTop"><span>📺 LIVE</span><span>Siguiendo</span>';
+    h+='<span class="activo">Para ti</span><span>🔍</span></div>';
+    h+='<div class="ttIconos"><div class="ttPerfil"><img src="'+esc(d.fotos[0]||LOGO)+'"><span>+</span></div>';
+    h+='❤️<small>1.2 M</small>💬<small>9999</small>🔖<small>8888</small>↗️<small>7777</small>';
+    if(d.fotos[0])h+='<img class="ttDisco" src="'+esc(d.fotos[0])+'">';
+    h+='</div><div class="ttInfo"><b>@'+esc(d.titulo.replace(/\s+/g,''))+'</b><br>'+mensaje+'<br>';
+    h+='🎵 '+(d.cancion?esc(d.cancion.trackName)+' - '+esc(d.cancion.artistName)
+      :'sonido original · '+titulo);
+    h+='<br>❤️ <span id="contador"></span> juntos</div></div>';
+    h+='<div class="ttNav"><span><b>⌂</b>Inicio</span><span><b>👥</b>Amigos</span>';
+    h+='<span class="ttMas">+</span><span><b>💬</b>Mensajes</span>';
+    h+='<span><b>👤</b>Perfil</span></div>'+audioHTML(d)+'</div>';
+    return h;
+  }
+  let h='<div class="netflix"><div class="nfTop"><span class="nfLogo">NETFLIX</span>';
+  h+='<span style="font-size:24px">🔍</span></div>';
+  h+='<div class="nfGrande">'+slideshow(d)+'<div class="sombra"></div>';
+  h+='<div class="nfInfo"><div class="nfTitulo">'+titulo+'</div>';
+  h+='<p style="color:#46d369"><b>99% de coincidencia</b> ';
+  h+='<span style="color:#fff">· HD · Romance</span></p>';
+  h+='<div class="nfBotones"><button class="nfPlay" onclick="reproducir()">▶ Play</button>';
+  h+='<button class="nfLista">+ Mi lista</button></div></div></div>';
+  h+=audioHTML(d);
+  if(d.cancion)h+='<p style="padding:0 18px">🎵 '+esc(d.cancion.trackName)+
+    ' - '+esc(d.cancion.artistName)+'</p>';
+  h+='<div class="nfTexto">'+mensaje+'<br><br><span style="color:#aaa">Elenco:</span> '+titulo;
+  h+='<br><span style="color:#aaa">Géneros:</span> Romance, Drama, Familia';
+  h+='<br><br>❤️ <span id="contador"></span> juntos</div>';
+  h+='<h3 style="padding:0 18px">Nuestra historia</h3><div class="nfFila">';
+  d.fotos.forEach((f,i)=>{
+    h+='<img src="'+esc(f)+'" onclick="ponerFoto('+i+')">';
+  });
+  h+='</div><h3 style="padding:0 18px">Más como esto</h3><div class="nfFila">';
+  d.fotos.slice().reverse().forEach((f,i)=>{
+    h+='<img src="'+esc(f)+'" onclick="ponerFoto('+(d.fotos.length-1-i)+')">';
+  });
+  return h+'</div></div>';
+}
+ function iniciarContador(fecha){
+  setInterval(()=>{
+    let el=document.getElementById('contador');
+    if(!el)return;
+    let dif=Math.max(0,Date.now()-new Date(fecha));
+    el.textContent=Math.floor(dif/86400000)+' días, '+
+      (Math.floor(dif/3600000)%24)+'h '+
+      (Math.floor(dif/60000)%60)+'m '+
+      (Math.floor(dif/1000)%60)+'s';
+  },1000);
+}
+
+async function subirFoto(blob,ruta){
+  let ultimoError='';
+  for(let intento=1;intento<=3;intento++){
+    try{
+      let r=await fetch(SB+'/storage/v1/object/fotos/'+ruta,{
+        method:'POST',
+        headers:{
+          'apikey':KEY,
+          'Authorization':'Bearer '+KEY,
+          'Content-Type':'image/jpeg',
+          'x-upsert':'true'
+        },
+        body:blob
+      });
+      if(!r.ok)throw new Error(await r.text());
+      return SB+'/storage/v1/object/public/fotos/'+ruta;
+    }catch(e){
+      ultimoError=e.message||String(e);
+      await new Promise(ok=>setTimeout(ok,1200));
+    }
+  }
+  throw new Error(ultimoError);
+}
+
+async function terminar(){
+  if(creando)return;
+  creando=true;
+  let estado=document.getElementById('estado');
+  let buenas=fotos.filter(f=>!f.mala);
+  let d={
+    plantilla:plantilla,
+    titulo:document.getElementById('titulo').value||'Su Historia de Amor',
+    mensaje:document.getElementById('mensaje').value,
+    fecha:new Date(document.getElementById('fecha').value||Date.now()).toISOString(),
+    correo:document.getElementById('correo').value,
+    cancion:cancion,
+    fotos:[]
+  };
+  try{
+    let carpeta=Date.now()+'-'+Math.random().toString(36).slice(2,10);
+    let urls=[],fallidas=[];
+    for(let i=0;i<buenas.length;i++){
+      estado.textContent='Subiendo foto '+(i+1)+' de '+buenas.length+'...';
+      try{
+        let url=await subirFoto(buenas[i].blob,carpeta+'/'+i+'.jpg');
+        urls.push(url);
+      }catch(e){
+        fallidas.push(buenas[i].nombre||('Foto '+(i+1)));
+      }
+    }
+    if(!urls.length)
+      throw new Error('No se pudo subir ninguna foto. Revisá tu internet y volvé a intentarlo.');
+    d.fotos=urls;
+    document.getElementById('final').innerHTML=armarHTML(d);
+    iniciarContador(d.fecha);
+    estado.textContent='Guardando sorpresa...';
+    let r2=await fetch(SB+'/rest/v1/sorpresas',{
+      method:'POST',
+      headers:{
+        'apikey':KEY,
+        'Authorization':'Bearer '+KEY,
+        'Content-Type':'application/json',
+        'Prefer':'return=representation'
+      },
+      body:JSON.stringify(d)
+    });
+    if(!r2.ok)throw new Error(await r2.text());
+    let guardada=(await r2.json())[0];
+    linkFinal=location.origin+location.pathname+'?id='+guardada.id;
+    qrFinal='https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=16&ecc=M&data='+
+      encodeURIComponent(linkFinal);
+    document.getElementById('qr').src=qrFinal;
+    document.getElementById('linkTxt').textContent=linkFinal;
+    document.getElementById('btnTarjeta').classList.remove('oculto');
+    estado.textContent=fallidas.length
+      ?'✅ Tu QR ya funciona. Solo no se pudo subir: '+fallidas.join(', ')+
+       '. Las demás fotos sí quedaron guardadas.'
+      :'✅ Guardado. Tu QR ya funciona';
+    if(d.correo&&window.emailjs){
+      emailjs.send('service_ctvskfz','template_76yeygm',{
+        to_email:d.correo,correo:d.correo,email:d.correo,
+        nombre:d.titulo,nombres:d.titulo,titulo:d.titulo,
+        mensaje:d.mensaje,qr_link:qrFinal,link:linkFinal
+      }).then(()=>{
+        if(!fallidas.length)
+          estado.textContent='✅ Guardado y QR enviado a tu correo';
+      }).catch(()=>{
+        if(!fallidas.length)
+          estado.textContent='✅ Guardado. El correo falló, pero tu QR sí funciona';
+      });
+    }
+  }catch(e){
+    estado.textContent='❌ Error: '+(e.message||e);
+    creando=false;
+  }
+}
+
+function copiarLink(){
+  if(!linkFinal)return;
+  navigator.clipboard.writeText(linkFinal)
+    .then(()=>alert('Link copiado'))
+    .catch(()=>alert(linkFinal));
+}
+
+async function compartirTarjeta(){
+  if(!linkFinal||!qrFinal)return;
+  let b=document.getElementById('btnTarjeta');
+  b.disabled=true;
+  b.textContent='⏳ Creando tarjeta...';
+  try{
+    let logo=new Image();
+    logo.src=LOGO;
+    await logo.decode();
+    let q=new Image();
+    q.crossOrigin='anonymous';
+    q.src=qrFinal;
+    await q.decode();
+    let cv=document.createElement('canvas');
+    cv.width=900;cv.height=1250;
+    let x=cv.getContext('2d');
+    let g=x.createLinearGradient(0,0,0,1250);
+    g.addColorStop(0,'#1a0533');
+    g.addColorStop(1,'#4a0e6e');
+    x.fillStyle=g;
+    x.fillRect(0,0,900,1250);
+    x.drawImage(logo,300,40,300,300);
+    x.fillStyle='#fff';
+    x.textAlign='center';
+    x.font='bold 52px Arial';
+    x.fillText('Amor en Códigos',450,410);
+    x.font='32px Arial';
+    x.fillText('Escaneá y descubrí tu sorpresa',450,465);
+    x.fillStyle='#fff';
+    x.beginPath();
+    x.roundRect(150,510,600,600,30);
+    x.fill();
+    x.drawImage(q,180,540,540,540);
+    x.fillStyle='#ffd6f2';
+    x.font='28px Arial';
+    x.fillText('amorencodigos.github.io/Amor-De-Codigos-',450,1180);
+    let blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));
+    let archivo=new File([blob],'amor-en-codigos-qr.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[archivo]})){
+      await navigator.share({
+        files:[archivo],
+        title:'Amor en Códigos',
+        text:'Te hice una sorpresa, escaneá el código QR: '+linkFinal
+      });
+    }else{
+      let a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='amor-en-codigos-qr.png';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    }
+  }catch(e){
+    if(navigator.share)
+      await navigator.share({title:'Amor en Códigos',text:linkFinal}).catch(()=>{});
+  }
+  b.disabled=false;
+  b.textContent='📤 Compartir QR con logo';
+}
+ function reproducir(){
+  let a=document.getElementById('audio');
+  if(a)a.play().catch(()=>{});
+  let b=document.getElementById('btnPausa');
+  if(b)b.textContent='⏸';
+  let c=document.getElementById('ytCentro');
+  if(c)c.textContent='⏸';
+  if(!document.querySelectorAll('#video img').length)return;
+  if(intervalo)clearInterval(intervalo);
+  intervalo=setInterval(()=>cambiarFoto(1),3500);
+}
+function cambiarFoto(dir){
+  let imgs=document.querySelectorAll('#video img');
+  if(!imgs.length)return;
+  imgs[indice].classList.remove('activa');
+  indice=(indice+dir+imgs.length)%imgs.length;
+  imgs[indice].classList.add('activa');
+}
+function ponerFoto(i){
+  let imgs=document.querySelectorAll('#video img');
+  if(!imgs[i])return;
+  imgs[indice].classList.remove('activa');
+  indice=i;
+  imgs[indice].classList.add('activa');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function togglePlay(){
+  let a=document.getElementById('audio');
+  let b=document.getElementById('btnPausa');
+  let c=document.getElementById('ytCentro');
+  if(a&&!a.paused){
+    a.pause();clearInterval(intervalo);intervalo=null;
+    if(b)b.textContent='▶';
+    if(c)c.textContent='▶';
+  }else if(!a&&intervalo){
+    clearInterval(intervalo);intervalo=null;
+    if(c)c.textContent='▶';
+  }else reproducir();
+}
+function fmt(s){
+  s=Math.max(0,Math.floor(s||0));
+  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function actualizarBarra(a){
+  if(!a.duration)return;
+  let pct=(a.currentTime/a.duration*100)+'%';
+  let p=document.getElementById('progreso');
+  if(p)p.style.width=pct;
+  let py=document.getElementById('progresoYt');
+  if(py)py.style.width=pct;
+  let t=document.getElementById('tActual');
+  if(t)t.textContent=fmt(a.currentTime);
+  let r=document.getElementById('tRestante');
+  if(r)r.textContent='-'+fmt(a.duration-a.currentTime);
+}
+ async function cargarVisor(id){
+  document.getElementById('creador').classList.add('oculto');
+  try{
+    let r=await fetch(SB+'/rest/v1/sorpresas?id=eq.'+
+      encodeURIComponent(id)+'&select=*',{
+        headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}
+      });
+    let filas=await r.json();
+    if(!r.ok||!Array.isArray(filas)||!filas.length)
+      throw new Error('no encontrada');
+    datosVisor=filas[0];
+    if(!Array.isArray(datosVisor.fotos))datosVisor.fotos=[];
+    let n=document.getElementById('letraN');
+    let toca=document.getElementById('tocaTxt');
+    let v=document.getElementById('introVideo');
+    if(datosVisor.plantilla=='Spotify'){
+      n.textContent='♫';n.className='logoSp';
+      toca.textContent='Spotify · Toca para reproducir';
+      v.src='Spotify.mp4';
+    }else if(datosVisor.plantilla=='YouTube'){
+      n.textContent='▶';n.className='logoYt';
+      toca.textContent='YouTube · Toca para ver tu video';
+      v.src='YouTube.mp4';
+    }else if(datosVisor.plantilla=='TikTok'){
+      n.textContent='♪';n.className='logoTt';
+      toca.textContent='TikTok · Toca para ver tu video';
+      v.src='TIKTOK.mp4';
+    }else{
+      n.textContent='N';n.className='n';
+      toca.textContent='Netflix · Toca para abrir tu sorpresa';
+      v.src='Netflix%20New%20Logo%20Animation%202019(720P_HD).mp4';
+    }
+    v.load();
+    document.getElementById('intro').classList.remove('oculto');
+  }catch(e){
+    document.body.innerHTML=
+      '<h2 style="text-align:center">Sorpresa no encontrada</h2>';
+  }
+}
+function mostrarSorpresa(){
+  document.getElementById('intro').classList.add('oculto');
+  document.getElementById('visor').classList.remove('oculto');
+  indice=0;
+  document.getElementById('finalVisor').innerHTML=armarHTML(datosVisor);
+  iniciarContador(datosVisor.fecha);
+  reproducir();
+}
+function abrirSorpresa(){
+  if(abriendo)return;
+  abriendo=true;
+  let v=document.getElementById('introVideo');
+  document.getElementById('letraN').classList.add('oculto');
+  document.getElementById('tocaTxt').classList.add('oculto');
+  v.classList.remove('oculto');
+  v.currentTime=0;
+  v.muted=false;
+  v.volume=1;
+  v.onended=mostrarSorpresa;
+  v.onerror=mostrarSorpresa;
+  let p=v.play();
+  if(p)p.catch(mostrarSorpresa);
+  setTimeout(()=>{
+    if(abriendo&&!document.getElementById('intro').classList.contains('oculto'))
+      mostrarSorpresa();
+  },10000);
+}
+let idUrl=new URLSearchParams(location.search).get('id');
+if(idUrl)cargarVisor(idUrl);
+ </script>
+</body>
+</html>

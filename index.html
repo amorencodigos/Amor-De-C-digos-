@@ -8,46 +8,60 @@
 *{box-sizing:border-box}body{margin:0;background:#0b0618;color:#fff;font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit;width:100%;padding:15px;border-radius:14px;border:1px solid #7c3aed;background:#1d1238;color:#fff;margin:7px 0}
 button{background:#8b3dff;font-weight:bold;cursor:pointer}.sec{background:#241845}
-.wrap{max-width:520px;margin:auto;padding:16px}.bar{height:7px;background:#2a1b52;border-radius:9px;overflow:hidden}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.bar{height:7px;background:#2a1b52;border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:#a855f7;transition:.3s}
-.card{border:3px solid #e50914;border-radius:24px;overflow:hidden;background:#000;margin:14px 0;position:relative}
-.card img.main{width:100%;height:330px;object-fit:cover;display:block}
-.card .ov{position:absolute;inset:auto 0 0;padding:45px 16px 16px;background:linear-gradient(transparent,#000)}
-.logo{position:absolute;top:12px;left:14px;font-weight:900;letter-spacing:2px;font-size:22px;text-shadow:0 2px 8px #000;z-index:2}
-h1{margin:4px 0;font-size:34px;text-transform:uppercase}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:3px solid #e50914;border-radius:24px;overflow:hidden;background:#000;margin:14px 0}
+.card .plat{padding:12px 16px 4px;font-weight:900;letter-spacing:2px;font-size:22px}
+.card .cuadro{position:relative;margin:8px 12px;border-radius:18px;overflow:hidden;background:#000;min-height:300px}
+.card .cuadro img.foto{width:100%;height:330px;object-fit:cover;display:block}
+.card .cuadro img.logo{width:100%;height:330px;object-fit:contain;display:block}
+.card .cuadro img.logoMini{position:absolute;top:8px;left:8px;width:82px;height:82px;object-fit:contain;mix-blend-mode:screen}
+.card .ov{padding:6px 16px 16px}
+h1{margin:4px 0;font-size:34px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid button.on{background:#a855f7;outline:2px solid #fff}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .thumbs img{width:100%;height:105px;object-fit:cover;border-radius:12px}
-.song{display:flex;gap:10px;align-items:center;text-align:left}.song img{width:52px;height:52px;border-radius:9px}
-.song.on{outline:3px solid #22c55e}.foot{text-align:center;opacity:.75;font-size:13px;padding:22px}
-#intro{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#intro b{font-size:38px;color:#f59e0b;text-shadow:0 0 25px #f97316;animation:zoom 2.4s}
-#intro span{color:#e879f9}@keyframes zoom{from{transform:scale(.7);opacity:0}}
+.song{display:flex;gap:10px;align-items:center;text-align:left}
+.song img{width:52px;height:52px;border-radius:9px}.song.on{outline:3px solid #22c55e}
+.foot{text-align:center;opacity:.8;font-size:13px;padding:22px;line-height:1.6}
+#videoIntro{position:fixed;inset:0;background:#000;z-index:999;display:flex;align-items:center;justify-content:center}
+#videoIntro video{width:100%;height:100%;object-fit:contain}
+#videoIntro p{position:absolute;bottom:24px;text-shadow:0 2px 8px #000}
 #sorpresa{display:none;background:#000;min-height:100vh}
 .hero{position:relative;height:62vh;overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover;animation:kb 5s alternate infinite}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero .ov{position:absolute;inset:auto 0 0;padding:70px 16px 16px;background:linear-gradient(transparent,#000)}
+.logoPlat{position:absolute;top:12px;left:14px;font-weight:900;letter-spacing:2px;font-size:22px;text-shadow:0 2px 8px #000;z-index:2}
 .play{background:#fff;color:#000}.row{display:flex;gap:10px}.sec2{padding:16px}
-.rail{display:flex;gap:10px;overflow:auto}.rail img{width:130px;height:180px;object-fit:cover;border-radius:12px;flex:none}
+.rail{display:flex;gap:10px;overflow:auto}
+.rail img{width:130px;height:180px;object-fit:cover;border-radius:12px;flex:none}
 #qr{width:280px;max-width:90%;background:#fff;padding:10px;border-radius:18px;display:block;margin:14px auto}
 .verde{background:#16a34a}.match{color:#46d369;font-weight:bold}
-#nIntro{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center}
-#nIntro b{font-size:170px;color:#e50914;text-shadow:0 0 45px #e50914;cursor:pointer}
 </style></head><body>
-<div id="intro"><b>AMOR EN CODIGOS</b><span>conecta - escanea - sorprende</span></div>
-<div id="nIntro"><b id="nBtn">N</b><p>Tocá para abrir tu sorpresa</p></div>
+<div id="videoIntro"><video id="miIntro" autoplay muted playsinline></video>
+<p>Tocá para escuchar 🔊</p></div>
 <div id="app" class="wrap"></div>
 <div id="sorpresa"></div>
 <script>
 let paso=1,linkFinal="";
 let S={p:"Netflix",fotos:[],files:[],titulo:"",para:"Para mi novia",fecha:"",msg:"",song:null,correo:""};
 const $=id=>document.getElementById(id);
-const temas={Netflix:["NETFLIX","#e50914","▶ Play · + Mi lista"],Spotify:["● Spotify","#1db954","▶ Reproduciendo ahora"],YouTube:["▶ YouTube","#ff0000","1 M de vistas · hace 1 día"],TikTok:["♪ TikTok","#ffffff","❤️ 1 M · 💬 9999"]};
+const temas={Netflix:["NETFLIX","#e50914","▶ Play · + Mi lista"],
+Spotify:["● Spotify","#1db954","▶ Reproduciendo ahora"],
+YouTube:["▶ YouTube","#ff0000","1 M de vistas · hace 1 día"],
+TikTok:["♪ TikTok","#ffffff","❤️ 1 M · 💬 9999"]};
+const marca=`<div class="foot">© 2026–2027 Elder Medina ®<br>
+Amor en Códigos 2.0 — Marca registrada.<br>Todos los derechos reservados.</div>`;
 function card(){
  let t=temas[S.p],img=S.fotos[0]||"";
- return `<div class="card" style="border-color:${t[1]}"><div class="logo" style="color:${t[1]}">${t[0]}</div>
- ${img?`<img class="main" src="${img}">`:`<div style="height:330px;display:flex;align-items:center;justify-content:center;font-size:80px">💜</div>`}
+ return `<div class="card" style="border-color:${t[1]}">
+ <div class="plat" style="color:${t[1]}">${t[0]}</div>
+ <div class="cuadro">${img
+  ?`<img class="foto" src="${img}"><img class="logoMini" src="IMG-20261229-WA4097.jpg">`
+  :`<img class="logo" src="IMG-20261229-WA4097.jpg">`}</div>
  <div class="ov"><h1>${S.titulo||"SU HISTORIA"}</h1><div>${t[2]}</div></div></div>`;
 }
 function base(titulo,contenido){
@@ -55,22 +69,32 @@ function base(titulo,contenido){
  <div class="bar"><i style="width:${paso*12.5}%"></i></div>${card()}
  <h2>${titulo}</h2>${contenido}
  ${paso>1?`<button class="sec" onclick="paso--;ver()">Atrás</button>`:""}
- <button onclick="sig()">${paso==8?"Crear otra gratis":"Continuar"}</button>
- <div class="foot">© 2026–2027 Elder Medina<br>Amor en Códigos 2.0 — Todos los derechos reservados.</div>`;
+ <button onclick="sig()">${paso==8?"Crear otra gratis":"Continuar"}</button>${marca}`;
 }
 function ver(){
- if(paso==1)base("Empecemos.",`<div class="grid">${Object.keys(temas).map(p=>`<button class="${S.p==p?"on":""}" onclick="S.p='${p}';ver()">${p}</button>`).join("")}</div>`);
- if(paso==2)base("Tus mejores recuerdos",`<p>Subí de 1 a 30 fotos.</p><input type="file" accept="image/*" multiple onchange="cargarFotos(this)">
- <p>${S.fotos.length?`✅ ${S.fotos.length} fotos listas`:""}</p><div class="thumbs">${S.fotos.map(f=>`<img src="${f}">`).join("")}</div>`);
- if(paso==3)base("Título de tu homenaje",`<input placeholder="Ej: Elder y Ruth" value="${S.titulo}" oninput="S.titulo=this.value">`);
+ if(paso==1)base("Empecemos.",`<div class="grid">${Object.keys(temas).map(p=>
+  `<button class="${S.p==p?"on":""}" onclick="S.p='${p}';ver()">${p}</button>`).join("")}</div>`);
+ if(paso==2)base("Tus mejores recuerdos",
+  `<p>Subí de 1 a 30 fotos.</p><input type="file" accept="image/*" multiple onchange="cargarFotos(this)">
+  <p>${S.fotos.length?`✅ ${S.fotos.length} fotos listas`:""}</p>
+  <div class="thumbs">${S.fotos.map(f=>`<img src="${f}">`).join("")}</div>`);
+ if(paso==3)base("Título de tu homenaje",
+  `<input placeholder="Ej: Elder y Ruth" value="${S.titulo}" oninput="S.titulo=this.value">`);
  if(paso==4)base("¿Para quién es?",`<select onchange="S.para=this.value">
- ${["Para mi novia","Para mi novio","Para mi mamá","Para mi papá","Para mi hermana","Para mi hermano","Para mi amiga","Para mi amigo","Para mi hija","Para mi hijo","Para mi abuela","Para mi abuelo"].map(x=>`<option ${S.para==x?"selected":""}>${x}</option>`).join("")}</select>
- <label>Fecha desde que están juntos</label><input type="datetime-local" value="${S.fecha}" onchange="S.fecha=this.value">`);
- if(paso==5)base("Un mensaje especial",`<button onclick="generarMsg()">✨ GENERAR CON IA</button>
- <textarea rows="6" oninput="S.msg=this.value">${S.msg}</textarea>`);
- if(paso==6)base("Banda sonora",`<input id="q" placeholder="Busca tu canción"><button onclick="buscarCancion()">🔎 Buscar canción</button>
- <div id="songs">${S.song?`✅ ${S.song.t} - ${S.song.a}`:""}</div>`);
- if(paso==7)base("¡Casi listo!",`<p>Correo opcional. Gratis.</p><input type="email" placeholder="tu@correo.com" value="${S.correo}" oninput="S.correo=this.value">`);
+  ${["Para mi novia","Para mi novio","Para mi mamá","Para mi papá","Para mi hermana","Para mi hermano","Para mi amiga","Para mi amigo","Para mi hija","Para mi hijo","Para mi abuela","Para mi abuelo"]
+  .map(x=>`<option ${S.para==x?"selected":""}>${x}</option>`).join("")}</select>
+  <label>Fecha desde que están juntos</label>
+  <input type="datetime-local" value="${S.fecha}" onchange="S.fecha=this.value">`);
+ if(paso==5)base("Un mensaje especial",
+  `<button onclick="generarMsg()">✨ GENERAR CON IA</button>
+  <textarea rows="6" oninput="S.msg=this.value">${S.msg}</textarea>`);
+ if(paso==6)base("Banda sonora",
+  `<input id="q" placeholder="Busca tu canción">
+  <button onclick="buscarCancion()">🔎 Buscar canción</button>
+  <div id="songs">${S.song?`✅ ${S.song.t} - ${S.song.a}`:""}</div>`);
+ if(paso==7)base("¡Casi listo!",
+  `<p>Correo opcional. Gratis.</p>
+  <input type="email" placeholder="tu@correo.com" value="${S.correo}" oninput="S.correo=this.value">`);
  if(paso==8)crear();
 }
 function sig(){
@@ -79,68 +103,8 @@ function sig(){
  if(paso==8)return location.href=location.pathname;
  paso++;ver();
 }
-async function cargarFotos(input){
- S.files=[];S.fotos=[];
- for(let f of [...input.files].slice(0,30)){
-  let bmp=await createImageBitmap(f),c=document.createElement("canvas");
-  let e=Math.min(1,900/Math.max(bmp.width,bmp.height));
-  c.width=bmp.width*e;c.height=bmp.height*e;
-  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
-  S.fotos.push(c.toDataURL("image/jpeg",.82));
-  S.files.push(await new Promise(r=>c.toBlob(r,"image/jpeg",.82)));
- }
- ver();
-}
-function generarMsg(){
- let t=S.titulo||"vos",m=[`Contigo aprendí que tu abrazo es mi puerto seguro. Te amo hoy, mañana y siempre, ${t}.`,
- `Desde que llegaste, mi vida tiene más color y más calma. Gracias por existir, ${t}.`,
- `Si me preguntan cuál es mi lugar favorito, siempre voy a decir que es a tu lado, ${t}.`,
- `Cada día a tu lado, hasta lo simple se vuelve inolvidable. Prometo cuidarte en cada capítulo, ${t}.`];
- S.msg=m[Math.floor(Math.random()*m.length)];ver();
-}
-async function buscarCancion(){
- let q=$("q").value;if(!q)return;
- $("songs").innerHTML="Buscando...";
- let d=await(await fetch("https://itunes.apple.com/search?media=music&limit=12&term="+encodeURIComponent(q))).json();
- window._songs=d.results;
- $("songs").innerHTML=d.results.map((x,i)=>`<button class="song ${S.song&&S.song.t==x.trackName?"on":""}" onclick="elegirCancion(${i})">
- <img src="${x.artworkUrl100}"><span><b>${x.trackName}</b><br>${x.artistName}</span></button>`).join("");
-}
-function elegirCancion(i){let x=_songs[i];S.song={t:x.trackName,a:x.artistName,img:x.artworkUrl100,pre:x.previewUrl};ver()}
 </script>
 <script>
-async function crear(){
- base("¡Tu sorpresa está lista! 💜",`<div id="res"><p id="estado">Subiendo...</p></div>`);
- try{
-  let urls=[];
-  for(let i=0;i<S.files.length;i++){
-   $("estado").textContent=`Subiendo foto ${i+1} de ${S.files.length}...`;
-   let f=new FormData();f.append("file",S.files[i]);f.append("upload_preset","AmorEnCodigos2.0");
-   let r=await fetch("https://api.cloudinary.com/v1_1/csug2pim/image/upload",{method:"POST",body:f});
-   let d=await r.json();if(!d.secure_url)throw 0;
-   urls.push(d.secure_url.split("/upload/")[1]);
-  }
-  let datos={p:S.p,fotos:urls,titulo:S.titulo,para:S.para,fecha:S.fecha,msg:S.msg,song:S.song};
-  let cod=btoa(unescape(encodeURIComponent(JSON.stringify(datos)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
-  linkFinal=location.origin+location.pathname+"?d="+cod;
-  let qr="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=10&data="+encodeURIComponent(linkFinal);
-  $("res").innerHTML=`<p class="match">✅ Código QR listo para compartir</p><img id="qr" src="${qr}">
-  <button class="verde" onclick="compartirImagen()">🟢 Compartir imagen del QR</button>
-  <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('Te hice una sorpresa ❤️ '+linkFinal))">Compartir link por WhatsApp</button>
-  <button class="sec" onclick="navigator.clipboard.writeText(linkFinal);alert('Link copiado')">📋 Copiar link</button>
-  <button class="sec" onclick="window.open(linkFinal)">👀 Ver la sorpresa</button>
-  <p style="word-break:break-all;font-size:12px">${linkFinal}</p>`;
- }catch(e){$("res").innerHTML=`<p>❌ No se pudo subir una foto. Revisá tu internet, tocá Atrás y luego Continuar.</p>`}
-}
-async function compartirImagen(){
- try{
-  let b=await(await fetch($("qr").src)).blob();
-  let f=new File([b],"codigo-qr.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))
-   await navigator.share({files:[f],text:"Escaneá el código QR para ver tu sorpresa ❤️"});
-  else await navigator.share({text:linkFinal});
- }catch(e){}
-}
 function reproducir(){let a=$("audio");if(a)a.play()}
 function contar(){
  let c=$("contador");if(!c||!window._fecha)return;
@@ -148,14 +112,19 @@ function contar(){
  let dias=Math.floor(s/86400);s%=86400;
  c.textContent=`${dias} días juntos · ${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`;
 }
+function historiaHTML(d,fotos){
+ return fotos.map((f,n)=>`<div style="display:flex;gap:12px;align-items:center;margin:10px 0">
+ <img src="${f}" style="width:58px;height:58px;object-fit:cover;border-radius:8px">
+ <div><b>Capítulo ${n+1}</b><br><small>${d.titulo}</small></div>
+ <span style="margin-left:auto">▶</span></div>`).join("");
+}
 function abrirSorpresa(d){
- $("app").style.display="none";
+ $("app").style.display="none";$("sorpresa").style.display="block";
  let fotos=d.fotos.map(x=>"https://res.cloudinary.com/csug2pim/image/upload/"+x),i=0;
  let audio=d.song&&d.song.pre?`<audio id="audio" loop src="${d.song.pre}"></audio>`:"";
- if(d.p!="Netflix")otraPlataforma(d,fotos,audio);
- else $("sorpresa").innerHTML=`
+ if(d.p=="Netflix")$("sorpresa").innerHTML=`
  <div class="hero"><img id="heroImg" src="${fotos[0]}">
- <div class="logo" style="color:#e50914">NETFLIX</div>
+ <div class="logoPlat" style="color:#e50914">NETFLIX</div>
  <div class="ov"><p>${d.para||""}</p><h1>${d.titulo}</h1>
  <p><span class="match">99% de coincidencia</span> · 2026 · Romance · HD</p>
  <div class="row"><button class="play" onclick="reproducir()">▶ Play</button>
@@ -167,17 +136,7 @@ function abrirSorpresa(d){
  <div class="rail">${fotos.map(f=>`<img src="${f}">`).join("")}</div>
  <h2>Más como esto</h2>
  <div class="rail">${[...fotos].reverse().map(f=>`<img src="${f}">`).join("")}</div>
- <div class="foot">Amor en Códigos 2.0</div></div>${audio}`;
- window._fecha=d.fecha;
- setInterval(()=>{i=(i+1)%fotos.length;let h=$("heroImg");if(h)h.src=fotos[i]},3000);
- setInterval(contar,1000);contar();
-}
-</script>
-<script>
-function otraPlataforma(d,fotos,audio){
- let historia=fotos.map((f,n)=>`<div style="display:flex;gap:12px;align-items:center;margin:10px 0">
- <img src="${f}" style="width:58px;height:58px;object-fit:cover;border-radius:8px">
- <div><b>Capítulo ${n+1}</b><br><small>${d.titulo}</small></div><span style="margin-left:auto">▶</span></div>`).join("");
+ ${marca}</div>${audio}`;
  if(d.p=="Spotify")$("sorpresa").innerHTML=`
  <div style="min-height:100vh;padding:22px;background:linear-gradient(#14532d,#000 55%)">
  <p style="text-align:center;color:#1db954;font-weight:bold">● Spotify</p>
@@ -185,52 +144,79 @@ function otraPlataforma(d,fotos,audio){
  <img id="heroImg" src="${fotos[0]}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 20px 50px #000">
  <h1 style="text-transform:none">${d.titulo}</h1>
  <p style="opacity:.8">${d.song?d.song.t+" · "+d.song.a:"Nuestra canción"}</p>
- <div style="height:5px;background:#555;border-radius:9px"><div style="width:35%;height:100%;background:#fff;border-radius:9px"></div></div>
+ <div style="height:5px;background:#555;border-radius:9px">
+ <div style="width:35%;height:100%;background:#fff;border-radius:9px"></div></div>
  <p style="display:flex;justify-content:space-between"><small>1:12</small><small>3:24</small></p>
  <div style="display:flex;justify-content:space-around;align-items:center;font-size:30px">
- <span>🔀</span><span>⏮</span><button onclick="reproducir()" style="width:72px;height:72px;border-radius:50%;background:#1db954;color:#000;font-size:30px">▶</button><span>⏭</span><span>🔁</span></div>
- <div style="background:#282828;border-radius:16px;padding:18px;margin-top:22px"><b>Letra para vos</b>
- <p style="font-size:19px;line-height:1.5">${d.msg}</p></div>
- <h3 id="contador"></h3><h2>Nuestra historia</h2>${historia}
- <div class="foot">Amor en Códigos 2.0</div></div>${audio}`;
+ <span>🔀</span><span>⏮</span>
+ <button onclick="reproducir()" style="width:72px;height:72px;border-radius:50%;background:#1db954;color:#000;font-size:30px">▶</button>
+ <span>⏭</span><span>🔁</span></div>
+ <div style="background:#282828;border-radius:16px;padding:18px;margin-top:22px">
+ <b>Letra para vos</b><p style="font-size:19px;line-height:1.5">${d.msg}</p></div>
+ <h3 id="contador"></h3><h2>Nuestra historia</h2>${historiaHTML(d,fotos)}
+ ${marca}</div>${audio}`;
+ if(d.p=="YouTube"||d.p=="TikTok")otraPlataforma(d,fotos,audio);
+ window._fecha=d.fecha;
+ setInterval(()=>{i=(i+1)%fotos.length;let h=$("heroImg");if(h)h.src=fotos[i]},3000);
+ setInterval(contar,1000);contar();
+}
+</script>
+<script>
+function otraPlataforma(d,fotos,audio){
  if(d.p=="YouTube")$("sorpresa").innerHTML=`
  <div style="min-height:100vh;background:#0f0f0f">
- <p style="padding:14px;font-size:22px"><span style="background:red;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></p>
- <div style="position:relative"><img id="heroImg" src="${fotos[0]}" style="width:100%;aspect-ratio:16/9;object-fit:cover">
+ <p style="padding:14px;font-size:22px">
+ <span style="background:red;border-radius:7px;padding:2px 8px">▶</span> <b>YouTube</b></p>
+ <div style="position:relative">
+ <img id="heroImg" src="${fotos[0]}" style="width:100%;aspect-ratio:16/9;object-fit:cover">
  <button onclick="reproducir()" style="position:absolute;inset:0;margin:auto;width:74px;height:54px;background:red;font-size:26px">▶</button></div>
  <div style="padding:16px"><h2 style="margin:0">${d.titulo} ❤️ Nuestra historia</h2>
  <p style="color:#aaa">1 M de vistas · hace 1 día · #amor</p>
  <div style="display:flex;align-items:center;gap:12px">
  <div style="width:44px;height:44px;border-radius:50%;background:#8b3dff;display:flex;align-items:center;justify-content:center;font-weight:bold">${d.titulo[0]||"A"}</div>
  <div><b>${d.titulo}</b><br><small style="color:#aaa">1 M suscriptores</small></div>
- <button style="width:auto;margin-left:auto;background:#fff;color:#000;border-radius:99px" onclick="alert('Suscrito ❤️')">Suscribirse</button></div>
+ <button style="width:auto;margin-left:auto;background:#fff;color:#000;border-radius:99px"
+ onclick="alert('Suscrito ❤️')">Suscribirse</button></div>
  <p>👍 999 mil &nbsp; 👎 &nbsp; ↗ Compartir &nbsp; ⬇ Descargar</p>
- <div style="background:#272727;border-radius:14px;padding:15px"><b>${d.para}</b><p>${d.msg}</p>
+ <div style="background:#272727;border-radius:14px;padding:15px">
+ <b>${d.para}</b><p>${d.msg}</p>
  <p>🎵 ${d.song?d.song.t+" - "+d.song.a:""}</p></div>
- <h3 id="contador"></h3><h2>A continuación</h2>${historia}
- <div class="foot">Amor en Códigos 2.0</div></div></div>${audio}`;
+ <h3 id="contador"></h3><h2>A continuación</h2>${historiaHTML(d,fotos)}
+ ${marca}</div></div>${audio}`;
  if(d.p=="TikTok")$("sorpresa").innerHTML=`
  <div style="position:relative;height:100vh;overflow:hidden;background:#000">
  <img id="heroImg" src="${fotos[0]}" style="width:100%;height:100%;object-fit:cover">
- <p style="position:absolute;top:16px;width:100%;text-align:center;font-weight:bold">Siguiendo &nbsp; <u>Para ti</u> &nbsp; 🔎</p>
+ <p style="position:absolute;top:16px;width:100%;text-align:center;font-weight:bold">
+ Siguiendo &nbsp; <u>Para ti</u> &nbsp; 🔎</p>
  <div style="position:absolute;right:14px;bottom:120px;text-align:center;font-size:34px;line-height:1.25">
- <div onclick="this.textContent='❤️'">🤍</div><small>1 M</small><div>💬</div><small>9999</small><div>↗</div><small>Compartir</small></div>
+ <div onclick="this.textContent='❤️'">🤍</div><small>1 M</small>
+ <div>💬</div><small>9999</small><div>↗</div><small>Compartir</small></div>
  <div style="position:absolute;left:16px;right:90px;bottom:28px;text-shadow:0 2px 8px #000">
  <h2>@${d.titulo.replaceAll(" ","")}</h2><p>${d.msg}</p>
- <p>🎵 ${d.song?d.song.t+" - "+d.song.a:"Sonido original"}</p><h3 id="contador"></h3>
- <button onclick="reproducir()" style="background:#fe2c55">▶ Reproducir canción</button></div></div>${audio}`;
+ <p>🎵 ${d.song?d.song.t+" - "+d.song.a:"Sonido original"}</p>
+ <h3 id="contador"></h3>
+ <button onclick="reproducir()" style="background:#fe2c55">▶ Reproducir canción</button>
+ </div></div>${audio}`;
 }
-let cod=new URLSearchParams(location.search).get("d");
-setTimeout(()=>{
- $("intro").style.display="none";
- if(cod){
-  let d=JSON.parse(decodeURIComponent(escape(atob(cod.replaceAll("-","+").replaceAll("_","/")))));
-  abrirSorpresa(d);
-  if(d.p=="Netflix"){
-   $("nIntro").style.display="flex";
-   $("nBtn").onclick=()=>{$("nIntro").style.display="none";$("sorpresa").style.display="block";reproducir()};
-  }else $("sorpresa").style.display="block";
- }else ver();
-},2600);
+// Tus intros en video
+const intros={Netflix:"Netflix New Logo Animation 2019(720P_HD).mp4",
+Spotify:"Spotify.mp4",YouTube:"YouTube.mp4",TikTok:"TIKTOK.mp4"};
+let cod=new URLSearchParams(location.search).get("d"),datos=null;
+if(cod){
+ datos=JSON.parse(decodeURIComponent(escape(
+  atob(cod.replaceAll("-","+").replaceAll("_","/")))));
+ abrirSorpresa(datos);
+}else ver();
+let v=$("miIntro"),capa=$("videoIntro"),cerrado=false;
+v.src=encodeURI(datos?intros[datos.p]:"intro.mp4");
+function cerrarIntro(){
+ if(cerrado)return;cerrado=true;capa.remove();
+ if(datos)reproducir();
+}
+v.onended=cerrarIntro;
+v.onerror=cerrarIntro;
+setTimeout(cerrarIntro,15000);
+capa.onclick=()=>{v.muted=false;v.play()};
+v.play().catch(()=>{});
 </script>
 </body></html>

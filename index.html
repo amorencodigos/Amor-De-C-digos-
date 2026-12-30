@@ -7,8 +7,8 @@
 (function(){
 let orig=window.addEventListener.bind(window);
 orig('load',()=>{
-st.textContent='.video{background:#000!important}';
-st.textContent='.video{background:#000!important}.video img{object-fit:contain!important;background:#000!important;animation:none!important;transform:none!important}';
+let st=document.createElement('style');st.textContent='.video{background:#000!important}';
+
 document.head.appendChild(st);
 let mapa=[['novia','Romance'],['novio','Romance'],['esposa','Romance'],['esposo','Romance'],['mamá','Familia'],['papá','Familia'],['abuela','Familia'],['abuelo','Familia'],['tía','Familia'],['tío','Familia'],['hermana','Familia'],['hermano','Familia'],['amiga','Amistad'],['amigo','Amistad']];
 function ponerGenero(g){document.querySelectorAll('select').forEach(s=>{[...s.options].forEach(o=>{if(o.text.trim().toLowerCase()==g.toLowerCase()){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}})})}

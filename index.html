@@ -205,7 +205,7 @@ setTimeout(()=>{
   </div>
 
   <div class="paso" id="p1">
-   <div class="navidad oculto" style="display:flex;align-items:center;gap:12px;margin:4px 0"><style>.neon{font-size:26px;font-weight:bold;color:#fff;text-shadow:0 0 6px #0f0,0 0 14px #0f0,0 0 24px #f00,0 0 36px #f00;animation:brillo 1s infinite alternate}@keyframes brillo{from{text-shadow:0 0 6px #0f0,0 0 14px #0f0,0 0 24px #f00}to{text-shadow:0 0 10px #ff0,0 0 20px #f00,0 0 40px #f0f}}</style><img src="santa.png" style="width:70px;height:auto"><span class="neon">¡Feliz Navidad!</span></div>
+<div class="navidad oculto" style="text-align:center;margin:8px 0"><style>.neon{font-size:26px;font-weight:bold;color:#fff;text-shadow:0 0 6px #0f0,0 0 14px #0f0,0 0 24px #f00,0 0 36px #f00;animation:brillo 1s infinite alternate}@keyframes brillo{from{text-shadow:0 0 6px #0f0,0 0 14px #0f0,0 0 24px #f00}to{text-shadow:0 0 10px #ff0,0 0 20px #f00,0 0 40px #f0f}}</style><span class="neon">¡Feliz Navidad!</span></div>
     <h2>Empecemos.</h2>
     <div class="plantillas">
       <div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div>
@@ -1319,6 +1319,7 @@ if (new Date() < new Date('2027-01-02T14:00:00')) {
     x.clearRect(0,0,cv.width,cv.height); x.fillStyle='rgba(255,255,255,.9)';
     copos.forEach(c=>{ x.beginPath(); x.arc(c.x,c.y,c.r,0,7); x.fill(); c.y+=c.v; c.x+=Math.sin(c.y/40)*.6; if(c.y>cv.height){c.y=-5;c.x=Math.random()*cv.width;} });
   },30);
+ document.querySelectorAll('img[src="santa.png"]').forEach(e=>e.remove());const st=document.createElement('img');st.src='santa.png';st.style.cssText='position:fixed;left:10px;top:10px;width:52px;height:52px;object-fit:contain;z-index:9998;pointer-events:none';document.body.appendChild(st);const tt=[...document.querySelectorAll('p')].find(e=>e.textContent.includes('Amor en Códigos'));if(tt){tt.style.textAlign='center';tt.style.padding='0 64px';}
 }
 </script>
 </body>

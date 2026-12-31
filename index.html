@@ -319,6 +319,8 @@ async function subirFoto(file,path){
   b.href=location.pathname;
   b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#a855f7;color:#fff;text-align:center;padding:16px;border-radius:14px;font-weight:bold;text-decoration:none;font-family:sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.5)';
   document.body.appendChild(b);
+    b.style.cssText='display:none;background:#a855f7;color:#fff;text-align:center;padding:16px;margin:24px 16px;border-radius:14px;font-weight:bold;text-decoration:none;font-family:sans-serif';
+  const t=setInterval(()=>{const f=[...document.querySelectorAll('div,p,footer,small')].filter(e=>e.textContent.includes('Todos los derechos')).pop();if(f){clearInterval(t);const box=f.closest('footer')||f;box.parentNode.insertBefore(b,box);b.style.display='block'}},500);
  }
 function elegir(el,n){
   plantilla=n;

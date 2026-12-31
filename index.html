@@ -1095,5 +1095,35 @@ setInterval(function(){
   if(p&&paso!=7)p.classList.add('oculto');
 },300);
 </script>
+<script>
+(function(){
+  var fetchOriginal = window.fetch;
+  window.fetch = async function(url, opciones){
+    var respuesta = await fetchOriginal(url, opciones);
+    try{
+      var u = String(url);
+      var metodo = (opciones && opciones.method) || 'GET';
+      if(u.includes('/registros?email=eq.') && metodo === 'GET'){
+        var datos = await respuesta.clone().json();
+        if(datos[0] && datos[0].vence && new Date(datos[0].vence) > new Date()){
+          datos[0].cantidad = 0;
+          return new Response(JSON.stringify(datos), {status:200, headers:{'Content-Type':'application/json'}});
+        }
+      }
+      if(u.includes('/codigos?codigo=eq.') && metodo === 'PATCH' && respuesta.ok){
+        var correo = document.getElementById('correo').value.trim().toLowerCase();
+        var base = u.split('/rest/v1/')[0] + '/rest/v1/registros';
+        var vence = new Date(Date.now() + 7*24*60*60*1000).toISOString();
+        var cab = Object.assign({}, opciones.headers, {'Prefer':'resolution=merge-duplicates','Content-Type':'application/json'});
+        fetchOriginal(base, {method:'POST', headers:cab, body:JSON.stringify({email:correo, cantidad:1, vence:vence})});
+      }
+    }catch(e){}
+    return respuesta;
+  };
+  document.querySelectorAll('#pago p').forEach(function(p){
+    if(p.textContent.includes('otra sorpresa')) p.textContent = 'Tu primera sorpresa fue gratis 💌 Pagá L 100 y tenés 7 días ilimitados para crear todas las que querás.';
+  });
+})();
+</script>
 </body>
 </html>

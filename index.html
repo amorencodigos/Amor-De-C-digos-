@@ -1296,7 +1296,7 @@ async function pintarSesion(){let {data:{session}}=await sbAuth.auth.getSession(
 pintarSesion();sbAuth.auth.onAuthStateChange(pintarSesion);btn.innerHTML='<span style="display:block;width:18px;height:2px;background:#fff;margin:4px auto;border-radius:2px"></span><span style="display:block;width:18px;height:2px;background:#fff;margin:4px auto;border-radius:2px"></span><span style="display:block;width:12px;height:2px;background:#d8b4fe;margin:4px auto 4px 13px;border-radius:2px"></span>';
 btn.style.cssText='position:fixed;top:14px;right:14px;z-index:100001;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:linear-gradient(145deg,rgba(168,85,247,.55),rgba(30,16,51,.75));backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);opacity:0;pointer-events:none;transition:opacity .4s,transform .2s;padding:0';
 panel.style.cssText='position:fixed;top:68px;right:14px;z-index:100000;width:min(320px,calc(100vw - 28px));background:linear-gradient(165deg,rgba(58,28,105,.97),rgba(18,8,38,.98));border:1px solid rgba(216,180,254,.45);border-radius:24px;padding:22px;color:#fff;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);display:none;box-sizing:border-box';
-new IntersectionObserver(e=>{let v=e[0].isIntersecting;btn.style.opacity=v?'1':'0';btn.style.pointerEvents=v?'auto':'none';if(!v)panel.style.display='none'},{threshold:.0}).observe(document.getElementById('paso1'));
+if(!new URLSearchParams(location.search).has('id')){btn.style.opacity='1';btn.style.pointerEvents='auto'}
 </script>
 </body>
 </html>

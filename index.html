@@ -205,7 +205,7 @@ setTimeout(()=>{
   </div>
 
   <div class="paso" id="p1">
-   <div class="navidad oculto" style="text-align:center;font-size:38px">🎄 🎅 💡🔴🟢🟡🔵🟣 💡 🎅 🎄<div style="font-size:20px;font-weight:bold;color:#ffd700">¡Feliz Navidad!</div></div>
+   <div class="navidad oculto" style="display:flex;align-items:center;gap:12px;margin:4px 0"><style>.neon{font-size:26px;font-weight:bold;color:#fff;text-shadow:0 0 6px #0f0,0 0 14px #0f0,0 0 24px #f00,0 0 36px #f00;animation:brillo 1s infinite alternate}@keyframes brillo{from{text-shadow:0 0 6px #0f0,0 0 14px #0f0,0 0 24px #f00}to{text-shadow:0 0 10px #ff0,0 0 20px #f00,0 0 40px #f0f}}</style><img src="santa.png" style="width:70px;height:auto"><span class="neon">¡Feliz Navidad!</span></div>
     <h2>Empecemos.</h2>
     <div class="plantillas">
       <div class="plantilla sel" onclick="elegir(this,'Netflix')">🔴 Netflix</div>
@@ -275,7 +275,7 @@ setTimeout(()=>{
 
   <div class="paso oculto" id="p8">
     <h2>🎉 Tu sorpresa está lista</h2>
-   <div class="navidad oculto" style="text-align:center;font-size:34px">🎄 🎅 💡🔴🟢🟡🔵🟣 💡 🎁 🎄<div style="font-size:19px;font-weight:bold;color:#ffd700">Feliz Navidad y próspero Año Nuevo</div></div>
+   <div class="navidad oculto" style="display:flex;align-items:center;gap:12px;margin:4px 0"><img src="santa.png" style="width:70px;height:auto"><span class="neon" style="font-size:20px">Feliz Navidad y próspero Año Nuevo</span></div>
     <p id="estado" style="text-align:center">Guardando...</p>
     <div id="final"></div>
     <h3 style="text-align:center">Tu código QR</h3>
@@ -1301,10 +1301,25 @@ btn.style.cssText='position:fixed;top:14px;right:14px;z-index:100001;width:44px;
 panel.style.cssText='position:fixed;top:68px;right:14px;z-index:100000;width:min(320px,calc(100vw - 28px));background:linear-gradient(165deg,rgba(58,28,105,.97),rgba(18,8,38,.98));border:1px solid rgba(216,180,254,.45);border-radius:24px;padding:22px;color:#fff;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);display:none;box-sizing:border-box';
 if(!new URLSearchParams(location.search).has('id')){btn.style.opacity='1';btn.style.pointerEvents='auto'}
 </script>
- <script>
+<script>
 if (new Date() < new Date('2027-01-02T14:00:00')) {
   document.querySelectorAll('.navidad').forEach(e => e.classList.remove('oculto'));
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9990';
+  document.body.appendChild(cv);
+  const x = cv.getContext('2d'); let copos = [];
+  function tamaño(){ cv.width = innerWidth; cv.height = innerHeight; }
+  tamaño(); addEventListener('resize', tamaño);
+  for (let i=0;i<90;i++) copos.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.6+Math.random()*1.6});
+  setInterval(()=>{
+    const p1=document.getElementById('p1'), p8=document.getElementById('p8');
+    const ver = (p1 && !p1.classList.contains('oculto')) || (p8 && !p8.classList.contains('oculto'));
+    cv.style.display = ver ? 'block' : 'none';
+    if (!ver) return;
+    x.clearRect(0,0,cv.width,cv.height); x.fillStyle='rgba(255,255,255,.9)';
+    copos.forEach(c=>{ x.beginPath(); x.arc(c.x,c.y,c.r,0,7); x.fill(); c.y+=c.v; c.x+=Math.sin(c.y/40)*.6; if(c.y>cv.height){c.y=-5;c.x=Math.random()*cv.width;} });
+  },30);
 }
- </script>
+</script>
 </body>
 </html>

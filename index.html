@@ -1087,5 +1087,13 @@ if(location.hash=='#admin'){
   }else alert('Clave incorrecta');
 }
 })();
-       </script></body>
+       </script>
+<script>
+document.getElementById('codigoPago').placeholder='Pon tu código aquí';
+setInterval(function(){
+  var p=document.getElementById('pago');
+  if(p&&paso!=7)p.classList.add('oculto');
+},300);
+</script>
+</body>
 </html>

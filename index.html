@@ -1194,5 +1194,76 @@ setInterval(function(){
   };
 })();
 </script>
+<script>
+(function(){
+  var credenciales = null;
+  function obtenerCredenciales(){
+    if(credenciales) return credenciales;
+    credenciales = fetch(location.pathname).then(function(r){return r.text();}).then(function(html){
+      var url = html.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
+      var clave = html.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/)[0];
+      return {url:url, clave:clave};
+    });
+    return credenciales;
+  }
+  function cabeceras(c){ return {'apikey':c.clave,'Authorization':'Bearer '+c.clave,'Content-Type':'application/json'}; }
+
+  var promptOriginal = window.prompt;
+  window.prompt = function(mensaje, valor){
+    if(mensaje && mensaje.includes('Código creado')){
+      var correoCliente = '';
+      while(!correoCliente.includes('@')){
+        correoCliente = (promptOriginal('Correo del cliente que pagó:') || '').trim().toLowerCase();
+      }
+      obtenerCredenciales().then(function(c){
+        fetch(c.url + '/rest/v1/codigos?codigo=eq.' + encodeURIComponent(valor), {
+          method:'PATCH', headers:cabeceras(c), body:JSON.stringify({correo:correoCliente})
+        });
+      });
+    }
+    return promptOriginal(mensaje, valor);
+  };
+
+  var dejandoPasar = false;
+  document.addEventListener('click', async function(e){
+    var boton = e.target.closest('button');
+    if(!boton || dejandoPasar) return;
+    var texto = boton.textContent.trim();
+    var correo = (document.getElementById('correo') || {}).value || '';
+    correo = correo.trim().toLowerCase();
+    if(!correo.includes('@')) return;
+
+    if(texto.includes('Desbloquear')){
+      var entradaCodigo = document.querySelector('#pago input');
+      var codigo = entradaCodigo ? entradaCodigo.value.trim().toUpperCase() : '';
+      if(!codigo) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var c = await obtenerCredenciales();
+      var r = await fetch(c.url + '/rest/v1/codigos?codigo=eq.' + encodeURIComponent(codigo) + '&select=correo', {headers:cabeceras(c)});
+      var datos = await r.json();
+      if(datos[0] && datos[0].correo && datos[0].correo !== correo){
+        alert('Ese código pertenece a otro correo ❌ Usá el correo con el que pagaste.');
+        return;
+      }
+      dejandoPasar = true; boton.click(); dejandoPasar = false;
+    }
+
+    if(texto === 'Continuar'){
+      var paso7 = document.getElementById('paso7');
+      if(!paso7 || !paso7.offsetParent) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var c2 = await obtenerCredenciales();
+      var r2 = await fetch(c2.url + '/rest/v1/registros?email=eq.' + encodeURIComponent(correo) + '&select=vence', {headers:cabeceras(c2)});
+      var datos2 = await r2.json();
+      if(datos2[0] && datos2[0].vence && new Date(datos2[0].vence) > new Date()){
+        await fetch(c2.url + '/rest/v1/registros?email=eq.' + encodeURIComponent(correo), {
+          method:'PATCH', headers:cabeceras(c2), body:JSON.stringify({cantidad:0})
+        });
+      }
+      dejandoPasar = true; boton.click(); dejandoPasar = false;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

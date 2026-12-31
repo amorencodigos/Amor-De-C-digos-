@@ -496,7 +496,22 @@ function generarIA(){
       'Si me preguntan por mi lugar favorito, es tu abrazo. Gracias por ser mi historia, '+t+'.'
     ];
   }
-  let n;
+  let ini,med,fin;
+if(familiar.includes(quien)){
+ini=['Gracias por todo, '+t+'.','Hoy quiero decirte algo, '+t+'.','No siempre te lo digo, '+t+', pero hoy sí.','Sos un regalo en mi vida, '+t+'.','Qué suerte la mía de tenerte, '+t+'.','En este día especial, '+t+', quiero que sepas algo.','Tu amor me ha acompañado siempre, '+t+'.','Admiro tanto todo lo que sos, '+t+'.'];
+med=['Tu ejemplo me enseñó a ser mejor persona','Tu apoyo nunca me ha faltado, ni en los días difíciles','Cada recuerdo con vos es un tesoro que guardo','Tu cariño es de las cosas más bonitas que tengo','Siempre has estado ahí, sin pedir nada a cambio','Tu fuerza y tu corazón me inspiran todos los días','Gracias por cada consejo, cada abrazo y cada sacrificio','Hacés que la familia se sienta como hogar'];
+fin=['Te quiero con todo mi corazón.','Que Dios te bendiga siempre.','Espero que hoy recibás todo el amor que das.','Feliz día, te lo merecés todo.','Contá conmigo siempre, como yo cuento con vos.','Te abrazo fuerte, hoy y siempre.','Que la vida te devuelva el doble de lo bueno que das.','Sos y serás siempre muy especial para mí.'];
+}else if(amistad.includes(quien)){
+ini=['Feliz día, '+t+'!','Hoy celebramos a una gran persona: vos, '+t+'.','Qué alegría tenerte en mi vida, '+t+'.','Brindo por vos, '+t+'.','No podía dejar pasar este día sin decirte algo, '+t+'.','Sos de esas personas que valen oro, '+t+'.','Hoy es tu día, '+t+', a celebrarlo como se debe.','Gracias por existir, '+t+'.'];
+med=['Tu amistad es de lo mejor que me ha pasado','Siempre tenés la palabra justa y la risa lista','Con vos hasta los días malos se vuelven buenos','Sos leal, sincero y de un corazón enorme','Cada momento compartido vale muchísimo','Me has apoyado en todo, sin dudar','Tu buena energía contagia a todos','Amigos como vos hay pocos en la vida'];
+fin=['Que este año te traiga todo lo bueno.','A celebrar, que te lo merecés.','Contá conmigo para lo que sea.','Te quiero un montón, amigo del alma.','Que nunca te falten motivos para sonreír.','Salud por muchos años más de amistad.','Disfrutá tu día al máximo.','Sos el mejor, nunca lo dudés.'];
+}else{
+ini=['Feliz día, mi amor '+t+'.','Hoy quiero recordarte cuánto te amo, '+t+'.','Desde que llegaste, todo es mejor, '+t+'.','Sos mi persona favorita, '+t+'.','No hay día que no agradezca por vos, '+t+'.','Mi corazón es tuyo, '+t+'.','Cada día a tu lado es un regalo, '+t+'.','Te amo más de lo que las palabras pueden decir, '+t+'.'];
+med=['Tu sonrisa ilumina hasta mis días más grises','A tu lado aprendí lo que es amar de verdad','Sos mi paz, mi alegría y mi lugar favorito','Cada momento con vos se vuelve inolvidable','Tu amor me hace querer ser mejor cada día','En tus abrazos encuentro mi hogar','Sos el sueño que no quiero dejar de vivir','Contigo, hasta lo simple se vuelve especial'];
+fin=['Te amo hoy, mañana y siempre.','Gracias por elegirme cada día.','Quiero pasar toda la vida a tu lado.','Sos y serás mi gran amor.','Feliz día, amor de mi vida.','Prometo cuidarte y amarte siempre.','Que este sea uno de muchos días juntos.','Te amo con todo lo que soy.'];
+}
+frases=[];
+ini.forEach(a=>med.forEach(b=>fin.forEach(c=>frases.push(a+' '+b+'. '+c))));let n;
   do{n=Math.floor(Math.random()*frases.length)}while(n==ultimoMensaje&&frases.length>1);
   ultimoMensaje=n;
    document.getElementById('mensaje').value=frases[n];

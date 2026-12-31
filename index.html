@@ -1201,7 +1201,7 @@ setInterval(function(){
     if(credenciales) return credenciales;
     credenciales = fetch(location.pathname).then(function(r){return r.text();}).then(function(html){
       var url = html.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
-      var clave = html.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/)[0];
+      var clave = html.match(/(eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|sb_publishable_[A-Za-z0-9_-]+)/)[0];
       return {url:url, clave:clave};
     });
     return credenciales;

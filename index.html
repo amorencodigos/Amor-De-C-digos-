@@ -1277,5 +1277,23 @@ setInterval(function(){
   }, true);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.sbAuth=supabase.createClient(SB,KEY);
+let css=document.createElement('style');
+css.textContent='#btnMenu{position:fixed;top:14px;right:14px;z-index:100001;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(30,16,51,.85);backdrop-filter:blur(10px);color:#fff;font-size:24px;box-shadow:0 8px 24px rgba(0,0,0,.45)}#panelMenu{position:fixed;top:72px;right:14px;z-index:100000;width:min(320px,calc(100vw - 28px));background:linear-gradient(160deg,#2a1450,#160a2e);border:1px solid rgba(168,85,247,.5);border-radius:20px;padding:20px;color:#fff;font-family:sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;box-sizing:border-box}#panelMenu h3{margin:0 0 4px}#panelMenu p{color:#d8c8f5;font-size:13px;word-break:break-all}.opMenu{width:100%;padding:13px;margin-top:10px;border-radius:12px;border:0;font-weight:bold;font-size:15px;box-sizing:border-box}#correoLogin{width:100%;padding:13px;border-radius:12px;border:1px solid #6d4aa8;background:#fff;box-sizing:border-box;margin-top:10px}';
+document.head.appendChild(css);
+let btn=document.createElement('button');btn.id='btnMenu';btn.textContent='☰';document.body.appendChild(btn);
+let panel=document.createElement('div');panel.id='panelMenu';
+panel.innerHTML='<h3>💜 Amor en Códigos</h3><p id="estadoSesion">No has iniciado sesión</p><div id="zonaEntrar"><button class="opMenu" id="btnGoogle" style="background:#fff;color:#222">Continuar con Google</button><input id="correoLogin" type="email" placeholder="tu@correo.com"><button class="opMenu" id="btnCorreo" style="background:#a855f7;color:#fff">Registrarme / Entrar con correo</button></div><button class="opMenu" id="btnSalir" style="background:#3b215f;color:#fff;display:none">Salir</button>';
+document.body.appendChild(panel);
+btn.onclick=()=>panel.style.display=panel.style.display=='block'?'none':'block';
+window.abrirLogin=()=>panel.style.display='block';
+document.getElementById('btnGoogle').onclick=()=>sbAuth.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+document.getElementById('btnCorreo').onclick=async()=>{let c=document.getElementById('correoLogin').value.trim();if(!c)return alert('Escribí tu correo');let {error}=await sbAuth.auth.signInWithOtp({email:c,options:{emailRedirectTo:location.origin+location.pathname}});alert(error?error.message:'Revisá tu correo y tocá el link 📩')};
+document.getElementById('btnSalir').onclick=async()=>{await sbAuth.auth.signOut();location.reload()};
+async function pintarSesion(){let {data:{session}}=await sbAuth.auth.getSession();document.getElementById('estadoSesion').textContent=session?'Sesión iniciada como '+session.user.email:'No has iniciado sesión';document.getElementById('zonaEntrar').style.display=session?'none':'block';document.getElementById('btnSalir').style.display=session?'block':'none'}
+pintarSesion();sbAuth.auth.onAuthStateChange(pintarSesion);
+</script>
 </body>
 </html>

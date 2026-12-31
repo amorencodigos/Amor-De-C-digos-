@@ -1010,5 +1010,82 @@ function abrirSorpresa(){
 let idUrl=new URLSearchParams(location.search).get('id');
 if(idUrl)cargarVisor(idUrl);
  </script>
-</body>
+<script>
+(function(){
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+let desbloqueado=false,registrado=false,cantidadActual=0;
+document.querySelector('#p7 p').textContent='Tu correo es obligatorio. Tu primera sorpresa es gratis 💜';
+document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Crear otra gratis'))b.textContent='Crear otra sorpresa';});
+let pago=document.createElement('div');
+pago.id='pago';pago.className='oculto';
+pago.innerHTML=`<h2>💜 Ya usaste tu sorpresa gratis</h2>
+<p>Para crear otra, el costo es <b>L 100</b>.</p>
+<p><b>Ficohsa</b><br>Cuenta de ahorros en lempiras<br><b style="font-size:22px">200020466463</b><br>Elder José Medina Castejón</p>
+<button type="button" onclick="navigator.clipboard.writeText('200020466463');alert('Cuenta copiada')">📋 Copiar cuenta</button>
+<a id="waPago" target="_blank" style="display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:14px;font-weight:bold;text-decoration:none;margin:9px 0">💬 Enviar comprobante por WhatsApp</a>
+<p>Cuando te confirmen el pago, te darán un código:</p>
+<input id="codigoPago" placeholder="Ej: AMOR-1234" style="text-transform:uppercase">
+<button type="button" id="btnCodigo">🔓 Desbloquear con mi código</button>`;
+document.getElementById('p7').after(pago);
+
+async function guardarRegistro(email){
+  await fetch(SB+'/rest/v1/registros',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({email:email,cantidad:cantidadActual+1})});
+}
+const moverOriginal=mover;
+mover=async function(dir){
+  if(dir>0&&paso==7&&!desbloqueado){
+    let email=document.getElementById('correo').value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Escribí un correo válido para continuar.');return;}
+    document.getElementById('correo').value=email;
+    let btn=document.getElementById('btnSeguir');btn.disabled=true;btn.textContent='Verificando...';
+    try{
+      let r=await fetch(SB+'/rest/v1/registros?email=eq.'+encodeURIComponent(email)+'&select=*',{headers:H});
+      let filas=await r.json();
+      cantidadActual=filas.length?filas[0].cantidad:0;
+      if(cantidadActual>=1){
+        document.getElementById('waPago').href='https://wa.me/50494473022?text='+encodeURIComponent('Hola, ya pagué L 100 para otra sorpresa. Mi correo es '+email+'. Te envío el comprobante.');
+        pago.classList.remove('oculto');
+        pago.scrollIntoView({behavior:'smooth'});
+        btn.disabled=false;btn.textContent='Continuar';
+        return;
+      }
+    }catch(e){alert('No se pudo verificar tu correo. Revisá tu internet.');btn.disabled=false;btn.textContent='Continuar';return;}
+    btn.disabled=false;btn.textContent='Continuar';
+  }
+  moverOriginal(dir);
+  if(paso==8&&!registrado){
+    let email=document.getElementById('correo').value.trim().toLowerCase();
+    let t=setInterval(()=>{
+      let est=document.getElementById('estado').textContent;
+      if(est.includes('Guardado')||est.includes('QR ya funciona')){
+        clearInterval(t);registrado=true;guardarRegistro(email);
+      }
+      if(est.includes('Error'))clearInterval(t);
+    },1000);
+  }
+};
+document.getElementById('btnCodigo').onclick=async function(){
+  let codigo=document.getElementById('codigoPago').value.trim().toUpperCase();
+  let email=document.getElementById('correo').value.trim().toLowerCase();
+  if(!codigo){alert('Escribí tu código.');return;}
+  this.disabled=true;this.textContent='Verificando...';
+  try{
+    let r=await fetch(SB+'/rest/v1/codigos?codigo=eq.'+encodeURIComponent(codigo)+'&usado=eq.false&select=*',{headers:H});
+    let filas=await r.json();
+    if(!filas.length){alert('Ese código no es válido o ya fue usado.');this.disabled=false;this.textContent='🔓 Desbloquear con mi código';return;}
+    await fetch(SB+'/rest/v1/codigos?codigo=eq.'+encodeURIComponent(codigo),{method:'PATCH',headers:H,body:JSON.stringify({usado:true,email:email})});
+    desbloqueado=true;pago.classList.add('oculto');mover(1);
+  }catch(e){alert('Error de internet, intentá de nuevo.');this.disabled=false;this.textContent='🔓 Desbloquear con mi código';}
+};
+if(location.hash=='#admin'){
+  let clave=prompt('Clave de administrador:');
+  if(clave=='elder9447'){
+    let codigo='AMOR-'+Math.floor(1000+Math.random()*9000);
+    fetch(SB+'/rest/v1/codigos',{method:'POST',headers:H,body:JSON.stringify({codigo:codigo})})
+    .then(()=>{prompt('Código creado, copialo y mandáselo al cliente:',codigo);location.hash='';})
+    .catch(()=>alert('No se pudo crear el código'));
+  }else alert('Clave incorrecta');
+}
+})();
+       </script></body>
 </html>

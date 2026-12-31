@@ -275,6 +275,7 @@ setTimeout(()=>{
 
   <div class="paso oculto" id="p8">
     <h2>🎉 Tu sorpresa está lista</h2>
+   <div class="navidad oculto" style="text-align:center;font-size:34px">🎄 🎅 💡🔴🟢🟡🔵🟣 💡 🎁 🎄<div style="font-size:19px;font-weight:bold;color:#ffd700">Feliz Navidad y próspero Año Nuevo</div></div>
     <p id="estado" style="text-align:center">Guardando...</p>
     <div id="final"></div>
     <h3 style="text-align:center">Tu código QR</h3>
@@ -1300,5 +1301,10 @@ btn.style.cssText='position:fixed;top:14px;right:14px;z-index:100001;width:44px;
 panel.style.cssText='position:fixed;top:68px;right:14px;z-index:100000;width:min(320px,calc(100vw - 28px));background:linear-gradient(165deg,rgba(58,28,105,.97),rgba(18,8,38,.98));border:1px solid rgba(216,180,254,.45);border-radius:24px;padding:22px;color:#fff;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);display:none;box-sizing:border-box';
 if(!new URLSearchParams(location.search).has('id')){btn.style.opacity='1';btn.style.pointerEvents='auto'}
 </script>
+ <script>
+if (new Date() < new Date('2027-01-02T14:00:00')) {
+  document.querySelectorAll('.navidad').forEach(e => e.classList.remove('oculto'));
+}
+ </script>
 </body>
 </html>

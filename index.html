@@ -304,7 +304,15 @@ let paso=1,plantilla='Netflix',fotos=[],cancion=null;
 let ultimoMensaje=-1,datosVisor=null,abriendo=false;
 let indice=0,intervalo=null,creando=false;
 let linkFinal='',qrFinal='';
-
+async function subirFoto(file,path){
+  const r=await fetch(SB+'/storage/v1/object/fotos/'+path,{
+    method:'POST',
+    headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},
+    body:file
+  });
+  if(!r.ok)throw new Error(await r.text());
+  return SB+'/storage/v1/object/public/fotos/'+path;
+}
 function elegir(el,n){
   plantilla=n;
   document.querySelectorAll('.plantilla').forEach(x=>x.classList.remove('sel'));
@@ -502,7 +510,7 @@ function cargarMP3(input){
   let a=new Audio(URL.createObjectURL(f));
   a.onloadedmetadata=function(){
     mp3Duracion=a.duration;
-    cancion={nombre:f.name.replace(/\.mp3$/i,''),artista:'',preview:'',inicio:0};
+    cancion={nombre:f.name.replace(/\.mp3$/i,''),artista:'',preview:'',inicio:0};cancion.titulo=cancion.nombre;cancion.trackName=cancion.nombre;cancion.artistName='Tu canción';
     document.getElementById('elegida').textContent='🎵 '+cancion.nombre+' ('+fmt(mp3Duracion)+')';
     document.getElementById('recorte').classList.remove('oculto');
     document.getElementById('inicioCancion').value=0;
@@ -743,7 +751,7 @@ async function terminar(){
    if(mp3Archivo&&cancion){
       estado.textContent='Subiendo tu canción...';
       moverRecorte();
-      cancion.preview=await subirFoto(mp3Archivo,carpeta+'/cancion.mp3');
+      cancion.previewUrl=await subirFoto(mp3Archivo,carpeta+'/cancion.mp3');
     }
     document.getElementById('final').innerHTML=armarHTML(d);
     iniciarContador(d.fecha);

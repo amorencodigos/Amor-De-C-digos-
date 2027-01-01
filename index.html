@@ -1488,5 +1488,38 @@ async function panelAdmin(){
 setInterval(panelAdmin,1000);
 })();
  </script>
+ <script>
+(function(){
+function $(id){return document.getElementById(id)}
+setInterval(function(){
+  var z=$('zonaAdmin'), panel=$('panelMenu');
+  if(!z||!panel||$('btnAbrirAdmin')) return;
+  var btn=document.createElement('button');
+  btn.id='btnAbrirAdmin';
+  btn.textContent='👑 Abrir panel administrador';
+  btn.style.cssText='width:100%;padding:14px;margin-top:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;font-weight:bold;font-size:16px';
+  panel.appendChild(btn);
+  var pagina=document.createElement('div');
+  pagina.id='paginaAdmin';
+  pagina.style.cssText='position:fixed;inset:0;z-index:200000;background:linear-gradient(165deg,#2a1450,#120826);color:#fff;overflow-y:auto;padding:20px 16px 60px;box-sizing:border-box;display:none;font-family:sans-serif';
+  pagina.innerHTML='<button id="btnCerrarAdmin" style="float:right;padding:10px 16px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-weight:bold">✕ Cerrar</button>'
+    +'<h2 style="margin:0 0 4px">👑 Panel administrador</h2>'
+    +'<p style="opacity:.75;margin:0 0 16px;font-size:14px">Buscá por correo, activá o bloqueá a cada registrado.</p>';
+  document.body.appendChild(pagina);
+  pagina.appendChild(z);
+  var lista=$('listaRegistros');
+  if(lista){lista.style.maxHeight='none';lista.style.overflow='visible';}
+  btn.onclick=function(){
+    panel.style.display='none';
+    pagina.style.display='block';
+    pagina.scrollTop=0;
+    var b=$('btnLista'); if(b) b.click();
+  };
+  $('btnCerrarAdmin').onclick=function(){
+    pagina.style.display='none';
+  };
+},800);
+})();
+ </script>
 </body>
 </html>

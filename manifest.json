@@ -1,0 +1,13 @@
+{
+  "name": "Amor en Codigos",
+  "short_name": "Amor en Codigos",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#120622",
+  "theme_color": "#a83cf0",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

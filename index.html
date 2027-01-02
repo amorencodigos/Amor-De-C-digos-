@@ -1573,6 +1573,18 @@ window.addEventListener('appinstalled', () => {
   x.style.cssText = 'position:absolute;top:-8px;right:-2px;width:24px;height:24px;border-radius:50%;background:#2a0a4a;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;padding:0;';
   const footer = document.querySelector('footer');
   if (footer) footer.parentNode.insertBefore(b, footer);
+ const nodo = [...document.querySelectorAll('p,div,span')]
+  .filter(e => e.textContent.includes('Todos los derechos'))
+  .sort((a,b) => a.textContent.length - b.textContent.length)[0];
+if (nodo) {
+  let destino = nodo;
+  while (destino.parentElement &&
+         destino.parentElement.textContent.includes('Prohibida la reproducción') &&
+         destino.parentElement.textContent.length < 300) {
+    destino = destino.parentElement;
+  }
+  destino.parentNode.insertBefore(b, destino);
+}
 })();
  </script>
 </body>

@@ -1617,5 +1617,25 @@ if (nodo) {
   }, 600);
 })();
  </script>
+ <script>
+(function(){
+  const b = document.getElementById('bannerInstalar');
+  if (!b) return;
+  let listo = false;
+  let pasoAnterior = null;
+  setInterval(function(){
+    if (getComputedStyle(b).display !== 'none') listo = true;
+    const m = document.body.innerText.match(/Paso \d+ de \d+/);
+    const paso = m ? m[0] : 'final';
+    if (pasoAnterior === null) { pasoAnterior = paso; return; }
+    if (paso !== pasoAnterior) {
+      pasoAnterior = paso;
+      if (listo && !window.matchMedia('(display-mode: standalone)').matches) {
+        b.style.display = 'flex';
+      }
+    }
+  }, 500);
+})();
+ </script>
 </body>
 </html>

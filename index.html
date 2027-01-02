@@ -1587,5 +1587,35 @@ if (nodo) {
 }
 })();
  </script>
+ <script>
+(function(){
+  const b = document.getElementById('bannerInstalar');
+  if (!b) return;
+  sessionStorage.removeItem('bannerCerrado');
+  let listo = false;
+  let ultimo = null;
+  setInterval(function(){
+    if (getComputedStyle(b).display !== 'none') listo = true;
+    const nodo = [...document.querySelectorAll('p,div,span')]
+      .filter(e => e.textContent.includes('Todos los derechos') && e.getClientRects().length)
+      .sort((a,c) => a.textContent.length - c.textContent.length)[0];
+    if (!nodo) return;
+    let destino = nodo;
+    while (destino.parentElement &&
+           destino.parentElement.textContent.includes('Prohibida la reproducción') &&
+           destino.parentElement.textContent.length < 300) {
+      destino = destino.parentElement;
+    }
+    if (destino !== ultimo) {
+      const cambio = ultimo !== null;
+      ultimo = destino;
+      destino.parentNode.insertBefore(b, destino);
+      if (cambio && listo && !window.matchMedia('(display-mode: standalone)').matches) {
+        b.style.display = 'flex';
+      }
+    }
+  }, 600);
+})();
+ </script>
 </body>
 </html>
